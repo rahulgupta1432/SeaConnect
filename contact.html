@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - SeaConnect Solutions Pvt. Ltd.</title>
+
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+  <div class="container top-bar-inner">
+    <div class="top-bar-left">
+      <span><i class="fa-regular fa-envelope"></i> info@seaconnect.com</span>
+      <span><i class="fa-solid fa-phone"></i> +91 99677 29871</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="#" class="login-link">Login</a>
+      <a href="#" class="register-btn">Register</a>
+    </div>
+  </div>
+</div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+  <div class="container nav-inner">
+    
+    <div class="logo">
+      <i class="fa-solid fa-anchor logo-icon"></i>
+      <div class="logo-text">
+        <h1>SeaConnect</h1>
+        <p>Solutions Pvt. Ltd.</p>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+        <a href="index.html">How It Works</a>
+        <a href="index.html">Features</a>
+        <a href="index.html">Pricing</a>
+        <a href="index.html">Companies</a>
+        <a href="testimonial.html">Testimonials</a>
+        <a href="#contact" class="active">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+  <!-- Hero / Banner -->
+  <section class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-inner">
+    <h2>Contact Us</h2>
+    <p>
+      <a href="#">Home</a>
+      <span>&gt;</span>
+      <span class="current">Contact</span>
+    </p>
+  </div>
+</section>
+
+  <!-- Info Cards -->
+<section class="info-section">
+  <div class="container info-grid">
+
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+      <h3>Email Us</h3>
+      <p class="info-main">info@seaconnect.com</p>
+      <p class="info-sub">We reply within 24 hours</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+      <h3>Call Us</h3>
+      <p class="info-main">+91 99677 29871</p>
+      <p class="info-sub">Mon - Sat: 9:00 AM - 7:00 PM</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+      <h3>Working Hours</h3>
+      <p class="info-main">Mon - Sat: 9:00 AM - 7:00 PM</p>
+      <p class="info-sub">Sunday: Closed</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <h3>Our Location</h3>
+      <p class="info-main">Mumbai, Maharashtra, India</p>
+      <p class="info-sub">400001</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Form + Map -->
+<section class="form-map-section">
+  <div class="container form-map-grid">
+
+    <!-- Send Message Form -->
+    <div class="form-card">
+      <h3>Send Us a Message</h3>
+      <p class="form-subtitle">
+        Have a question or need help? Fill out the form and our team will get back to you.
+      </p>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent!');">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+        </div>
+
+        <div class="form-row">
+          <input type="tel" placeholder="Your Phone" />
+          <input type="text" placeholder="Subject" />
+        </div>
+
+        <textarea placeholder="Your Message" rows="6" required></textarea>
+
+        <button type="submit" class="send-btn">
+          <i class="fa-regular fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+
+    <!-- Map -->
+    <div class="map-card">
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609823277!2d72.74109995!3d19.0821978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="map-info">
+        <div class="map-info-left">
+          <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>SeaConnect Solutions Pvt. Ltd.</h4>
+            <p>
+              Office No. 401, 4th Floor, Marine Towers,<br />
+              Sector 17, Vashi, Navi Mumbai - 400703, India
+            </p>
+          </div>
+        </div>
+
+        <a href="#" class="directions-btn">
+          Get Directions <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <p class="faq-tag">FAQ</p>
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-grid">
+      
+      <div class="faq-column">
+        <div class="faq-item">
+          <button class="faq-question">
+            How quickly will I get a response?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>We respond to all inquiries within 24 hours on business days.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Can I visit your office in person?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, you can visit us during our working hours. We recommend scheduling an appointment.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you provide support on weekends?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>We offer email support over weekends. Phone support resumes Monday.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-column">
+        <div class="faq-item">
+          <button class="faq-question">
+            What are your working hours?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Monday to Saturday, 9:00 AM to 7:00 PM IST. Closed on Sundays.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How can I track my resume status?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Log in to your account dashboard to view real-time application tracking.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you help with international jobs?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, we connect seafarers with shipping companies across the globe.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Still Have Questions -->
+<section class="cta-section">
+  <div class="container cta-inner">
+    <div class="cta-text">
+      <h3>Still Have Questions?</h3>
+      <p>Our support team is here to help you 24/7.</p>
+      <a href="#" class="cta-btn">
+        <i class="fa-solid fa-headset"></i> Contact Support
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+<footer class="footer">
+  <div class="container footer-grid">
+
+    <div class="footer-col">
+      <div class="footer-logo">
+        <i class="fa-solid fa-anchor"></i>
+        <div>
+          <h4>SeaConnect</h4>
+          <p>Solutions Pvt. Ltd.</p>
+        </div>
+      </div>
+
+      <p class="footer-about">
+        Connecting seafarers directly with shipping companies worldwide.
+        No agents. No extra charges. Just genuine job opportunities.
+      </p>
+
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Companies</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>For Seafarers</h4>
+      <ul>
+        <li><a href="#">Upload Resume</a></li>
+        <li><a href="#">Resume Builder</a></li>
+        <li><a href="#">Email Tracking</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="footer-contact">
+        <li><i class="fa-solid fa-phone"></i> +91 99677 29871</li>
+        <li><i class="fa-regular fa-envelope"></i> info@seaconnect.com</li>
+        <li>
+          <i class="fa-regular fa-clock"></i>
+          Mon - Sat: 9:00 AM - 7:00 PM<br />
+          <span class="sub">Sunday: Closed</span>
+        </li>
+        <li><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra, India</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 SeaConnect Solutions Pvt. Ltd. All Rights Reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
