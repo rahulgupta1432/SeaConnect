@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeaConnect — Resume Builder</title>
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy-dark:#081729;
+    --blue:#2563eb;
+    --blue-light:#eaf1ff;
+    --text-dark:#12203a;
+    --text-mid:#4a5568;
+    --text-light:#8a94a6;
+    --border:#e5e9f0;
+    --bg:#f4f6fa;
+    --white:#ffffff;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Roboto,-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+
+  /* ===== LAYOUT ===== */
+  .app{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    min-height:100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-dark) 100%);
+    color:#c9d3e6;
+    display:flex;
+    flex-direction:column;
+    padding:20px 16px;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 8px 22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:14px;
+  }
+  .brand .logo{
+    width:38px;height:38px;border-radius:50%;
+    border:2px solid #4f8fdc;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;color:#4f8fdc;flex-shrink:0;
+  }
+  .brand-text{line-height:1.2;}
+  .brand-text .name{font-weight:700;font-size:16px;color:#fff;}
+  .brand-text .name span{color:#4f8fdc;}
+  .brand-text .sub{font-size:11px;color:#8b98b3;}
+
+  .nav-list{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .nav-item{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 12px;border-radius:8px;
+    font-size:14px;color:#c3cde3;cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+    white-space:nowrap;
+  }
+  .nav-item .icon{width:18px;text-align:center;flex-shrink:0;}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-item.active{background:var(--blue);color:#fff;font-weight:600;}
+  .nav-item .badge{
+    margin-left:auto;background:#3b6fdc;color:#fff;
+    font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;
+  }
+  .nav-item.active .badge{background:rgba(255,255,255,0.25);}
+
+  .upgrade-card{
+    margin-top:16px;
+    background:linear-gradient(135deg,#13294f,#0b1f3a);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;padding:16px;
+  }
+  .upgrade-card .crown{font-size:20px;margin-bottom:6px;}
+  .upgrade-card h4{color:#fff;font-size:14px;margin-bottom:6px;}
+  .upgrade-card p{font-size:12px;color:#9aa6c0;line-height:1.5;margin-bottom:12px;}
+  .upgrade-btn{
+    display:block;text-align:center;background:#fff;color:var(--navy);
+    font-weight:700;font-size:13px;padding:9px;border-radius:8px;
+  }
+
+  /* ===== MAIN ===== */
+  .main{display:flex;flex-direction:column;min-width:0;}
+
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;background:var(--white);border-bottom:1px solid var(--border);
+    flex-wrap:wrap;gap:12px;
+  }
+  .topbar-left{display:flex;align-items:center;gap:16px;}
+  .hamburger{font-size:20px;color:var(--text-mid);cursor:pointer;}
+  .topbar h1{font-size:20px;font-weight:700;color:var(--text-dark);}
+  .topbar .subtitle{font-size:12.5px;color:var(--text-light);margin-top:2px;}
+  .topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:8px;font-size:13.5px;font-weight:600;
+    cursor:pointer;border:1px solid transparent;transition:opacity .15s;
+  }
+  .btn:hover{opacity:.85;}
+  .btn-outline{background:#fff;border-color:var(--blue);color:var(--blue);}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary.small{padding:8px 14px;font-size:13px;}
+
+  .bell{
+    position:relative;width:38px;height:38px;border-radius:50%;
+    background:var(--bg);display:flex;align-items:center;justify-content:center;
+    color:var(--text-mid);cursor:pointer;
+  }
+  .bell .dot{
+    position:absolute;top:2px;right:2px;background:#e11d48;color:#fff;
+    font-size:9px;font-weight:700;width:15px;height:15px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .user-chip{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .user-chip img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+  .user-chip .u-name{font-size:13.5px;font-weight:700;color:var(--text-dark);}
+  .user-chip .u-role{font-size:11.5px;color:var(--text-light);}
+  .user-chip .chev{color:var(--text-light);font-size:11px;margin-left:2px;}
+
+  /* ===== CONTENT ===== */
+  .content{padding:24px 32px 0;}
+
+  .steps{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 18px;display:flex;gap:8px;overflow-x:auto;margin-bottom:20px;
+  }
+  .step{
+    display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;
+    font-size:13.5px;font-weight:600;color:var(--text-mid);white-space:nowrap;cursor:pointer;
+  }
+  .step .num{
+    width:20px;height:20px;border-radius:50%;background:var(--border);color:var(--text-mid);
+    font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .step.active{background:var(--blue-light);color:var(--blue);}
+  .step.active .num{background:var(--blue);color:#fff;}
+
+  .grid{
+    display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start;
+  }
+
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;
+  }
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px;flex-wrap:wrap;}
+  .card-head h2{font-size:17px;font-weight:700;}
+  .card-head p{font-size:12.5px;color:var(--text-light);margin-top:3px;}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{font-size:12.5px;font-weight:600;color:var(--text-mid);}
+  .field input, .field select, .field textarea{
+    border:1px solid var(--border);border-radius:8px;padding:10px 12px;
+    font-size:13.5px;color:var(--text-dark);font-family:inherit;background:#fff;
+    width:100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-light);
+  }
+  .phone-field{display:flex;gap:8px;}
+  .phone-field select{width:82px;flex-shrink:0;}
+  textarea{resize:vertical;min-height:110px;}
+  .char-count{text-align:right;font-size:11px;color:var(--text-light);margin-top:-4px;}
+
+  .card-footer{
+    display:flex;justify-content:space-between;align-items:center;margin-top:26px;flex-wrap:wrap;gap:12px;
+  }
+
+  /* ===== PREVIEW PANEL ===== */
+  .preview-toolbar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 18px;margin-bottom:14px;flex-wrap:wrap;
+  }
+  .preview-toolbar label{font-size:11.5px;color:var(--text-light);display:block;margin-bottom:6px;}
+  .template-select{display:flex;flex-direction:column;}
+  .template-select select{
+    border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;min-width:150px;
+  }
+  .swatches{display:flex;gap:8px;align-items:center;}
+  .swatch{width:16px;height:16px;border-radius:50%;cursor:pointer;border:2px solid transparent;}
+  .swatch.selected{border-color:#000;}
+
+  .resume{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;display:grid;grid-template-columns:190px 1fr;gap:24px;
+  }
+  .resume-side{border-right:1px solid var(--border);padding-right:20px;}
+  .avatar{
+    width:100px;height:100px;border-radius:50%;overflow:hidden;margin-bottom:16px;
+    background:#e2e8f0;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  .resume-side h4{
+    font-size:12px;letter-spacing:.5px;color:var(--text-light);font-weight:700;
+    margin:18px 0 10px;text-transform:uppercase;
+  }
+  .resume-side h4:first-of-type{margin-top:0;}
+  .resume-side ul li{
+    font-size:12.5px;color:var(--text-mid);margin-bottom:7px;position:relative;padding-left:12px;
+  }
+  .resume-side ul li::before{
+    content:"•";position:absolute;left:0;color:var(--blue);
+  }
+  .lang-row{margin-bottom:10px;}
+  .lang-row .lang-name{font-size:12.5px;color:var(--text-mid);margin-bottom:5px;}
+  .lang-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+  .lang-bar span{display:block;height:100%;background:var(--blue);border-radius:3px;}
+
+  .resume-main h2{font-size:24px;font-weight:800;color:var(--text-dark);letter-spacing:.3px;}
+  .resume-main .role{color:var(--blue);font-weight:700;font-size:13px;margin:2px 0 12px;letter-spacing:.3px;}
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--text-mid);
+    padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;
+  }
+  .contact-row span{display:flex;align-items:center;gap:6px;}
+
+  .resume-main h3{
+    font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;
+    color:var(--text-dark);margin:18px 0 8px;
+  }
+  .resume-main h3:first-of-type{margin-top:0;}
+  .resume-main p.summary{font-size:12.8px;color:var(--text-mid);line-height:1.6;padding-bottom:14px;border-bottom:1px solid var(--border);}
+
+  .exp-item{margin-bottom:14px;}
+  .exp-item .exp-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;}
+  .exp-item .exp-title{font-size:13.5px;font-weight:700;}
+  .exp-item .exp-date{font-size:12px;color:var(--text-light);font-weight:600;}
+  .exp-item .exp-company{font-size:12.5px;color:var(--blue);font-weight:600;margin-bottom:6px;}
+  .exp-item ul li{font-size:12.3px;color:var(--text-mid);margin-bottom:4px;padding-left:14px;position:relative;line-height:1.5;}
+  .exp-item ul li::before{content:"•";position:absolute;left:0;color:var(--text-light);}
+
+  .edu-item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .edu-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .edu-item .exp-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;}
+  .edu-item .exp-title{font-size:13.5px;font-weight:700;}
+  .edu-item .exp-date{font-size:12px;color:var(--text-light);font-weight:600;}
+  .edu-item .edu-school{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+
+  .tip-bar{
+    margin-top:22px;background:var(--blue-light);border-radius:var(--radius) var(--radius) 0 0;
+    padding:16px 32px;display:flex;align-items:center;gap:10px;font-size:13px;color:#1e3a6f;
+  }
+  .tip-bar b{color:var(--blue);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px){
+    .grid{grid-template-columns:1fr;}
+  }
+  @media (max-width: 900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{
+      position:fixed;left:0;top:0;bottom:0;width:250px;z-index:50;
+      transform:translateX(-100%);transition:transform .25s ease;
+    }
+    .sidebar.open{transform:translateX(0);}
+    .content{padding:20px 16px 0;}
+    .topbar{padding:16px;}
+  }
+  @media (max-width: 620px){
+    .form-grid{grid-template-columns:1fr;}
+    .resume{grid-template-columns:1fr;}
+    .resume-side{border-right:none;border-bottom:1px solid var(--border);padding-right:0;padding-bottom:18px;}
+    .card{padding:18px;}
+    .topbar h1{font-size:18px;}
+    .steps{gap:4px;}
+    .step{padding:7px 10px;font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">⚓</div>
+      <div class="brand-text">
+        <div class="name">Sea<span>Connect</span></div>
+        <div class="sub">Solutions Pvt. Ltd.</div>
+      </div>
+    </div>
+
+    <div class="nav-list">
+      <div class="nav-item"><span class="icon">🏠</span>Dashboard</div>
+      <div class="nav-item"><span class="icon">👤</span>My Profile</div>
+      <div class="nav-item"><span class="icon">☁️</span>Upload Resume</div>
+      <div class="nav-item active"><span class="icon">📄</span>Resume Builder</div>
+      <div class="nav-item"><span class="icon">📣</span>Email Campaigns</div>
+      <div class="nav-item"><span class="icon">🎯</span>Email Tracking</div>
+      <div class="nav-item"><span class="icon">⭐</span>Shortlisted<span class="badge">12</span></div>
+      <div class="nav-item"><span class="icon">✉️</span>Messages<span class="badge">5</span></div>
+      <div class="nav-item"><span class="icon">📝</span>Cover Letters</div>
+      <div class="nav-item"><span class="icon">💳</span>Plans & Billing</div>
+      <div class="nav-item"><span class="icon">🎁</span>Refer & Earn</div>
+      <div class="nav-item"><span class="icon">⚙️</span>Settings</div>
+      <div class="nav-item"><span class="icon">🎧</span>Help & Support</div>
+      <div class="nav-item"><span class="icon">↪️</span>Logout</div>
+    </div>
+
+    <div class="upgrade-card">
+      <div class="crown">👑</div>
+      <h4>Upgrade to Premium</h4>
+      <p>Unlock more features and grow your career faster.</p>
+      <a class="upgrade-btn" href="#">Upgrade Now</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</span>
+        <div>
+          <h1>Resume Builder</h1>
+          <div class="subtitle">Create a professional resume that gets you noticed.</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="btn btn-outline">💾 Save</div>
+        <div class="btn btn-primary">⬇ Download Resume</div>
+        <div class="bell">🔔<span class="dot">0</span></div>
+        <div class="user-chip">
+          <img src="https://i.pravatar.cc/80?img=13" alt="Rahul Sharma">
+          <div>
+            <div class="u-name">Rahul Sharma</div>
+            <div class="u-role">Deck Cadet</div>
+          </div>
+          <span class="chev">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="steps">
+        <div class="step active"><span class="num">1</span>Personal Info</div>
+        <div class="step"><span class="num">2</span>Sea Experience</div>
+        <div class="step"><span class="num">3</span>Education</div>
+        <div class="step"><span class="num">4</span>Skills</div>
+        <div class="step"><span class="num">5</span>Certificates</div>
+        <div class="step"><span class="num">6</span>Review</div>
+      </div>
+
+      <div class="grid">
+        <!-- FORM CARD -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Personal Information</h2>
+              <p>Add your personal details as you want them to appear in your resume.</p>
+            </div>
+            <div class="btn btn-outline small">⬆ Import from Resume</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" value="Rahul Sharma">
+            </div>
+            <div class="field">
+              <label>Current Position</label>
+              <input type="text" value="Deck Cadet">
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" value="rahulsharma@email.com">
+            </div>
+            <div class="field">
+              <label>Phone Number</label>
+              <div class="phone-field">
+                <select><option>🇮🇳 +91</option></select>
+                <input type="text" value="12345 67890">
+              </div>
+            </div>
+            <div class="field">
+              <label>Date of Birth</label>
+              <input type="text" value="15 Aug 1999">
+            </div>
+            <div class="field">
+              <label>Nationality</label>
+              <select>
+                <option>Indian</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Address</label>
+              <input type="text" value="Mumbai, Maharashtra, India - 400001">
+            </div>
+            <div class="field full">
+              <label>Professional Summary</label>
+              <p style="font-size:12px;color:var(--text-light);margin-bottom:2px;">Write a short summary about yourself.</p>
+              <textarea>Motivated and dedicated Deck Cadet with strong navigation and team collaboration skills. Eager to learn and grow in the shipping industry.</textarea>
+              <div class="char-count">120/500</div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="btn btn-outline">↻ Save & Next</div>
+            <div class="btn btn-primary">Next: Sea Experience →</div>
+          </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div>
+          <div class="preview-toolbar">
+            <div class="template-select">
+              <label>Choose Template</label>
+              <select>
+                <option>Modern Blue</option>
+              </select>
+            </div>
+            <div class="swatches">
+              <span class="swatch selected" style="background:#2563eb;"></span>
+              <span class="swatch" style="background:#1e293b;"></span>
+              <span class="swatch" style="background:#16a34a;"></span>
+              <span class="swatch" style="background:#9333ea;"></span>
+              <span class="swatch" style="background:#111827;"></span>
+            </div>
+            <div class="btn btn-outline small">⤢ Preview Fullscreen</div>
+          </div>
+
+          <div class="resume">
+            <div class="resume-side">
+              <div class="avatar"><img src="https://i.pravatar.cc/200?img=13" alt="Rahul Sharma"></div>
+
+              <h4>Skills</h4>
+              <ul>
+                <li>Navigation</li>
+                <li>Chart Reading</li>
+                <li>Teamwork</li>
+                <li>Communication</li>
+                <li>Safety Procedures</li>
+                <li>Problem Solving</li>
+                <li>Microsoft Office</li>
+              </ul>
+
+              <h4>Certificates</h4>
+              <ul>
+                <li>STCW Basic Training</li>
+                <li>Proficiency in Survival Craft & Rescue Boats</li>
+                <li>Fire Prevention & Fire Fighting</li>
+                <li>Medical First Aid</li>
+              </ul>
+
+              <h4>Languages</h4>
+              <div class="lang-row">
+                <div class="lang-name">English</div>
+                <div class="lang-bar"><span style="width:90%"></span></div>
+              </div>
+              <div class="lang-row">
+                <div class="lang-name">Hindi</div>
+                <div class="lang-bar"><span style="width:95%"></span></div>
+              </div>
+              <div class="lang-row">
+                <div class="lang-name">Marathi</div>
+                <div class="lang-bar"><span style="width:60%"></span></div>
+              </div>
+            </div>
+
+            <div class="resume-main">
+              <h2>RAHUL SHARMA</h2>
+              <div class="role">DECK CADET</div>
+              <div class="contact-row">
+                <span>✉️ rahulsharma@email.com</span>
+                <span>📞 +91 12345 67890</span>
+                <span>📍 Mumbai, Maharashtra, India</span>
+                <span>🎂 15 Aug 1999</span>
+                <span>🏳️ Indian</span>
+              </div>
+
+              <h3>Professional Summary</h3>
+              <p class="summary">Motivated and dedicated Deck Cadet with strong navigation and team collaboration skills. Eager to learn and grow in the shipping industry.</p>
+
+              <h3>Sea Experience</h3>
+              <div class="exp-item">
+                <div class="exp-top">
+                  <span class="exp-title">Deck Cadet</span>
+                  <span class="exp-date">Jan 2024 - Present</span>
+                </div>
+                <div class="exp-company">Anglo-Eastern Ship Management</div>
+                <ul>
+                  <li>Assisting in navigation and watchkeeping duties.</li>
+                  <li>Maintaining deck records and logs.</li>
+                  <li>Ensuring safety procedures are followed onboard.</li>
+                </ul>
+              </div>
+              <div class="exp-item">
+                <div class="exp-top">
+                  <span class="exp-title">Trainee Deck Cadet</span>
+                  <span class="exp-date">Jul 2023 - Dec 2023</span>
+                </div>
+                <div class="exp-company">Maersk Line</div>
+                <ul>
+                  <li>Assisted in cargo operations and mooring.</li>
+                  <li>Participated in drills and safety training.</li>
+                  <li>Learned ship handling and basic navigation.</li>
+                </ul>
+              </div>
+
+              <h3>Education</h3>
+              <div class="edu-item">
+                <div class="exp-top">
+                  <span class="exp-title">B.Sc. Nautical Science</span>
+                  <span class="exp-date">2020 - 2023</span>
+                </div>
+                <div class="edu-school">Tolani Maritime Institute, Pune</div>
+              </div>
+              <div class="edu-item">
+                <div class="exp-top">
+                  <span class="exp-title">Higher Secondary (Science)</span>
+                  <span class="exp-date">2018 - 2020</span>
+                </div>
+                <div class="edu-school">St. Xavier's College, Mumbai</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-bar">
+        💡 <span><b>Tip:</b> Make sure to review your resume carefully before downloading. A well-crafted resume increases your chances of getting noticed.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

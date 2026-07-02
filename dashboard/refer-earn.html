@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeaConnect Solutions — Refer &amp; Earn</title>
+<style>
+  :root{
+    --navy:#101a3e;
+    --blue:#2f6bff;
+    --blue-light:#eaf1ff;
+    --bg:#f4f6fb;
+    --card-border:#ecedf3;
+    --text-dark:#111827;
+    --text-mid:#6b7280;
+    --text-light:#9aa1b1;
+    --green-bg:#e7f6ec;
+    --green-text:#1e9e4e;
+    --purple-bg:#f1ecfd;
+    --purple-text:#7c4ce0;
+    --amber-bg:#fdf1de;
+    --amber-text:#e69518;
+    --sidebar-w:238px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar{width:var(--sidebar-w);background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:22px 16px;flex-shrink:0;
+    position:fixed;top:0;left:0;bottom:0;z-index:1000;overflow-y:auto;transition:transform .25s ease;}
+  .brand{display:flex;align-items:center;gap:10px;padding:0 6px 22px 6px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:14px;}
+  .brand-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .brand-text .name{font-size:16px;font-weight:700;line-height:1.1;}
+  .brand-text .name span{color:#4d8bff;}
+  .brand-text .sub{font-size:10px;color:#9aa4c4;letter-spacing:.3px;}
+  nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;font-size:13.5px;color:#c4c9de;text-decoration:none;cursor:pointer;position:relative;transition:background .15s;}
+  .nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.85;}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-item.active{background:var(--blue);color:#fff;}
+  .nav-item.active svg{opacity:1;}
+  .nav-badge{margin-left:auto;background:rgba(255,255,255,0.18);font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;}
+  .promo{margin-top:16px;background:linear-gradient(135deg,#2b3f8f,#3a52b0);border-radius:12px;padding:16px;font-size:12.5px;}
+  .promo .crown{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:700;color:#ffd76b;}
+  .promo p{color:#c9d0ea;font-size:12px;line-height:1.4;margin-bottom:12px;}
+  .promo button{width:100%;background:#fff;color:var(--navy);border:none;padding:9px 0;border-radius:7px;font-weight:700;font-size:12.5px;cursor:pointer;}
+
+  /* SIDEBAR OVERLAY (mobile/tablet) */
+  .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(9,13,30,0.5);z-index:900;}
+  .sidebar-close{display:none;position:absolute;top:18px;right:14px;background:rgba(255,255,255,0.08);border:none;color:#fff;width:30px;height:30px;border-radius:7px;cursor:pointer;align-items:center;justify-content:center;}
+
+  /* MAIN */
+  .main{flex:1;padding:22px 26px 26px 26px;overflow-x:hidden;margin-left:var(--sidebar-w);min-width:0;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap;}
+  .topbar-left{display:flex;align-items:center;gap:16px;min-width:0;}
+  .hamburger{cursor:pointer;color:#374151;display:none;flex-shrink:0;}
+  .topbar h1{font-size:20px;font-weight:700;color:var(--text-dark);}
+  .topbar .subtitle{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+  .topbar-right{display:flex;align-items:center;gap:18px;}
+  .bell-wrap{position:relative;cursor:pointer;color:#4b5563;}
+  .bell-badge{position:absolute;top:-6px;right:-7px;background:#e0453f;color:#fff;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .user-block{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#ddd;flex-shrink:0;}
+  .user-name{font-size:13.5px;font-weight:700;color:var(--text-dark);}
+  .user-role{font-size:11.5px;color:var(--text-mid);}
+  .chevron{color:#9aa1b1;margin-left:2px;}
+  .user-text{white-space:nowrap;}
+
+  .card{background:#fff;border:1px solid var(--card-border);border-radius:12px;}
+
+  /* STAT CARDS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+  .stat-card{padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;min-width:0;}
+  .stat-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+  .stat-icon.blue{background:var(--blue-light);color:var(--blue);}
+  .stat-icon.green{background:var(--green-bg);color:var(--green-text);}
+  .stat-icon.purple{background:var(--purple-bg);color:var(--purple-text);}
+  .stat-icon.amber{background:var(--amber-bg);color:var(--amber-text);}
+  .stat-label{font-size:12.5px;color:var(--text-mid);display:flex;align-items:center;gap:5px;}
+  .stat-value{font-size:22px;font-weight:800;color:var(--text-dark);margin-top:-6px;}
+  .stat-sub{font-size:11px;color:var(--text-light);margin-top:-6px;}
+  .info-icon{color:var(--text-light);cursor:pointer;}
+
+  /* MIDDLE GRID */
+  .content-grid{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:20px;align-items:start;margin-bottom:20px;}
+
+  /* LEFT COLUMN */
+  .left-col{display:flex;flex-direction:column;gap:20px;min-width:0;}
+  .panel{padding:20px;}
+  .panel h3{font-size:15px;font-weight:700;margin-bottom:4px;}
+  .panel .desc{font-size:12px;color:var(--text-mid);margin-bottom:16px;line-height:1.4;}
+
+  .link-box{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .link-input{flex:1;min-width:0;border:1px solid var(--card-border);border-radius:8px;padding:11px 14px;font-size:12.5px;color:var(--text-dark);background:#f9fafc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .btn-copy{display:flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border:none;font-size:12.5px;font-weight:700;padding:0 16px;border-radius:8px;cursor:pointer;white-space:nowrap;height:40px;}
+
+  .share-label{font-size:12px;color:var(--text-mid);margin-bottom:10px;}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .share-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;flex-shrink:0;}
+  .share-icon.more{background:#fff;border:1px solid var(--card-border);color:var(--text-mid);}
+
+  .steps{position:relative;margin-top:4px;}
+  .step{display:flex;gap:14px;position:relative;padding-bottom:22px;}
+  .step:last-child{padding-bottom:0;}
+  .step-num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0;position:relative;z-index:1;}
+  .step-line{position:absolute;left:17px;top:34px;bottom:0;width:2px;background:#e5e8f0;}
+  .step-title{font-size:13.5px;font-weight:700;margin-bottom:3px;}
+  .step-text{font-size:12px;color:var(--text-mid);line-height:1.45;}
+  .link-terms{display:flex;align-items:center;gap:4px;color:var(--blue);font-size:12.5px;font-weight:600;margin-top:18px;cursor:pointer;}
+
+  /* MIDDLE COLUMN: REFERRALS */
+  .referrals-panel{padding:20px;min-width:0;}
+  .ref-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .ref-header h3{font-size:15px;font-weight:700;}
+  .ref-tabs{display:flex;gap:22px;border-bottom:1px solid var(--card-border);margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .ref-tab{font-size:12.5px;color:var(--text-mid);padding-bottom:10px;border-bottom:2px solid transparent;cursor:pointer;font-weight:500;white-space:nowrap;}
+  .ref-tab.active{color:var(--blue);font-weight:700;border-bottom-color:var(--blue);}
+
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.ref-table{width:100%;border-collapse:collapse;min-width:480px;}
+  .ref-table th{font-size:11px;color:var(--text-light);text-align:left;padding:6px 0 10px 0;font-weight:600;}
+  .ref-table td{padding:11px 8px 11px 0;border-top:1px solid var(--card-border);vertical-align:middle;}
+  .ref-person{display:flex;align-items:center;gap:10px;}
+  .ref-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#ddd;}
+  .ref-name{font-size:13px;font-weight:700;white-space:nowrap;}
+  .ref-email{font-size:11px;color:var(--text-light);white-space:nowrap;}
+  .ref-status{font-size:11px;font-weight:700;padding:4px 11px;border-radius:12px;display:inline-block;white-space:nowrap;}
+  .ref-status.successful{background:var(--green-bg);color:var(--green-text);}
+  .ref-status.pending{background:var(--amber-bg);color:var(--amber-text);}
+  .ref-status.expired{background:#eef0f4;color:#8a90a0;}
+  .ref-date{font-size:12px;color:var(--text-mid);white-space:nowrap;}
+  .ref-reward{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap;}
+  .ref-reward-icon{flex-shrink:0;}
+  .ref-reward-icon.ok{color:var(--green-text);}
+  .ref-reward-icon.pending{color:var(--amber-text);}
+  .ref-reward-icon.x{color:var(--text-light);}
+
+  .view-all-link{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--blue);font-size:12.5px;font-weight:600;margin-top:16px;cursor:pointer;}
+
+  /* RIGHT COLUMN */
+  .right-col{display:flex;flex-direction:column;gap:20px;min-width:0;}
+  .rewards-panel{padding:20px;position:relative;overflow:hidden;}
+  .rewards-panel h3{font-size:15px;font-weight:700;margin-bottom:14px;}
+  .balance-label{font-size:12px;color:var(--text-mid);margin-bottom:2px;}
+  .balance-value{font-size:30px;font-weight:800;color:var(--green-text);margin-bottom:8px;}
+  .balance-note{font-size:11.5px;color:var(--text-mid);line-height:1.4;max-width:150px;margin-bottom:18px;}
+  .btn-withdraw{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green-text);color:#fff;border:none;font-size:13px;font-weight:700;padding:12px 0;border-radius:9px;cursor:pointer;margin-bottom:12px;}
+  .withdraw-history{display:flex;align-items:center;gap:4px;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .gift-decor{position:absolute;right:14px;top:60px;opacity:0.9;}
+
+  .top-referrers-panel{padding:20px;}
+  .tr-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px;flex-wrap:wrap;}
+  .tr-header h3{font-size:15px;font-weight:700;}
+  .month-select{border:1px solid var(--card-border);border-radius:7px;padding:6px 24px 6px 10px;font-size:11.5px;color:var(--text-dark);background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="%236b7280" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 8px center;appearance:none;cursor:pointer;}
+
+  .referrer-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .rank-num{font-size:12px;font-weight:700;color:var(--text-light);width:14px;flex-shrink:0;}
+  .referrer-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#ddd;}
+  .referrer-info{flex:1;min-width:0;}
+  .referrer-name{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .referrer-count{font-size:11px;color:var(--text-light);}
+  .referrer-amount{font-size:13px;font-weight:800;color:var(--text-dark);flex-shrink:0;}
+
+  .view-leaderboard{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--blue);font-size:12.5px;font-weight:600;margin-top:6px;cursor:pointer;}
+
+  /* BOTTOM BANNER */
+  .bonus-banner{
+    background:linear-gradient(90deg,#eef2ff,#f5eefc);
+    border:1px solid #e2e0f7;
+    border-radius:14px;
+    padding:28px 34px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:30px;
+  }
+  .bonus-illustration{width:170px;height:150px;flex-shrink:0;}
+  .bonus-mid h4{font-size:19px;font-weight:800;margin-bottom:6px;}
+  .bonus-mid p{font-size:13px;color:var(--text-mid);margin-bottom:18px;}
+  .bonus-tiers{display:flex;gap:14px;flex-wrap:wrap;}
+  .bonus-tier{
+    background:#fff;border:1px solid var(--card-border);border-radius:10px;
+    padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+    gap:20px;min-width:170px;flex:1;
+  }
+  .bonus-tier .bt-title{font-size:12.5px;font-weight:700;color:var(--text-dark);}
+  .bonus-tier .bt-sub{font-size:12px;font-weight:700;margin-top:3px;}
+  .bonus-tier .bt-sub.earned{color:var(--green-text);}
+  .bonus-tier .bt-sub.locked{color:var(--text-mid);}
+  .bt-icon{flex-shrink:0;}
+  .bt-icon.check{color:var(--green-text);}
+  .bt-icon.lock{color:var(--text-light);}
+  .gift-illustration{flex-shrink:0;}
+
+  /* ============ RESPONSIVE ============ */
+
+  /* Tablet: two-column content grid, sidebar becomes off-canvas */
+  @media (max-width: 1180px){
+    .content-grid{grid-template-columns:1fr 1fr;}
+    .referrals-panel{grid-column:1 / -1;}
+  }
+
+  @media (max-width: 1024px){
+    .sidebar{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,0.25);}
+    .sidebar.open{transform:translateX(0);}
+    .sidebar-close{display:flex;}
+    .main{margin-left:0;}
+    .hamburger{display:block;}
+    body.sidebar-open .sidebar-overlay{display:block;}
+  }
+
+  @media (max-width: 900px){
+    .content-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .bonus-banner{grid-template-columns:1fr;text-align:center;}
+    .bonus-illustration,.gift-illustration{margin:0 auto;}
+    .bonus-tiers{justify-content:center;}
+  }
+
+  @media (max-width: 640px){
+    .main{padding:16px 14px 22px 14px;}
+    .stats{grid-template-columns:1fr 1fr;gap:10px;}
+    .stat-card{padding:14px;}
+    .stat-value{font-size:19px;}
+    .topbar h1{font-size:18px;}
+    .user-role,.chevron{display:none;}
+    .user-block{gap:8px;}
+    .avatar{width:32px;height:32px;}
+    .card, .panel, .referrals-panel, .rewards-panel, .top-referrers-panel{border-radius:10px;}
+    .panel, .referrals-panel, .rewards-panel, .top-referrers-panel{padding:16px;}
+    .bonus-banner{padding:22px 18px;}
+    .bonus-illustration{width:130px;height:112px;}
+    .gift-illustration{width:110px;height:110px;}
+    .bonus-tier{min-width:100%;}
+    .link-box{flex-direction:column;}
+    .btn-copy{justify-content:center;padding:11px 0;}
+    .promo{display:none;}
+  }
+
+  @media (max-width: 420px){
+    .stats{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile/tablet) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="brand">
+    <div class="brand-icon">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <circle cx="17" cy="17" r="15.5" stroke="#5c8dff" stroke-width="1.4"/>
+        <path d="M17 4 L17 30 M4 17 L30 17 M8 8 L26 26 M26 8 L8 26" stroke="#5c8dff" stroke-width="0.8" opacity="0.6"/>
+        <path d="M17 8 C13 12 13 18 17 24 C21 18 21 12 17 8 Z" fill="#5c8dff"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="name">Sea<span>Connect</span></div>
+      <div class="sub">Solutions Pvt. Ltd.</div>
+    </div>
+  </div>
+
+  <nav>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9"/></svg>Dashboard</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>My Profile</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Upload Resume</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Resume Builder</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9 6 9-6"/><path d="M21 4l-9 8-9-8"/><path d="M3 12l6-3M21 12l-6-3"/></svg>Email Campaigns</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Email Tracking</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 7.1L12 17.8 5.8 21.3 7 14.2 2 9.3l7.1-.7z"/></svg>Shortlisted<span class="nav-badge">12</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.6 8.6 0 01-4-.9L3 20l1.1-4.7A8.4 8.4 0 013 11.5 8.5 8.5 0 0111.5 3 8.5 8.5 0 0121 11.5z"/></svg>Messages<span class="nav-badge">5</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 9h4"/></svg>Cover Letters</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Plans &amp; Billing</a>
+    <a class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><path d="M2 7l10-5 10 5-10 5z"/><path d="M12 12v9"/></svg>Refer &amp; Earn</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.65 1.65 0 00-1.8-.3 1.65 1.65 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.65 1.65 0 00-1-1.5 1.65 1.65 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.65 1.65 0 00.3-1.8 1.65 1.65 0 00-1.5-1H3a2 2 0 010-4h.1a1.65 1.65 0 001.5-1 1.65 1.65 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.65 1.65 0 001.8.3H9a1.65 1.65 0 001-1.5V3a2 2 0 014 0v.1a1.65 1.65 0 001 1.5 1.65 1.65 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.65 1.65 0 00-.3 1.8V9a1.65 1.65 0 001.5 1H21a2 2 0 010 4h-.1a1.65 1.65 0 00-1.5 1z"/></svg>Settings</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>Help &amp; Support</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</a>
+  </nav>
+
+  <div class="promo">
+    <div class="crown">&#9813; Upgrade to Premium</div>
+    <p>Unlock unlimited features and grow your career faster.</p>
+    <button>Upgrade Now</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <svg class="hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="openSidebar()"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <div>
+        <h1>Refer &amp; Earn</h1>
+        <div class="subtitle">Invite your friends and earn exclusive rewards.</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="bell-wrap">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="bell-badge">3</span>
+      </div>
+      <div class="user-block">
+        <img class="avatar" src="https://i.pravatar.cc/80?img=13" alt="avatar">
+        <div class="user-text">
+          <div class="user-name">Rahul Sharma</div>
+          <div class="user-role">Deck Cadet</div>
+        </div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="card stat-card">
+      <div class="stat-icon blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="17" cy="8" r="2.6"/><path d="M16 14.3c2.9.5 5 2.5 5 5.7"/></svg></div>
+      <div class="stat-label">Total Referrals</div>
+      <div class="stat-value">18</div>
+      <div class="stat-sub">All time</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+      <div class="stat-label">Successful Referrals</div>
+      <div class="stat-value">7</div>
+      <div class="stat-sub">Completed Signups</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon purple"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><path d="M2 7l10-5 10 5-10 5z"/><path d="M12 12v9"/></svg></div>
+      <div class="stat-label">Rewards Earned</div>
+      <div class="stat-value">$70</div>
+      <div class="stat-sub">All time</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon amber"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h15a3 3 0 013 3v6a3 3 0 01-3 3H3z"/><path d="M17 12h2"/><path d="M3 7l3-4h9l3 4"/></svg></div>
+      <div class="stat-label">Pending Rewards <svg class="info-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+      <div class="stat-value">$30</div>
+      <div class="stat-sub">Will be credited soon</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+      <div class="card panel">
+        <h3>Your Referral Link</h3>
+        <div class="desc">Share your unique link and earn rewards when your friends sign up.</div>
+        <div class="link-box">
+          <div class="link-input">https://seaconnect.com/ref/rahulsharma123</div>
+          <button class="btn-copy">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+            Copy Link
+          </button>
+        </div>
+        <div class="share-label">Share via</div>
+        <div class="share-row">
+          <div class="share-icon" style="background:#25D366;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8 8 0 1112 20z"/><path d="M17 14.2c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a6.6 6.6 0 01-3.3-2.9c-.2-.4.2-.4.6-1.3.1-.2 0-.4 0-.5s-.6-1.4-.8-1.9-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.4 2.4 0 00-.8 1.9c0 1.1.8 2.2.9 2.4a7.7 7.7 0 003.1 2.9c1.7.7 1.7.5 2 .5.5-.1 1.6-.6 1.8-1.3s.2-1.2.2-1.3-.2-.2-.5-.3z"/></svg>
+          </div>
+          <div class="share-icon" style="background:#1877F2;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg>
+          </div>
+          <div class="share-icon" style="background:#0A66C2;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+          </div>
+          <div class="share-icon" style="background:#7c4ce0;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 9h4"/></svg>
+          </div>
+          <div class="share-icon more">&#8942;</div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h3>How It Works</h3>
+        <div class="desc" style="margin-bottom:20px;"></div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-line"></div>
+            <div class="step-num" style="background:#2f6bff;">1</div>
+            <div>
+              <div class="step-title">Invite Your Friends</div>
+              <div class="step-text">Share your referral link with your friends who are job seekers.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"></div>
+            <div class="step-num" style="background:#1e9e4e;">2</div>
+            <div>
+              <div class="step-title">They Sign Up</div>
+              <div class="step-text">Your friend signs up on SeaConnect using your referral link.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:#e69518;">3</div>
+            <div>
+              <div class="step-title">You Earn Rewards</div>
+              <div class="step-text">Once your friend completes key actions, you earn exciting rewards.</div>
+            </div>
+          </div>
+        </div>
+        <div class="link-terms">View Terms &amp; Conditions <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE COLUMN: REFERRALS -->
+    <div class="card referrals-panel">
+      <div class="ref-header"><h3>Your Referrals</h3></div>
+      <div class="ref-tabs">
+        <div class="ref-tab active">All (18)</div>
+        <div class="ref-tab">Successful (7)</div>
+        <div class="ref-tab">Pending (6)</div>
+        <div class="ref-tab">Expired (5)</div>
+      </div>
+      <div class="table-scroll">
+      <table class="ref-table">
+        <thead>
+          <tr><th>Referred Friend</th><th>Status</th><th>Joined On</th><th>Reward</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="ref-person">
+                <img class="ref-avatar" src="https://i.pravatar.cc/64?img=12">
+                <div><div class="ref-name">Amit Verma</div><div class="ref-email">amit.verma@email.com</div></div>
+              </div>
+            </td>
+            <td><span class="ref-status successful">Successful</span></td>
+            <td class="ref-date">20 May 2025</td>
+            <td><div class="ref-reward">$10 <svg class="ref-reward-icon ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ref-person">
+                <img class="ref-avatar" src="https://i.pravatar.cc/64?img=47">
+                <div><div class="ref-name">Neha Singh</div><div class="ref-email">neha.singh@email.com</div></div>
+              </div>
+            </td>
+            <td><span class="ref-status successful">Successful</span></td>
+            <td class="ref-date">18 May 2025</td>
+            <td><div class="ref-reward">$10 <svg class="ref-reward-icon ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ref-person">
+                <img class="ref-avatar" src="https://i.pravatar.cc/64?img=33">
+                <div><div class="ref-name">Rohit Kumar</div><div class="ref-email">rohit.kumar@email.com</div></div>
+              </div>
+            </td>
+            <td><span class="ref-status pending">Pending</span></td>
+            <td class="ref-date">16 May 2025</td>
+            <td><div class="ref-reward">$10 <svg class="ref-reward-icon pending" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ref-person">
+                <img class="ref-avatar" src="https://i.pravatar.cc/64?img=45">
+                <div><div class="ref-name">Pooja Sharma</div><div class="ref-email">pooja.sharma@email.com</div></div>
+              </div>
+            </td>
+            <td><span class="ref-status pending">Pending</span></td>
+            <td class="ref-date">15 May 2025</td>
+            <td><div class="ref-reward">$10 <svg class="ref-reward-icon pending" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ref-person">
+                <img class="ref-avatar" src="https://i.pravatar.cc/64?img=14">
+                <div><div class="ref-name">Vikram Patel</div><div class="ref-email">vikram.patel@email.com</div></div>
+              </div>
+            </td>
+            <td><span class="ref-status expired">Expired</span></td>
+            <td class="ref-date">10 Apr 2025</td>
+            <td><div class="ref-reward">$0 <svg class="ref-reward-icon x" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="view-all-link">View All Referrals <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+      <div class="card rewards-panel">
+        <h3>Rewards</h3>
+        <div class="balance-label">Available Balance</div>
+        <div class="balance-value">$30</div>
+        <div class="balance-note">Pending balance will be credited shortly</div>
+        <button class="btn-withdraw">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg>
+          Withdraw Rewards
+        </button>
+        <div class="withdraw-history">View Withdrawal History <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+        <svg class="gift-decor" width="70" height="70" viewBox="0 0 70 70" fill="none">
+          <rect x="16" y="26" width="38" height="34" rx="3" fill="#bfe8cf"/>
+          <rect x="16" y="26" width="38" height="10" fill="#a6ddba"/>
+          <rect x="32" y="26" width="6" height="34" fill="#8fd1a9"/>
+          <path d="M35 26c-8-8-18-2-13 6" stroke="#7fc998" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M35 26c8-8 18-2 13 6" stroke="#7fc998" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="card top-referrers-panel">
+        <div class="tr-header">
+          <h3>Top Referrers</h3>
+          <select class="month-select"><option>This Month</option></select>
+        </div>
+        <div class="referrer-row">
+          <span class="rank-num">1</span>
+          <img class="referrer-avatar" src="https://i.pravatar.cc/64?img=8">
+          <div class="referrer-info"><div class="referrer-name">Arjun Mehta</div><div class="referrer-count">24 Referrals</div></div>
+          <div class="referrer-amount">$240</div>
+        </div>
+        <div class="referrer-row">
+          <span class="rank-num">2</span>
+          <img class="referrer-avatar" src="https://i.pravatar.cc/64?img=25">
+          <div class="referrer-info"><div class="referrer-name">Sneha Iyer</div><div class="referrer-count">18 Referrals</div></div>
+          <div class="referrer-amount">$180</div>
+        </div>
+        <div class="referrer-row">
+          <span class="rank-num">3</span>
+          <img class="referrer-avatar" src="https://i.pravatar.cc/80?img=13">
+          <div class="referrer-info"><div class="referrer-name">Rahul Sharma (You)</div><div class="referrer-count">7 Referrals</div></div>
+          <div class="referrer-amount">$70</div>
+        </div>
+        <div class="referrer-row">
+          <span class="rank-num">4</span>
+          <img class="referrer-avatar" src="https://i.pravatar.cc/64?img=51">
+          <div class="referrer-info"><div class="referrer-name">Karan Das</div><div class="referrer-count">6 Referrals</div></div>
+          <div class="referrer-amount">$60</div>
+        </div>
+        <div class="referrer-row" style="margin-bottom:6px;">
+          <span class="rank-num">5</span>
+          <img class="referrer-avatar" src="https://i.pravatar.cc/64?img=48">
+          <div class="referrer-info"><div class="referrer-name">Priya Nair</div><div class="referrer-count">5 Referrals</div></div>
+          <div class="referrer-amount">$50</div>
+        </div>
+        <div class="view-leaderboard">View Leaderboard <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BONUS BANNER -->
+  <div class="bonus-banner">
+    <svg class="bonus-illustration" viewBox="0 0 200 170" fill="none">
+      <circle cx="60" cy="45" r="20" fill="#2d2a3a"/>
+      <rect x="35" y="65" width="55" height="80" rx="18" fill="#2f6bff"/>
+      <circle cx="140" cy="50" r="19" fill="#3a2a20"/>
+      <rect x="115" y="70" width="55" height="80" rx="18" fill="#1e9e4e"/>
+      <rect x="70" y="60" width="18" height="40" rx="9" fill="#2d2a3a" transform="rotate(-30 79 80)"/>
+      <rect x="112" y="60" width="18" height="40" rx="9" fill="#3a2a20" transform="rotate(30 121 80)"/>
+      <rect x="30" y="130" width="24" height="24" rx="3" fill="#e69518"/>
+      <rect x="30" y="130" width="24" height="7" fill="#c8890f"/>
+      <rect x="150" y="128" width="26" height="26" rx="3" fill="#2f6bff"/>
+      <rect x="150" y="128" width="26" height="8" fill="#1e4fc7"/>
+      <circle cx="20" cy="30" r="3" fill="#e69518"/>
+      <circle cx="180" cy="25" r="3" fill="#7c4ce0"/>
+      <circle cx="100" cy="15" r="3" fill="#1e9e4e"/>
+    </svg>
+    <div class="bonus-mid">
+      <h4>Earn More with Bonus Rewards!</h4>
+      <p>Refer more friends and unlock exclusive bonus rewards.</p>
+      <div class="bonus-tiers">
+        <div class="bonus-tier">
+          <div><div class="bt-title">Refer 5 Friends</div><div class="bt-sub earned">Earn $25 Bonus</div></div>
+          <svg class="bt-icon check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+        </div>
+        <div class="bonus-tier">
+          <div><div class="bt-title">Refer 10 Friends</div><div class="bt-sub locked">Earn $75 Bonus</div></div>
+          <svg class="bt-icon lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg>
+        </div>
+        <div class="bonus-tier">
+          <div><div class="bt-title">Refer 20 Friends</div><div class="bt-sub locked">Earn $200 Bonus</div></div>
+          <svg class="bt-icon lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg>
+        </div>
+      </div>
+    </div>
+    <svg class="gift-illustration" width="140" height="140" viewBox="0 0 140 140" fill="none">
+      <circle cx="70" cy="70" r="10" fill="#e69518"/>
+      <circle cx="30" cy="100" r="7" fill="#e69518"/>
+      <circle cx="110" cy="95" r="8" fill="#e69518"/>
+      <circle cx="20" cy="60" r="5" fill="#7c4ce0"/>
+      <circle cx="120" cy="55" r="5" fill="#1e9e4e"/>
+      <rect x="35" y="60" width="70" height="55" rx="4" fill="#2f6bff"/>
+      <rect x="35" y="60" width="70" height="16" fill="#1e4fc7"/>
+      <rect x="63" y="60" width="14" height="55" fill="#1e4fc7"/>
+      <path d="M70 60c-14-14-32-4-24 10" stroke="#e69518" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M70 60c14-14 32-4 24 10" stroke="#e69518" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <rect x="18" y="100" width="30" height="24" rx="3" fill="#7c4ce0"/>
+      <rect x="18" y="100" width="30" height="8" fill="#653cb3"/>
+      <rect x="92" y="95" width="34" height="28" rx="3" fill="#1e9e4e"/>
+      <rect x="92" y="95" width="34" height="8" fill="#177f3f"/>
+    </svg>
+  </div>
+</main>
+
+<script>
+  function openSidebar(){
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').style.display = 'block';
+    document.body.classList.add('sidebar-open');
+  }
+  function closeSidebar(){
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').style.display = 'none';
+    document.body.classList.remove('sidebar-open');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeaConnect Solutions — Cover Letters</title>
+<style>
+  :root{
+    --navy:#101a3e;
+    --blue:#2f6bff;
+    --blue-light:#eaf1ff;
+    --bg:#f4f6fb;
+    --card-border:#ecedf3;
+    --text-dark:#111827;
+    --text-mid:#6b7280;
+    --text-light:#9aa1b1;
+    --green-bg:#e7f6ec;
+    --green-text:#1e9e4e;
+    --amber-bg:#fdf1de;
+    --amber-text:#c8890f;
+    --purple-bg:#f1ecfd;
+    --purple-text:#7c4ce0;
+    --sidebar-w:238px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:var(--sidebar-w);
+    background:var(--navy);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    padding:22px 16px;
+    flex-shrink:0;
+    position:fixed;top:0;left:0;bottom:0;
+    overflow-y:auto;z-index:60;
+    transition:transform .25s ease;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    padding:0 6px 22px 6px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:14px;
+  }
+  .brand-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .brand-text .name{font-size:16px;font-weight:700;line-height:1.1;}
+  .brand-text .name span{color:#4d8bff;}
+  .brand-text .sub{font-size:10px;color:#9aa4c4;letter-spacing:.3px;}
+
+  nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .nav-item{
+    display:flex;align-items:center;gap:12px;
+    padding:9px 12px;border-radius:8px;
+    font-size:13.5px;color:#c4c9de;text-decoration:none;
+    cursor:pointer;position:relative;transition:background .15s;
+    white-space:nowrap;
+  }
+  .nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.85;}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-item.active{background:var(--blue);color:#fff;}
+  .nav-item.active svg{opacity:1;}
+  .nav-badge{margin-left:auto;background:rgba(255,255,255,0.18);font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;}
+  .nav-item.active .nav-badge{background:rgba(255,255,255,0.25);}
+
+  .promo{
+    margin-top:16px;
+    background:linear-gradient(135deg,#2b3f8f,#3a52b0);
+    border-radius:12px;padding:16px;font-size:12.5px;
+  }
+  .promo .crown{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:700;color:#ffd76b;}
+  .promo p{color:#c9d0ea;font-size:12px;line-height:1.4;margin-bottom:12px;}
+  .promo button{width:100%;background:#fff;color:var(--navy);border:none;padding:9px 0;border-radius:7px;font-weight:700;font-size:12.5px;cursor:pointer;}
+
+  .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:55;}
+  .sidebar-overlay.show{display:block;}
+
+  /* MAIN LAYOUT */
+  .main{flex:1;min-width:0;padding:22px 26px 26px 26px;overflow-x:hidden;display:flex;flex-direction:column;margin-left:var(--sidebar-w);}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px;flex-wrap:wrap;}
+  .topbar-left{display:flex;align-items:center;gap:16px;min-width:0;}
+  .hamburger{cursor:pointer;color:#374151;display:none;flex-shrink:0;background:none;border:none;padding:0;}
+  .topbar h1{font-size:20px;font-weight:700;color:var(--text-dark);}
+  .topbar .subtitle{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+  .topbar-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .top-search{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid #e2e4ea;border-radius:8px;
+    padding:9px 12px;min-width:180px;flex:1 1 200px;max-width:280px;color:var(--text-light);background:#fff;
+  }
+  .top-search input{border:none;outline:none;font-size:12.5px;flex:1;color:var(--text-dark);background:transparent;min-width:0;}
+  .top-search input::placeholder{color:var(--text-light);}
+  .bell-wrap{position:relative;cursor:pointer;color:#4b5563;flex-shrink:0;}
+  .bell-badge{position:absolute;top:-6px;right:-7px;background:#e0453f;color:#fff;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .user-block{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0;}
+  .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#ddd;flex-shrink:0;}
+  .user-name{font-size:13.5px;font-weight:700;color:var(--text-dark);}
+  .user-role{font-size:11.5px;color:var(--text-mid);}
+  .chevron{color:#9aa1b1;margin-left:2px;}
+
+  /* THREE COLUMN CONTENT */
+  .content-grid{
+    display:grid;
+    grid-template-columns:340px 1fr 280px;
+    gap:20px;
+    align-items:start;
+    flex:1;
+  }
+
+  .card{background:#fff;border:1px solid var(--card-border);border-radius:12px;min-width:0;}
+
+  /* LEFT LIST PANEL */
+  .list-panel{padding:18px;}
+  .list-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .list-header h2{font-size:15.5px;font-weight:700;}
+  .btn-new{
+    display:flex;align-items:center;gap:6px;
+    background:var(--blue);color:#fff;border:none;
+    font-size:12px;font-weight:700;
+    padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;
+  }
+  .search-box{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid #e2e4ea;border-radius:8px;padding:9px 12px;
+    margin-bottom:14px;color:var(--text-light);
+  }
+  .search-box input{border:none;outline:none;font-size:12.5px;flex:1;color:var(--text-dark);min-width:0;}
+  .search-box input::placeholder{color:var(--text-light);}
+  .filter-btn{border:1px solid #e2e4ea;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#4b5563;cursor:pointer;flex-shrink:0;}
+  .search-row{display:flex;gap:8px;}
+  .search-row .search-box{flex:1;margin-bottom:0;}
+
+  .letter-item{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:12px;border-radius:10px;border:1px solid transparent;
+    margin-top:12px;cursor:pointer;
+  }
+  .letter-item.selected{background:var(--blue-light);border-color:#c8dbff;}
+  .letter-logo{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;border:1px solid var(--card-border);}
+  .letter-info{flex:1;min-width:0;}
+  .letter-info .lname{font-size:13.5px;font-weight:700;color:var(--text-dark);}
+  .letter-info .lrole{font-size:12px;color:var(--text-mid);margin:1px 0 2px 0;}
+  .letter-info .ldate{font-size:11px;color:var(--text-light);}
+  .letter-row-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;}
+  .tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap;}
+  .tag.used{background:var(--green-bg);color:var(--green-text);}
+  .tag.draft{background:var(--purple-bg);color:var(--purple-text);}
+  .tag.template{background:var(--amber-bg);color:var(--amber-text);}
+
+  .list-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--text-mid);flex-wrap:wrap;gap:8px;}
+  .page-controls{display:flex;align-items:center;gap:6px;}
+  .page-btn{width:28px;height:28px;border-radius:7px;border:1px solid #e2e4ea;background:#fff;font-size:12px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .page-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  /* MIDDLE EDITOR PANEL */
+  .editor-panel{padding:20px;display:flex;flex-direction:column;min-width:0;}
+  .editor-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+  .editor-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .editor-title-row h2{font-size:19px;font-weight:700;}
+  .used-pill{background:var(--green-bg);color:var(--green-text);font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;}
+  .editor-meta{font-size:12px;color:var(--text-mid);margin-top:4px;}
+  .editor-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .btn-primary{background:var(--blue);color:#fff;border:none;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .btn-outline{display:flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:1px solid var(--blue);font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;}
+  .more-dots{color:#9aa1b1;cursor:pointer;padding:6px;}
+
+  .toolbar{
+    display:flex;align-items:center;gap:6px;
+    border:1px solid #e2e4ea;border-radius:10px;
+    padding:8px 10px;margin:14px 0;flex-wrap:wrap;
+    overflow-x:auto;
+  }
+  .toolbar select{border:1px solid #e2e4ea;border-radius:6px;padding:6px 24px 6px 8px;font-size:12px;color:var(--text-dark);background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="%236b7280" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 8px center;appearance:none;flex-shrink:0;}
+  .toolbar .divider{width:1px;height:20px;background:#e2e4ea;margin:0 4px;flex-shrink:0;}
+  .tb-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#4b5563;cursor:pointer;flex-shrink:0;}
+  .tb-icon:hover{background:#f2f4f8;}
+
+  .editor-body{flex:1;font-size:14px;line-height:1.9;color:#1f2430;padding:6px 2px;}
+  .editor-body p{margin-bottom:16px;}
+
+  .editor-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border);font-size:12px;color:var(--text-mid);flex-wrap:wrap;gap:8px;}
+  .saved{display:flex;align-items:center;gap:6px;color:var(--green-text);font-weight:600;}
+
+  /* RIGHT PANEL */
+  .right-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+  .right-panel{padding:18px;}
+  .right-panel h3{font-size:14.5px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  .right-panel h3 .view-all{font-size:12px;font-weight:600;color:var(--blue);cursor:pointer;}
+
+  .company-detail{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;}
+  .company-detail .cd-logo{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;border:1px solid var(--card-border);}
+  .company-detail .cd-name{font-size:14px;font-weight:700;}
+  .company-detail .cd-sub{font-size:12px;color:var(--text-mid);margin:2px 0;}
+  .company-detail .cd-loc{font-size:11.5px;color:var(--text-light);}
+  .btn-view-company{width:100%;border:1px solid var(--blue);color:var(--blue);background:#fff;font-size:12.5px;font-weight:700;padding:9px 0;border-radius:8px;cursor:pointer;}
+
+  .score-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .score-circle{
+    width:60px;height:60px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:800;color:var(--green-text);
+    background:conic-gradient(var(--green-text) 0% 92%, #e6e9f0 92% 100%);
+    position:relative;flex-shrink:0;
+  }
+  .score-circle::before{content:'';position:absolute;width:46px;height:46px;background:#fff;border-radius:50%;}
+  .score-circle span{position:relative;z-index:1;}
+  .score-label{font-size:13px;font-weight:700;color:var(--text-dark);}
+  .score-sub{font-size:11.5px;color:var(--text-mid);margin-top:2px;}
+  .insight-list{display:flex;flex-direction:column;gap:9px;}
+  .insight-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-dark);}
+  .insight-item .check{color:var(--green-text);flex-shrink:0;}
+
+  .template-item{display:flex;align-items:center;gap:10px;margin-top:14px;}
+  .template-item:first-of-type{margin-top:0;}
+  .t-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .t-name{font-size:12.5px;font-weight:700;color:var(--text-dark);}
+  .t-used{font-size:11px;color:var(--text-mid);}
+
+  .ai-panel{background:linear-gradient(135deg,#eef2ff,#f3ecfd);border:1px solid #e2ddfa;padding:18px;}
+  .ai-panel h3{font-size:14px;font-weight:700;margin-bottom:8px;}
+  .ai-panel p{font-size:12px;color:var(--text-mid);line-height:1.5;margin-bottom:14px;}
+  .btn-generate{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid #c9bdf7;color:#6b3fd4;font-size:12.5px;font-weight:700;padding:10px 0;border-radius:8px;cursor:pointer;}
+
+  .tip-bar{
+    margin-top:20px;display:flex;align-items:center;gap:10px;
+    background:#eef2ff;border:1px solid #dde5fb;
+    border-radius:10px;padding:12px 16px;font-size:12.5px;color:#374151;
+  }
+  .tip-bar .bulb{width:26px;height:26px;border-radius:50%;background:#dbe6ff;display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0;}
+
+  /* ===================== RESPONSIVE ===================== */
+
+  /* Large tablets / small desktops: drop right column below, list+editor stay side by side */
+  @media (max-width:1240px){
+    .content-grid{grid-template-columns:300px 1fr;}
+    .right-col{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;}
+    .right-col .card{flex:1 1 220px;}
+  }
+
+  /* Tablets: stack list above editor, sidebar becomes drawer */
+  @media (max-width:980px){
+    .sidebar{transform:translateX(-100%);box-shadow:10px 0 30px rgba(0,0,0,0.25);}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;padding:18px 18px 24px 18px;}
+    .hamburger{display:block;}
+    .content-grid{grid-template-columns:1fr;}
+    .list-panel{max-height:420px;overflow-y:auto;}
+  }
+
+  @media (max-width:760px){
+    .right-col{flex-direction:column;}
+    .right-col .card{flex:1 1 auto;}
+    .top-search{order:3;max-width:none;flex:1 1 100%;}
+    .topbar-right{justify-content:flex-end;}
+  }
+
+  /* Phones */
+  @media (max-width:560px){
+    .main{padding:14px 14px 20px 14px;}
+    .topbar-right{width:100%;}
+    .top-search{flex:1 1 100%;}
+    .editor-top{flex-direction:column;align-items:stretch;}
+    .editor-actions{width:100%;}
+    .btn-primary, .btn-outline{flex:1;justify-content:center;}
+    .editor-title-row h2{font-size:16px;}
+    .list-header{flex-direction:column;align-items:flex-start;}
+    .btn-new{width:100%;justify-content:center;}
+    .search-row{flex-wrap:wrap;}
+    .list-footer{flex-direction:column;align-items:flex-start;}
+    .user-role, .user-name{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <circle cx="17" cy="17" r="15.5" stroke="#5c8dff" stroke-width="1.4"/>
+        <path d="M17 4 L17 30 M4 17 L30 17 M8 8 L26 26 M26 8 L8 26" stroke="#5c8dff" stroke-width="0.8" opacity="0.6"/>
+        <path d="M17 8 C13 12 13 18 17 24 C21 18 21 12 17 8 Z" fill="#5c8dff"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="name">Sea<span>Connect</span></div>
+      <div class="sub">Solutions Pvt. Ltd.</div>
+    </div>
+  </div>
+
+  <nav>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9"/></svg>Dashboard</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>My Profile</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Upload Resume</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Resume Builder</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9 6 9-6"/><path d="M21 4l-9 8-9-8"/><path d="M3 12l6-3M21 12l-6-3"/></svg>Email Campaigns</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Email Tracking</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 7.1L12 17.8 5.8 21.3 7 14.2 2 9.3l7.1-.7z"/></svg>Shortlisted<span class="nav-badge">12</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.6 8.6 0 01-4-.9L3 20l1.1-4.7A8.4 8.4 0 013 11.5 8.5 8.5 0 0111.5 3 8.5 8.5 0 0121 11.5z"/></svg>Messages<span class="nav-badge">5</span></a>
+    <a class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 9h4"/></svg>Cover Letters</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Plans &amp; Billing</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><path d="M2 7l10-5 10 5-10 5z"/><path d="M12 12v9"/></svg>Refer &amp; Earn</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.65 1.65 0 00-1.8-.3 1.65 1.65 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.65 1.65 0 00-1-1.5 1.65 1.65 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.65 1.65 0 00.3-1.8 1.65 1.65 0 00-1.5-1H3a2 2 0 010-4h.1a1.65 1.65 0 001.5-1 1.65 1.65 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.65 1.65 0 001.8.3H9a1.65 1.65 0 001-1.5V3a2 2 0 014 0v.1a1.65 1.65 0 001 1.5 1.65 1.65 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.65 1.65 0 00-.3 1.8V9a1.65 1.65 0 001.5 1H21a2 2 0 010 4h-.1a1.65 1.65 0 00-1.5 1z"/></svg>Settings</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>Help &amp; Support</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</a>
+  </nav>
+
+  <div class="promo">
+    <div class="crown">&#9813; Upgrade to Premium</div>
+    <p>Create unlimited cover letters and unlock AI writing assistant.</p>
+    <button>Upgrade Now</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div>
+        <h1>Cover Letters</h1>
+        <div class="subtitle">Create, manage and send personalized cover letters.</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="top-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search anything...">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="bell-wrap">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="bell-badge">3</span>
+      </div>
+      <div class="user-block">
+        <img class="avatar" src="https://i.pravatar.cc/80?img=13" alt="avatar">
+        <div>
+          <div class="user-name">Rahul Sharma</div>
+          <div class="user-role">Deck Cadet</div>
+        </div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- LEFT: LIST -->
+    <div class="card list-panel">
+      <div class="list-header">
+        <h2>My Cover Letters</h2>
+        <button class="btn-new">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          New Cover Letter
+        </button>
+      </div>
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search cover letters...">
+        </div>
+        <div class="filter-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        </div>
+      </div>
+
+      <div class="letter-item selected">
+        <div class="letter-logo" style="background:#fef4e5;color:#e39b1a;">&#9737;</div>
+        <div class="letter-info">
+          <div class="lname">Anglo Eastern</div>
+          <div class="lrole">Deck Cadet</div>
+          <div class="letter-row-bottom"><span class="ldate">20 May 2025</span><span class="tag used">Used</span></div>
+        </div>
+      </div>
+
+      <div class="letter-item">
+        <div class="letter-logo" style="background:#e8f1ff;color:#2f6bff;">&#9733;</div>
+        <div class="letter-info">
+          <div class="lname">Maersk Line</div>
+          <div class="lrole">Deck Cadet</div>
+          <div class="letter-row-bottom"><span class="ldate">18 May 2025</span><span class="tag used">Used</span></div>
+        </div>
+      </div>
+
+      <div class="letter-item">
+        <div class="letter-logo" style="background:#111;color:#fff;font-size:11px;">MSC</div>
+        <div class="letter-info">
+          <div class="lname">MSC Cruises</div>
+          <div class="lrole">Deck Cadet</div>
+          <div class="letter-row-bottom"><span class="ldate">16 May 2025</span><span class="tag draft">Draft</span></div>
+        </div>
+      </div>
+
+      <div class="letter-item">
+        <div class="letter-logo" style="background:#eafaf0;color:#1e9e4e;">&#127937;</div>
+        <div class="letter-info">
+          <div class="lname">Bernhard Schulte</div>
+          <div class="lrole">Deck Cadet</div>
+          <div class="letter-row-bottom"><span class="ldate">12 May 2025</span><span class="tag draft">Draft</span></div>
+        </div>
+      </div>
+
+      <div class="letter-item">
+        <div class="letter-logo" style="background:#123a5e;color:#fff;">S</div>
+        <div class="letter-info">
+          <div class="lname">Synergy Group</div>
+          <div class="lrole">Deck Cadet</div>
+          <div class="letter-row-bottom"><span class="ldate">08 May 2025</span><span class="tag template">Template</span></div>
+        </div>
+      </div>
+
+      <div class="letter-item">
+        <div class="letter-logo" style="background:#fde9f2;color:#d0177a;font-size:10px;">ONE</div>
+        <div class="letter-info">
+          <div class="lname">Ocean Network Express</div>
+          <div class="lrole">Deck Cadet</div>
+          <div class="letter-row-bottom"><span class="ldate">05 May 2025</span><span class="tag template">Template</span></div>
+        </div>
+      </div>
+
+      <div class="list-footer">
+        <span>Showing 1 to 6 of 12</span>
+        <div class="page-controls">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE: EDITOR -->
+    <div class="card editor-panel">
+      <div class="editor-top">
+        <div>
+          <div class="editor-title-row">
+            <h2>Anglo Eastern - Deck Cadet</h2>
+            <span class="used-pill">Used</span>
+          </div>
+          <div class="editor-meta">Created on 20 May 2025  &nbsp;&bull;&nbsp;  Last updated on 20 May 2025</div>
+        </div>
+        <div class="editor-actions">
+          <button class="btn-primary">Use This Letter</button>
+          <button class="btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.9L19 9.8l-4.1 3.6L16 19l-4-2.6L8 19l1.1-5.6L5 9.8l5.1-1.9z"/></svg>
+            AI Improve
+          </button>
+          <div class="more-dots">&#8942;</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select><option>Poppins</option></select>
+        <select><option>11</option></select>
+        <div class="divider"></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 4h6a3 3 0 010 6H7zM7 10h7a3 3 0 010 6H7z"/></svg></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4h6M8 20h6M13 4L11 20"/></svg></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v6a6 6 0 0012 0V4M4 20h16"/></svg></div>
+        <div class="divider"></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6H4M20 12H4M14 18H4"/></svg></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="1"/><circle cx="6" cy="12" r="1"/><circle cx="6" cy="18" r="1"/><path d="M4 6h1M4 12h1M4 18h1M10 6h11M10 12h11M10 18h11"/></svg></div>
+        <div class="divider"></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1.5-1.5"/></svg></div>
+        <div class="tb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7a5 5 0 010-10h2M15 7h2a5 5 0 010 10h-2M8 12h8"/></svg></div>
+        <div class="tb-icon">&#8230;</div>
+      </div>
+
+      <div class="editor-body">
+        <p>Dear Hiring Manager,</p>
+        <p>I am writing to express my sincere interest in the Deck Cadet position at Anglo Eastern, as advertised on your careers page. With a strong passion for maritime operations and a commitment to safety, I am confident in my ability to contribute effectively to your team.</p>
+        <p>I have recently completed my pre-sea training and hold all the necessary certifications including STCW Basic Training, Proficiency in Survival Craft &amp; Rescue Boats, and Advanced Fire Fighting. During my training, I gained hands-on experience in navigation, watchkeeping, and cargo handling procedures, which has strengthened my decision to build a long-term career at sea.</p>
+        <p>Anglo Eastern's reputation for excellence, operational standards, and commitment to cadet development resonates with my career goals. I am eager to learn from experienced professionals and contribute to the success of your vessels with dedication and discipline.</p>
+        <p>Thank you for considering my application. I look forward to the opportunity to discuss how I can contribute to your esteemed organization.</p>
+        <p>Sincerely,<br>Rahul Sharma<br>Deck Cadet</p>
+      </div>
+
+      <div class="editor-footer">
+        <span>Words: 162&nbsp;&nbsp;&nbsp;Characters: 1023</span>
+        <span class="saved"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Saved</span>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+      <div class="card right-panel">
+        <h3>Company Details</h3>
+        <div class="company-detail">
+          <div class="cd-logo" style="background:#fef4e5;color:#e39b1a;">&#9737;</div>
+          <div>
+            <div class="cd-name">Anglo Eastern</div>
+            <div class="cd-sub">Ship Management</div>
+            <div class="cd-loc">&#128205; Singapore</div>
+          </div>
+        </div>
+        <button class="btn-view-company">View Company</button>
+      </div>
+
+      <div class="card right-panel">
+        <h3>Letter Insights</h3>
+        <div class="score-row">
+          <div class="score-circle"><span>92</span></div>
+          <div>
+            <div class="score-label">Great Score!</div>
+            <div class="score-sub">Your cover letter is strong.</div>
+          </div>
+        </div>
+        <div class="insight-list">
+          <div class="insight-item"><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Good length</div>
+          <div class="insight-item"><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Personalized content</div>
+          <div class="insight-item"><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Relevant keywords</div>
+          <div class="insight-item"><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Professional tone</div>
+        </div>
+      </div>
+
+      <div class="card right-panel">
+        <h3>Templates <span class="view-all">View All</span></h3>
+        <div class="template-item">
+          <div class="t-icon" style="background:#eaf1ff;color:#2f6bff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+          <div>
+            <div class="t-name">General Application</div>
+            <div class="t-used">Used 128 times</div>
+          </div>
+        </div>
+        <div class="template-item">
+          <div class="t-icon" style="background:#fdf1de;color:#c8890f;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+          <div>
+            <div class="t-name">Experience Focused</div>
+            <div class="t-used">Used 96 times</div>
+          </div>
+        </div>
+        <div class="template-item">
+          <div class="t-icon" style="background:#fde9f2;color:#d0177a;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+          <div>
+            <div class="t-name">Career Change</div>
+            <div class="t-used">Used 54 times</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ai-panel">
+        <h3>AI Writing Assistant</h3>
+        <p>Let AI help you create a more personalized and impactful cover letter.</p>
+        <button class="btn-generate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.9L19 9.8l-4.1 3.6L16 19l-4-2.6L8 19l1.1-5.6L5 9.8l5.1-1.9z"/></svg>
+          Generate with AI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-bar">
+    <div class="bulb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1v.4h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg></div>
+    <span><strong>Tip:</strong> Personalize your cover letter for each company to increase your chances of getting noticed.</span>
+  </div>
+</main>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  function toggleSidebar(){
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  }
+  hamburgerBtn.addEventListener('click', toggleSidebar);
+  overlay.addEventListener('click', toggleSidebar);
+</script>
+
+</body>
+</html>

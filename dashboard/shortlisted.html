@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeaConnect Solutions — Shortlisted</title>
+<style>
+  :root{
+    --navy:#101a3e;
+    --navy-2:#152253;
+    --blue:#2f6bff;
+    --blue-light:#eaf1ff;
+    --bg:#f4f6fb;
+    --card-border:#ecedf3;
+    --text-dark:#111827;
+    --text-mid:#6b7280;
+    --text-light:#9aa1b1;
+    --green-bg:#e7f6ec;
+    --green-text:#1e9e4e;
+    --purple-bg:#f1ecfd;
+    --purple-text:#7c4ce0;
+    --amber-bg:#fdf1de;
+    --amber-text:#e69518;
+    --red-bg:#fde9e9;
+    --red-text:#e0453f;
+    --gray-bg:#eef0f4;
+    --gray-text:#8a90a0;
+    --sidebar-w:238px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width:var(--sidebar-w);
+    background:var(--navy);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    padding:22px 16px;
+    flex-shrink:0;
+    position:fixed;top:0;left:0;bottom:0;z-index:1000;
+    overflow-y:auto;
+    transition:transform .25s ease;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 6px 22px 6px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:14px;
+  }
+  .brand-icon{
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-text .name{
+    font-size:16px;font-weight:700;line-height:1.1;
+  }
+  .brand-text .name span{color:#4d8bff;}
+  .brand-text .sub{
+    font-size:10px;color:#9aa4c4;letter-spacing:.3px;
+  }
+
+  nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .nav-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 12px;
+    border-radius:8px;
+    font-size:13.5px;
+    color:#c4c9de;
+    text-decoration:none;
+    cursor:pointer;
+    position:relative;
+    transition:background .15s;
+  }
+  .nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.85;}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-item.active{
+    background:var(--blue);
+    color:#fff;
+  }
+  .nav-item.active svg{opacity:1;}
+  .nav-badge{
+    margin-left:auto;
+    background:rgba(255,255,255,0.18);
+    font-size:11px;
+    font-weight:700;
+    padding:1px 7px;
+    border-radius:9px;
+  }
+  .nav-item.active .nav-badge{background:rgba(255,255,255,0.25);}
+  .nav-badge.msg{background:var(--blue);}
+
+  .promo{
+    margin-top:16px;
+    background:linear-gradient(135deg,#2b3f8f,#3a52b0);
+    border-radius:12px;
+    padding:16px;
+    font-size:12.5px;
+  }
+  .promo .crown{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:700;color:#ffd76b;}
+  .promo p{color:#c9d0ea;font-size:12px;line-height:1.4;margin-bottom:12px;}
+  .promo button{
+    width:100%;
+    background:#fff;
+    color:var(--navy);
+    border:none;
+    padding:9px 0;
+    border-radius:7px;
+    font-weight:700;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+
+  /* SIDEBAR OVERLAY (mobile/tablet) */
+  .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(9,13,30,0.5);z-index:900;}
+  .sidebar-close{display:none;position:absolute;top:18px;right:14px;background:rgba(255,255,255,0.08);border:none;color:#fff;width:30px;height:30px;border-radius:7px;cursor:pointer;align-items:center;justify-content:center;}
+
+  /* MAIN */
+  .main{flex:1;padding:22px 30px 30px 30px;overflow-x:hidden;margin-left:var(--sidebar-w);min-width:0;}
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .topbar-left{display:flex;align-items:center;gap:16px;min-width:0;}
+  .hamburger{cursor:pointer;color:#374151;display:none;flex-shrink:0;}
+  .topbar h1{font-size:20px;font-weight:700;color:var(--text-dark);}
+  .topbar .subtitle{font-size:12.5px;color:var(--text-mid);margin-top:2px;}
+
+  .topbar-right{display:flex;align-items:center;gap:18px;}
+  .bell-wrap{position:relative;cursor:pointer;color:#4b5563;}
+  .bell-badge{
+    position:absolute;top:-6px;right:-7px;
+    background:#e0453f;color:#fff;
+    font-size:10px;font-weight:700;
+    width:16px;height:16px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .user-block{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#ddd;flex-shrink:0;}
+  .user-name{font-size:13.5px;font-weight:700;color:var(--text-dark);}
+  .user-role{font-size:11.5px;color:var(--text-mid);}
+  .chevron{color:#9aa1b1;margin-left:2px;}
+
+  /* STAT CARDS */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:16px;
+    margin-bottom:22px;
+  }
+  .stat-card{
+    background:#fff;
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:0;
+  }
+  .stat-icon{
+    width:38px;height:38px;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stat-icon.blue{background:var(--blue-light);color:var(--blue);}
+  .stat-icon.green{background:var(--green-bg);color:var(--green-text);}
+  .stat-icon.purple{background:var(--purple-bg);color:var(--purple-text);}
+  .stat-icon.amber{background:var(--amber-bg);color:var(--amber-text);}
+  .stat-icon.teal{background:#e2f6f7;color:#16a3ab;}
+  .stat-label{font-size:12.5px;color:var(--text-mid);}
+  .stat-value{font-size:22px;font-weight:800;color:var(--text-dark);margin-top:-6px;}
+  .stat-sub{font-size:11px;color:var(--text-light);margin-top:-6px;}
+
+  /* CONTENT CARD */
+  .content-card{
+    background:#fff;
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .tabs-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 20px;
+    border-bottom:1px solid var(--card-border);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .tabs{display:flex;gap:26px;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+  .tab{
+    font-size:13.5px;
+    color:var(--text-mid);
+    cursor:pointer;
+    padding-bottom:14px;
+    margin-bottom:-17px;
+    border-bottom:2px solid transparent;
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .tab.active{
+    color:var(--blue);
+    font-weight:700;
+    border-bottom-color:var(--blue);
+  }
+  .tools-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  select.status-select{
+    padding:8px 30px 8px 12px;
+    border:1px solid #e2e4ea;
+    border-radius:8px;
+    font-size:12.5px;
+    color:var(--text-dark);
+    background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="%236b7280" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 12px center;
+    appearance:none;
+    cursor:pointer;
+  }
+  .search-box{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid #e2e4ea;
+    border-radius:8px;
+    padding:8px 12px;
+    min-width:260px;
+    flex:1;
+    color:var(--text-light);
+  }
+  .search-box svg{flex-shrink:0;}
+  .search-box input{
+    border:none;outline:none;font-size:12.5px;flex:1;color:var(--text-dark);min-width:0;
+  }
+  .search-box input::placeholder{color:var(--text-light);}
+  .filter-btn{
+    border:1px solid #e2e4ea;border-radius:8px;
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+    color:#4b5563;cursor:pointer;
+    flex-shrink:0;
+  }
+
+  /* TABLE / ROWS */
+  .row{
+    display:flex;
+    align-items:center;
+    padding:18px 20px;
+    border-bottom:1px solid var(--card-border);
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .row:last-of-type{border-bottom:none;}
+  .col-company{
+    display:flex;align-items:center;gap:12px;
+    width:300px;flex-shrink:0;
+    min-width:0;
+  }
+  .company-logo{
+    width:44px;height:44px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:13px;flex-shrink:0;
+    border:1px solid var(--card-border);
+  }
+  .company-info{min-width:0;}
+  .company-info .cname-row{display:flex;align-items:center;gap:6px;}
+  .company-info .cname{font-size:14.5px;font-weight:700;color:var(--text-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .verified{color:#2f6bff;flex-shrink:0;}
+  .company-info .role{font-size:12.5px;color:var(--text-mid);margin:2px 0 4px 0;}
+  .company-meta{display:flex;align-items:center;gap:14px;font-size:11.5px;color:var(--text-light);flex-wrap:wrap;}
+  .company-meta span{display:flex;align-items:center;gap:5px;white-space:nowrap;}
+
+  .col-salary{width:180px;flex-shrink:0;}
+  .col-salary .label{font-size:11.5px;color:var(--text-light);margin-bottom:3px;}
+  .col-salary .value{font-size:13px;font-weight:700;color:var(--text-dark);}
+  .col-salary .value .per{font-weight:400;color:var(--text-mid);}
+
+  .col-date{width:170px;flex-shrink:0;}
+  .col-date .label{font-size:11.5px;color:var(--text-light);margin-bottom:3px;}
+  .col-date .value{font-size:13px;font-weight:700;color:var(--text-dark);}
+
+  .col-status{width:130px;flex-shrink:0;}
+  .badge{
+    display:inline-block;
+    font-size:11.5px;font-weight:700;
+    padding:5px 14px;
+    border-radius:20px;
+  }
+  .badge.active{background:var(--green-bg);color:var(--green-text);}
+  .badge.offered{background:var(--purple-bg);color:var(--purple-text);}
+  .badge.notinterested{background:var(--red-bg);color:var(--red-text);}
+  .badge.expired{background:var(--gray-bg);color:var(--gray-text);}
+
+  .col-action{width:130px;flex-shrink:0;}
+  .btn-view{
+    border:1px solid var(--blue);
+    color:var(--blue);
+    background:#fff;
+    font-size:12.5px;
+    font-weight:700;
+    padding:9px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn-view:hover{background:var(--blue-light);}
+
+  .col-more{
+    width:24px;flex-shrink:0;color:#9aa1b1;cursor:pointer;
+    display:flex;justify-content:center;
+  }
+
+  /* PAGINATION */
+  .pagination{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 20px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .pagination .info{font-size:12.5px;color:var(--text-mid);}
+  .page-controls{display:flex;align-items:center;gap:8px;}
+  .page-btn{
+    width:32px;height:32px;
+    border-radius:7px;
+    border:1px solid #e2e4ea;
+    background:#fff;
+    font-size:12.5px;font-weight:700;
+    color:var(--text-dark);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .page-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .rows-per-page{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-mid);}
+  .rows-per-page select{
+    border:1px solid #e2e4ea;border-radius:7px;
+    padding:6px 26px 6px 10px;
+    font-size:12.5px;color:var(--text-dark);
+    background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="%236b7280" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 10px center;
+    appearance:none;cursor:pointer;
+  }
+
+  /* ============ RESPONSIVE ============ */
+
+  @media (max-width: 1180px){
+    .stats{grid-template-columns:repeat(3,1fr);}
+  }
+
+  @media (max-width: 1024px){
+    .sidebar{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,0.25);}
+    .sidebar.open{transform:translateX(0);}
+    .sidebar-close{display:flex;}
+    .main{margin-left:0;}
+    .hamburger{display:block;}
+    body.sidebar-open .sidebar-overlay{display:block;}
+  }
+
+  @media (max-width: 900px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .search-box{min-width:180px;}
+
+    /* Row becomes a stacked card */
+    .row{
+      flex-direction:column;
+      align-items:stretch;
+      gap:12px;
+      position:relative;
+      padding:18px 44px 18px 18px;
+    }
+    .col-company{width:100%;}
+    .col-salary,.col-date,.col-status{width:auto;flex:1 1 130px;}
+    .col-salary,.col-date{
+      border-top:1px dashed var(--card-border);
+      padding-top:10px;
+    }
+    .col-status{
+      border-top:1px dashed var(--card-border);
+      padding-top:10px;
+      display:flex;align-items:center;
+    }
+    .col-action{width:100%;order:10;}
+    .btn-view{width:100%;padding:10px 0;}
+    .col-more{position:absolute;top:16px;right:14px;width:auto;}
+  }
+
+  @media (max-width: 640px){
+    .main{padding:16px 14px 24px 14px;}
+    .stats{grid-template-columns:1fr 1fr;gap:10px;}
+    .stat-card{padding:13px 14px;}
+    .stat-value{font-size:19px;}
+    .topbar h1{font-size:18px;}
+    .user-role,.chevron{display:none;}
+    .user-block{gap:8px;}
+    .avatar{width:32px;height:32px;}
+    .content-card{border-radius:10px;}
+    .tabs-row{padding:14px;}
+    .tools-row{width:100%;}
+    .search-box{min-width:0;flex:1 1 100%;}
+    .status-select{flex:1;}
+    .row{padding:16px 40px 16px 14px;}
+    .col-salary,.col-date{flex:1 1 45%;}
+    .promo{display:none;}
+    .pagination{padding:14px;justify-content:center;text-align:center;}
+    .pagination .info{width:100%;text-align:center;}
+  }
+
+  @media (max-width: 420px){
+    .stats{grid-template-columns:1fr;}
+    .col-salary,.col-date{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile/tablet) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="brand">
+    <div class="brand-icon">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <circle cx="17" cy="17" r="15.5" stroke="#5c8dff" stroke-width="1.4"/>
+        <path d="M17 4 L17 30 M4 17 L30 17 M8 8 L26 26 M26 8 L8 26" stroke="#5c8dff" stroke-width="0.8" opacity="0.6"/>
+        <path d="M17 8 C13 12 13 18 17 24 C21 18 21 12 17 8 Z" fill="#5c8dff"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="name">Sea<span>Connect</span></div>
+      <div class="sub">Solutions Pvt. Ltd.</div>
+    </div>
+  </div>
+
+  <nav>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9"/></svg>Dashboard</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>My Profile</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Upload Resume</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Resume Builder</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9 6 9-6"/><path d="M21 4l-9 8-9-8"/><path d="M3 12l6-3M21 12l-6-3"/></svg>Email Campaigns</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Email Tracking</a>
+    <a class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 7.1L12 17.8 5.8 21.3 7 14.2 2 9.3l7.1-.7z"/></svg>Shortlisted<span class="nav-badge">12</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.6 8.6 0 01-4-.9L3 20l1.1-4.7A8.4 8.4 0 013 11.5 8.5 8.5 0 0111.5 3 8.5 8.5 0 0121 11.5z"/></svg>Messages<span class="nav-badge msg">5</span></a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 9h4"/></svg>Cover Letters</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Plans &amp; Billing</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><path d="M2 7l10-5 10 5-10 5z"/><path d="M12 12v9"/></svg>Refer &amp; Earn</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.65 1.65 0 00-1.8-.3 1.65 1.65 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.65 1.65 0 00-1-1.5 1.65 1.65 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.65 1.65 0 00.3-1.8 1.65 1.65 0 00-1.5-1H3a2 2 0 010-4h.1a1.65 1.65 0 001.5-1 1.65 1.65 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.65 1.65 0 001.8.3H9a1.65 1.65 0 001-1.5V3a2 2 0 014 0v.1a1.65 1.65 0 001 1.5 1.65 1.65 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.65 1.65 0 00-.3 1.8V9a1.65 1.65 0 001.5 1H21a2 2 0 010 4h-.1a1.65 1.65 0 00-1.5 1z"/></svg>Settings</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>Help &amp; Support</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</a>
+  </nav>
+
+  <div class="promo">
+    <div class="crown">&#9813; Upgrade to Premium</div>
+    <p>Unlock unlimited features and grow your career faster.</p>
+    <button>Upgrade Now</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <svg class="hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" onclick="openSidebar()"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <div>
+        <h1>Shortlisted</h1>
+        <div class="subtitle">Jobs and opportunities you've been shortlisted for.</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="bell-wrap">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="bell-badge">3</span>
+      </div>
+      <div class="user-block">
+        <img class="avatar" src="https://i.pravatar.cc/80?img=13" alt="avatar">
+        <div>
+          <div class="user-name">Rahul Sharma</div>
+          <div class="user-role">Deck Cadet</div>
+        </div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 7.1L12 17.8 5.8 21.3 7 14.2 2 9.3l7.1-.7z"/></svg></div>
+      <div class="stat-label">Total Shortlisted</div>
+      <div class="stat-value">12</div>
+      <div class="stat-sub">All Time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg></div>
+      <div class="stat-label">Companies</div>
+      <div class="stat-value">9</div>
+      <div class="stat-sub">All Time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14h20l-2 6H4l-2-6z"/><path d="M4 14V8a2 2 0 012-2h3l3-3 3 3h3a2 2 0 012 2v6"/></svg></div>
+      <div class="stat-label">Active Opportunities</div>
+      <div class="stat-value">7</div>
+      <div class="stat-sub">In Progress</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+      <div class="stat-label">Offered</div>
+      <div class="stat-value">2</div>
+      <div class="stat-sub">All Time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon teal"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+      <div class="stat-label">Not Interested</div>
+      <div class="stat-value">3</div>
+      <div class="stat-sub">All Time</div>
+    </div>
+  </div>
+
+  <!-- CONTENT CARD -->
+  <div class="content-card">
+    <div class="tabs-row">
+      <div class="tabs">
+        <div class="tab active">All Shortlisted</div>
+        <div class="tab">Active</div>
+        <div class="tab">Offered</div>
+        <div class="tab">Not Interested</div>
+        <div class="tab">Expired</div>
+      </div>
+      <div class="tools-row">
+        <select class="status-select"><option>All Status</option></select>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search by company or position...">
+        </div>
+        <div class="filter-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROWS -->
+    <div class="row">
+      <div class="col-company">
+        <div class="company-logo" style="background:#fef4e5;color:#e39b1a;">&#9737;</div>
+        <div class="company-info">
+          <div class="cname-row"><span class="cname">Anglo Eastern</span><svg class="verified" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.1 2.6 2.6 1.1-.3 2.8L22 12l-1.4 2.4.3 2.8-2.6 1.1-1.1 2.6-2.8-.3L12 22l-2.4-1.4-2.8.3-1.1-2.6-2.6-1.1.3-2.8L2 12l1.4-2.4-.3-2.8 2.6-1.1 1.1-2.6 2.8.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="role">Deck Cadet</div>
+          <div class="company-meta">
+            <span>&#8862; Bulk Carrier</span>
+            <span>&#128205; Singapore</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-salary">
+        <div class="label">Salary</div>
+        <div class="value">$1,100 - $1,300 <span class="per">/month</span></div>
+      </div>
+      <div class="col-date">
+        <div class="label">Shortlisted on</div>
+        <div class="value">20 May 2025</div>
+      </div>
+      <div class="col-status"><span class="badge active">Active</span></div>
+      <div class="col-action"><button class="btn-view">View Details</button></div>
+      <div class="col-more">&#8942;</div>
+    </div>
+
+    <div class="row">
+      <div class="col-company">
+        <div class="company-logo" style="background:#e8f1ff;color:#2f6bff;">&#9733;</div>
+        <div class="company-info">
+          <div class="cname-row"><span class="cname">Maersk Line</span><svg class="verified" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.1 2.6 2.6 1.1-.3 2.8L22 12l-1.4 2.4.3 2.8-2.6 1.1-1.1 2.6-2.8-.3L12 22l-2.4-1.4-2.8.3-1.1-2.6-2.6-1.1.3-2.8L2 12l1.4-2.4-.3-2.8 2.6-1.1 1.1-2.6 2.8.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="role">Deck Cadet</div>
+          <div class="company-meta">
+            <span>&#8862; Container Ship</span>
+            <span>&#128205; Denmark</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-salary">
+        <div class="label">Salary</div>
+        <div class="value">$1,000 - $1,200 <span class="per">/month</span></div>
+      </div>
+      <div class="col-date">
+        <div class="label">Shortlisted on</div>
+        <div class="value">18 May 2025</div>
+      </div>
+      <div class="col-status"><span class="badge active">Active</span></div>
+      <div class="col-action"><button class="btn-view">View Details</button></div>
+      <div class="col-more">&#8942;</div>
+    </div>
+
+    <div class="row">
+      <div class="col-company">
+        <div class="company-logo" style="background:#111;color:#fff;font-size:11px;">MSC</div>
+        <div class="company-info">
+          <div class="cname-row"><span class="cname">MSC Cruises</span><svg class="verified" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.1 2.6 2.6 1.1-.3 2.8L22 12l-1.4 2.4.3 2.8-2.6 1.1-1.1 2.6-2.8-.3L12 22l-2.4-1.4-2.8.3-1.1-2.6-2.6-1.1.3-2.8L2 12l1.4-2.4-.3-2.8 2.6-1.1 1.1-2.6 2.8.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="role">Deck Cadet</div>
+          <div class="company-meta">
+            <span>&#8862; Cruise Ship</span>
+            <span>&#128205; Switzerland</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-salary">
+        <div class="label">Salary</div>
+        <div class="value">$1,200 - $1,400 <span class="per">/month</span></div>
+      </div>
+      <div class="col-date">
+        <div class="label">Shortlisted on</div>
+        <div class="value">16 May 2025</div>
+      </div>
+      <div class="col-status"><span class="badge offered">Offered</span></div>
+      <div class="col-action"><button class="btn-view">View Details</button></div>
+      <div class="col-more">&#8942;</div>
+    </div>
+
+    <div class="row">
+      <div class="col-company">
+        <div class="company-logo" style="background:#eafaf0;color:#1e9e4e;">&#127937;</div>
+        <div class="company-info">
+          <div class="cname-row"><span class="cname">Bernhard Schulte Shipmanagement</span><svg class="verified" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.1 2.6 2.6 1.1-.3 2.8L22 12l-1.4 2.4.3 2.8-2.6 1.1-1.1 2.6-2.8-.3L12 22l-2.4-1.4-2.8.3-1.1-2.6-2.6-1.1.3-2.8L2 12l1.4-2.4-.3-2.8 2.6-1.1 1.1-2.6 2.8.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="role">Deck Cadet</div>
+          <div class="company-meta">
+            <span>&#8862; Tanker</span>
+            <span>&#128205; Germany</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-salary">
+        <div class="label">Salary</div>
+        <div class="value">$950 - $1,100 <span class="per">/month</span></div>
+      </div>
+      <div class="col-date">
+        <div class="label">Shortlisted on</div>
+        <div class="value">12 May 2025</div>
+      </div>
+      <div class="col-status"><span class="badge active">Active</span></div>
+      <div class="col-action"><button class="btn-view">View Details</button></div>
+      <div class="col-more">&#8942;</div>
+    </div>
+
+    <div class="row">
+      <div class="col-company">
+        <div class="company-logo" style="background:#fdeaea;color:#c0392b;">&#128681;</div>
+        <div class="company-info">
+          <div class="cname-row"><span class="cname">Torm</span><svg class="verified" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.1 2.6 2.6 1.1-.3 2.8L22 12l-1.4 2.4.3 2.8-2.6 1.1-1.1 2.6-2.8-.3L12 22l-2.4-1.4-2.8.3-1.1-2.6-2.6-1.1.3-2.8L2 12l1.4-2.4-.3-2.8 2.6-1.1 1.1-2.6 2.8.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="role">Deck Cadet</div>
+          <div class="company-meta">
+            <span>&#8862; Tanker</span>
+            <span>&#128205; Denmark</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-salary">
+        <div class="label">Salary</div>
+        <div class="value">$900 - $1,050 <span class="per">/month</span></div>
+      </div>
+      <div class="col-date">
+        <div class="label">Shortlisted on</div>
+        <div class="value">10 May 2025</div>
+      </div>
+      <div class="col-status"><span class="badge notinterested">Not Interested</span></div>
+      <div class="col-action"><button class="btn-view">View Details</button></div>
+      <div class="col-more">&#8942;</div>
+    </div>
+
+    <div class="row">
+      <div class="col-company">
+        <div class="company-logo" style="background:#eaf1ff;color:#2f6bff;">W</div>
+        <div class="company-info">
+          <div class="cname-row"><span class="cname">Wilhelmsen Ship Management</span><svg class="verified" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.1 2.6 2.6 1.1-.3 2.8L22 12l-1.4 2.4.3 2.8-2.6 1.1-1.1 2.6-2.8-.3L12 22l-2.4-1.4-2.8.3-1.1-2.6-2.6-1.1.3-2.8L2 12l1.4-2.4-.3-2.8 2.6-1.1 1.1-2.6 2.8.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="role">Deck Cadet</div>
+          <div class="company-meta">
+            <span>&#8862; Ro-Ro Ship</span>
+            <span>&#128205; Norway</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-salary">
+        <div class="label">Salary</div>
+        <div class="value">$1,000 - $1,150 <span class="per">/month</span></div>
+      </div>
+      <div class="col-date">
+        <div class="label">Shortlisted on</div>
+        <div class="value">05 May 2025</div>
+      </div>
+      <div class="col-status"><span class="badge expired">Expired</span></div>
+      <div class="col-action"><button class="btn-view">View Details</button></div>
+      <div class="col-more">&#8942;</div>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <div class="info">Showing 1 to 6 of 12 shortlisted opportunities</div>
+      <div class="page-controls">
+        <div class="page-btn active">1</div>
+        <div class="page-btn">2</div>
+        <div class="page-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="rows-per-page">
+        Rows per page:
+        <select><option>10</option></select>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function openSidebar(){
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').style.display = 'block';
+    document.body.classList.add('sidebar-open');
+  }
+  function closeSidebar(){
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').style.display = 'none';
+    document.body.classList.remove('sidebar-open');
+  }
+</script>
+
+</body>
+</html>

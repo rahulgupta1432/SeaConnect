@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeaConnects Solutions - My Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2a52;
+    --navy-dark:#081f3d;
+    --blue:#2563eb;
+    --blue-light:#eaf1ff;
+    --text-dark:#0f1b2d;
+    --text-gray:#64748b;
+    --text-light-gray:#94a3b8;
+    --border:#e5e9f0;
+    --bg:#f4f6fa;
+    --green:#16a34a;
+    --gold:#f5a623;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    width:250px;
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy-dark) 100%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    padding:20px 14px;
+    flex-shrink:0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 10px 22px 10px;
+  }
+  .brand-icon{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+  }
+  .brand-text .name{
+    font-size:17px;font-weight:800;
+    line-height:1.1;
+  }
+  .brand-text .name span{color:#4a9eff;}
+  .brand-text .sub{
+    font-size:10px;color:#a9b8d0;font-weight:500;letter-spacing:.2px;
+  }
+
+  .nav{list-style:none;display:flex;flex-direction:column;gap:2px;margin-top:6px;flex:1;}
+  .nav li a{
+    display:flex;align-items:center;gap:12px;
+    color:#c3cee0;
+    text-decoration:none;
+    font-size:14px;font-weight:500;
+    padding:11px 14px;
+    border-radius:8px;
+    position:relative;
+  }
+  .nav li a:hover{background:rgba(255,255,255,.06);color:#fff;}
+  .nav li a.active{
+    background:var(--blue);
+    color:#fff;
+    font-weight:600;
+  }
+  .nav li a .icon{
+    width:18px;height:18px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .nav li a .badge{
+    margin-left:auto;
+    background:#ff6b57;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    padding:1px 7px;
+    border-radius:20px;
+  }
+  .nav li a.active .badge{background:rgba(255,255,255,.25);}
+
+  .upgrade-card{
+    margin-top:16px;
+    background:linear-gradient(135deg,#13345f,#0d2748);
+    border:1px solid #274a75;
+    border-radius:12px;
+    padding:16px;
+  }
+  .upgrade-card .crown{font-size:13px;margin-bottom:6px;}
+  .upgrade-card .title{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:6px;}
+  .upgrade-card .desc{font-size:11.5px;color:#a9b8d0;line-height:1.5;margin-bottom:12px;}
+  .upgrade-card button{
+    width:100%;
+    background:#fff;
+    color:var(--navy);
+    border:none;
+    padding:9px 0;
+    border-radius:7px;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  /* ===== MAIN ===== */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+
+  .topbar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .topbar-left{display:flex;align-items:center;gap:18px;}
+  .hamburger{display:flex;flex-direction:column;gap:4px;cursor:pointer;}
+  .hamburger span{width:20px;height:2px;background:#334;}
+  .topbar-left h1{font-size:19px;font-weight:700;}
+  .topbar-right{display:flex;align-items:center;gap:22px;}
+  .bell-wrap{position:relative;cursor:pointer;color:#334;}
+  .bell-badge{
+    position:absolute;top:-6px;right:-6px;
+    background:#ff4757;color:#fff;
+    font-size:10px;font-weight:700;
+    width:16px;height:16px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .user-chip{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .user-chip img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+  .user-chip .u-name{font-size:13.5px;font-weight:700;color:var(--text-dark);}
+  .user-chip .u-role{font-size:11.5px;color:var(--text-gray);}
+  .user-chip .chev{color:#94a3b8;font-size:11px;margin-left:2px;}
+
+  .content{
+    padding:26px 32px 40px;
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:22px;
+    align-items:start;
+  }
+
+  .page-head{grid-column:1/-1;margin-bottom:4px;}
+  .page-head h2{font-size:23px;font-weight:800;margin-bottom:4px;}
+  .page-head p{font-size:13.5px;color:var(--text-gray);}
+
+  /* LEFT COLUMN */
+  .left-col{display:flex;flex-direction:column;gap:20px;min-width:0;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+  }
+
+  .profile-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+  }
+  .profile-info{display:flex;gap:18px;}
+  .avatar-wrap{position:relative;flex-shrink:0;}
+  .avatar-wrap img{
+    width:92px;height:92px;border-radius:50%;object-fit:cover;
+    border:3px solid #fff;box-shadow:0 0 0 1px var(--border);
+  }
+  .cam-btn{
+    position:absolute;bottom:0;right:0;
+    width:26px;height:26px;background:var(--blue);
+    border-radius:50%;border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:11px;
+  }
+  .p-name{font-size:21px;font-weight:800;display:flex;align-items:center;gap:7px;}
+  .p-name .verify{color:var(--blue);font-size:16px;}
+  .p-role{color:var(--text-gray);font-size:13.5px;margin:3px 0 12px 0;}
+  .p-detail{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3b4a63;margin-bottom:7px;}
+  .p-detail .ic{color:#8b98ab;width:15px;text-align:center;}
+  .edit-btn{
+    display:flex;align-items:center;gap:7px;
+    background:#fff;border:1.5px solid var(--blue);
+    color:var(--blue);font-weight:700;font-size:13.5px;
+    padding:9px 18px;border-radius:8px;cursor:pointer;
+    white-space:nowrap;
+  }
+
+  .tabs{
+    display:flex;gap:30px;
+    border-bottom:1px solid var(--border);
+    margin:20px 0 22px 0;
+    padding:0 2px;
+  }
+  .tabs .tab{
+    padding:0 0 12px 0;
+    font-size:14.5px;
+    font-weight:600;
+    color:#94a3b8;
+    cursor:pointer;
+    border-bottom:2.5px solid transparent;
+    position:relative;
+    top:1px;
+  }
+  .tabs .tab.active{
+    color:var(--blue);
+    border-bottom-color:var(--blue);
+  }
+
+  .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 22px;
+  }
+  .field label{
+    display:block;
+    font-size:13px;font-weight:600;color:#334155;margin-bottom:7px;
+  }
+  .field .input-wrap{position:relative;}
+  .field input,.field select{
+    width:100%;
+    padding:11px 14px;
+    border:1.5px solid var(--border);
+    border-radius:8px;
+    font-size:13.5px;
+    font-family:inherit;
+    color:var(--text-dark);
+    background:#fff;
+    appearance:none;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--blue);}
+  .field .icon-right{
+    position:absolute;right:13px;top:50%;transform:translateY(-50%);
+    color:#94a3b8;font-size:14px;pointer-events:none;
+  }
+  .field.full{grid-column:1/-1;}
+
+  .save-btn{
+    margin-top:22px;
+    background:var(--blue);
+    color:#fff;border:none;
+    padding:12px 26px;
+    border-radius:8px;
+    font-weight:700;font-size:14px;
+    cursor:pointer;
+  }
+
+  /* RIGHT COLUMN */
+  .right-col{display:flex;flex-direction:column;gap:20px;}
+  .right-col .card h3{font-size:15.5px;font-weight:700;}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .view-all{color:var(--blue);font-size:12.5px;font-weight:700;text-decoration:none;}
+
+  .completion-card{display:flex;align-items:center;gap:18px;}
+  .ring{
+    width:88px;height:88px;border-radius:50%;
+    background:conic-gradient(var(--blue) 0% 85%, #e4e9f2 85% 100%);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .ring::before{
+    content:"";
+    width:66px;height:66px;background:#fff;border-radius:50%;
+    position:absolute;
+  }
+  .ring span{position:relative;font-size:18px;font-weight:800;color:var(--text-dark);}
+  .completion-text p{font-size:12.5px;color:#3b4a63;line-height:1.5;margin-bottom:6px;}
+  .completion-text a{color:var(--blue);font-size:12.5px;font-weight:700;text-decoration:none;}
+
+  .doc-row{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid #f0f2f6;
+  }
+  .doc-row:last-child{border-bottom:none;padding-bottom:0;}
+  .doc-icon{
+    width:34px;height:34px;background:#eef2f9;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;
+    color:#5c7bb0;flex-shrink:0;font-size:14px;
+  }
+  .doc-name{font-size:13px;font-weight:600;color:var(--text-dark);}
+  .doc-date{font-size:11.5px;color:var(--text-gray);margin-top:1px;}
+  .doc-check{margin-left:auto;color:var(--green);font-size:15px;font-weight:800;}
+
+  .stats-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  }
+  .stat-box{
+    background:#f8f9fc;border-radius:10px;padding:14px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .stat-ic{
+    width:32px;height:32px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+  }
+  .stat-ic.blue{background:#e3ecfe;color:#3562e8;}
+  .stat-ic.green{background:#dcf5e6;color:var(--green);}
+  .stat-ic.purple{background:#ece3fd;color:#7c4fe0;}
+  .stat-ic.orange{background:#fdecd2;color:var(--gold);}
+  .stat-num{font-size:19px;font-weight:800;}
+  .stat-label{font-size:11.5px;color:var(--text-gray);}
+
+  .qa-row{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #f0f2f6;
+    cursor:pointer;
+  }
+  .qa-row:last-child{border-bottom:none;padding-bottom:0;}
+  .qa-row .qa-ic{color:#5c7bb0;font-size:15px;width:18px;text-align:center;}
+  .qa-row span.label{font-size:13.5px;font-weight:600;color:#334155;}
+  .qa-row .chev{margin-left:auto;color:#c2cadb;font-size:13px;}
+
+  /* generic svg icon sizing */
+  svg{display:block;}
+
+  /* ===== OVERLAY (mobile sidebar backdrop) ===== */
+  .overlay{
+    display:none;
+    position:fixed;inset:0;
+    background:rgba(8,16,32,.5);
+    z-index:40;
+  }
+  .overlay.show{display:block;}
+
+  .sidebar-close{
+    display:none;
+    background:none;border:none;color:#fff;
+    font-size:20px;cursor:pointer;
+    margin-left:auto;
+  }
+
+  /* ============================================================
+     RESPONSIVE BREAKPOINTS
+     ============================================================ */
+
+  /* ---- Tablet: <=1080px : right column drops below left column ---- */
+  @media (max-width:1080px){
+    .content{
+      grid-template-columns:1fr;
+    }
+    .right-col{
+      grid-column:1/-1;
+    }
+    .stats-grid{grid-template-columns:repeat(4,1fr);}
+  }
+
+  /* ---- Small tablet / large mobile: <=880px : sidebar becomes drawer ---- */
+  @media (max-width:880px){
+    body{display:block;}
+    .sidebar{
+      position:fixed;
+      top:0;left:0;bottom:0;
+      transform:translateX(-100%);
+      transition:transform .28s ease;
+      z-index:50;
+      width:260px;
+      overflow-y:auto;
+    }
+    .sidebar.open{transform:translateX(0);}
+    .sidebar-close{display:block;}
+    .main{width:100%;}
+    .hamburger{display:flex;}
+    .content{padding:20px 20px 32px;}
+    .topbar{padding:14px 20px;}
+  }
+
+  /* on wide screens the drawer-only close button and overlay stay hidden */
+  @media (min-width:881px){
+    .sidebar{position:relative;transform:none;}
+    .overlay{display:none !important;}
+  }
+
+  /* ---- Mobile: <=680px ---- */
+  @media (max-width:680px){
+    .topbar-left h1{font-size:16px;}
+    .user-chip .u-name,.user-chip .u-role{display:none;}
+    .user-chip img{width:34px;height:34px;}
+    .topbar-right{gap:14px;}
+
+    .page-head h2{font-size:19px;}
+    .page-head p{font-size:12.5px;}
+
+    .card{padding:18px;}
+
+    .profile-card{flex-direction:column;align-items:stretch;gap:16px;}
+    .profile-info{flex-direction:column;align-items:flex-start;gap:12px;}
+    .edit-btn{width:100%;justify-content:center;}
+
+    .tabs{
+      gap:20px;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      white-space:nowrap;
+    }
+    .tabs::-webkit-scrollbar{display:none;}
+    .tabs .tab{flex-shrink:0;}
+
+    .form-grid{grid-template-columns:1fr;}
+
+    .save-btn{width:100%;}
+
+    .stats-grid{grid-template-columns:1fr 1fr;}
+
+    .completion-card{flex-direction:row;}
+  }
+
+  /* ---- Very small phones: <=400px ---- */
+  @media (max-width:400px){
+    .stats-grid{grid-template-columns:1fr;}
+    .avatar-wrap img{width:76px;height:76px;}
+    .p-name{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- OVERLAY (mobile) -->
+<div class="overlay" id="overlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <!-- <div class="brand-icon">⚓</div> -->
+    <div class="brand-text">
+      <div><img src="/img/logo.png" alt="SeaConnect" width="210px" height="100px"></div>
+      <!-- <div class="name"><span>Sea</span>Connect</div>
+      <div class="sub">Solutions Pvt. Ltd.</div> -->
+              <!-- <img src="/img/logo-removebg-preview.png" alt="" sizes="" srcset=""> -->
+
+    </div>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+  </div>
+
+  <ul class="nav">
+    <li><a href="#"><span class="icon">🏠</span>Dashboard</a></li>
+    <li><a href="#" class="active"><span class="icon">👤</span>My Profile</a></li>
+    <li><a href="#"><span class="icon">⬆️</span>Upload Resume</a></li>
+    <li><a href="#"><span class="icon">📄</span>Resume Builder</a></li>
+    <li><a href="#"><span class="icon">📨</span>Email Campaigns</a></li>
+    <li><a href="#"><span class="icon">🎯</span>Email Tracking</a></li>
+    <li><a href="#"><span class="icon">⭐</span>Shortlisted<span class="badge">12</span></a></li>
+    <li><a href="#"><span class="icon">💬</span>Messages<span class="badge">5</span></a></li>
+    <li><a href="#"><span class="icon">✉️</span>Cover Letters</a></li>
+    <li><a href="#"><span class="icon">💳</span>Plans &amp; Billing</a></li>
+    <li><a href="#"><span class="icon">🎁</span>Refer &amp; Earn</a></li>
+    <li><a href="#"><span class="icon">⚙️</span>Settings</a></li>
+    <li><a href="#"><span class="icon">🎧</span>Help &amp; Support</a></li>
+    <li><a href="#"><span class="icon">↪️</span>Logout</a></li>
+  </ul>
+
+  <div class="upgrade-card">
+    <div class="crown">👑 Upgrade to Premium</div>
+    <div class="desc">Unlock more features and grow your career faster.</div>
+    <button>Upgrade Now</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
+      <h1>My Profile</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="bell-wrap">🔔<span class="bell-badge">3</span></div>
+      <div class="user-chip">
+        <img src="https://img.magnific.com/premium-photo/official-navy-man-white-background_878763-164.jpg" alt="Rahul Sharma">
+        <div>
+          <div class="u-name">Rahul Sharma</div>
+          <div class="u-role">Deck Cadet</div>
+        </div>
+        <span class="chev">▾</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="page-head">
+      <h2>My Profile</h2>
+      <p>Manage your personal information and sea experience</p>
+    </div>
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+      <div class="card profile-card">
+        <div class="profile-info">
+          <div class="avatar-wrap">
+            <img src="https://img.magnific.com/premium-photo/official-navy-man-white-background_878763-164.jpg" alt="Rahul Sharma">
+            <div class="cam-btn">📷</div>
+          </div>
+          <div>
+            <div class="p-name">Rahul Sharma <span class="verify">✔️</span></div>
+            <div class="p-role">Deck Cadet</div>
+            <div class="p-detail"><span class="ic">✉️</span> rahulsharma@email.com</div>
+            <div class="p-detail"><span class="ic">📞</span> +91 12345 67890</div>
+            <div class="p-detail"><span class="ic">📍</span> Mumbai, India</div>
+          </div>
+        </div>
+        <button class="edit-btn">✏️ Edit Profile</button>
+      </div>
+
+      <div class="card" style="padding-bottom:26px;">
+        <div class="tabs">
+          <div class="tab active">Personal Information</div>
+          <div class="tab">Sea Experience</div>
+          <div class="tab">Documents</div>
+          <div class="tab">Certificates</div>
+          <div class="tab">Preferences</div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" value="Rahul Sharma">
+          </div>
+          <div class="field">
+            <label>Mobile Number</label>
+            <input type="text" value="+91 12345 67890">
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="text" value="rahulsharma@email.com">
+          </div>
+          <div class="field">
+            <label>Alternate Number</label>
+            <input type="text" value="+91 98765 43210">
+          </div>
+          <div class="field">
+            <label>Date of Birth</label>
+            <div class="input-wrap">
+              <input type="text" value="15 Aug 1999">
+              <span class="icon-right">📅</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Passport Number</label>
+            <input type="text" value="Z1234567">
+          </div>
+          <div class="field">
+            <label>Nationality</label>
+            <select><option>Indian</option></select>
+          </div>
+          <div class="field">
+            <label>Passport Expiry</label>
+            <div class="input-wrap">
+              <input type="text" value="12 Dec 2032">
+              <span class="icon-right">📅</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Current Rank</label>
+            <input type="text" value="Deck Cadet">
+          </div>
+          <div class="field">
+            <label>Marital Status</label>
+            <select><option>Single</option></select>
+          </div>
+          <div class="field full">
+            <label>Current Address</label>
+            <input type="text" value="Mumbai, Maharashtra, India - 400001">
+          </div>
+        </div>
+
+        <button class="save-btn">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Profile Completion</h3>
+        <div class="completion-card">
+          <div class="ring"><span>85%</span></div>
+          <div class="completion-text">
+            <p>Great! Complete your profile to increase visibility.</p>
+            <a href="#">Update Now →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Documents Uploaded</h3>
+          <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">📄</div>
+          <div>
+            <div class="doc-name">Resume.pdf</div>
+            <div class="doc-date">Uploaded on 20 May 2025</div>
+          </div>
+          <div class="doc-check">✓</div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">📄</div>
+          <div>
+            <div class="doc-name">Passport.pdf</div>
+            <div class="doc-date">Uploaded on 20 May 2025</div>
+          </div>
+          <div class="doc-check">✓</div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">📄</div>
+          <div>
+            <div class="doc-name">CDC.pdf</div>
+            <div class="doc-date">Uploaded on 18 May 2025</div>
+          </div>
+          <div class="doc-check">✓</div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">📄</div>
+          <div>
+            <div class="doc-name">COC.pdf</div>
+            <div class="doc-date">Uploaded on 18 May 2025</div>
+          </div>
+          <div class="doc-check">✓</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Profile Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-ic blue">💬</div>
+            <div class="stat-num">12</div>
+            <div class="stat-label">Campaigns Sent</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-ic green">✉️</div>
+            <div class="stat-num">4,752</div>
+            <div class="stat-label">Emails Opened</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-ic purple">👁️</div>
+            <div class="stat-num">320</div>
+            <div class="stat-label">Replies Received</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-ic orange">⭐</div>
+            <div class="stat-num">48</div>
+            <div class="stat-label">Shortlisted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Quick Actions</h3>
+        <div class="qa-row">
+          <span class="qa-ic">⬆️</span>
+          <span class="label">Upload New Resume</span>
+          <span class="chev">›</span>
+        </div>
+        <div class="qa-row">
+          <span class="qa-ic">📄</span>
+          <span class="label">Build New Resume</span>
+          <span class="chev">›</span>
+        </div>
+        <div class="qa-row">
+          <span class="qa-ic">✏️</span>
+          <span class="label">Create Cover Letter</span>
+          <span class="chev">›</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- Mobile sidebar drawer ----
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebarClose = document.getElementById('sidebarClose');
+
+  function openSidebar(){
+    sidebar.classList.add('open');
+    overlay.classList.add('show');
+  }
+  function closeSidebar(){
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+  hamburgerBtn.addEventListener('click', openSidebar);
+  sidebarClose.addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 880) closeSidebar();
+  });
+
+  // ---- Tabs ----
+  document.querySelectorAll('.tabs .tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // ---- Nav active state ----
+  document.querySelectorAll('.nav li a').forEach(link=>{
+    link.addEventListener('click', (e)=>{
+      e.preventDefault();
+      document.querySelectorAll('.nav li a').forEach(l=>l.classList.remove('active'));
+      link.classList.add('active');
+      if (window.innerWidth <= 880) closeSidebar();
+    });
+  });
+</script>
+
+</body>
+</html>

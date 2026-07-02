@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeaConnect – Help & Support</title>
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy-2:#0e2547;
+    --blue:#2563eb;
+    --blue-light:#eaf1ff;
+    --text-dark:#0f172a;
+    --text-mid:#64748b;
+    --text-light:#94a3b8;
+    --border:#e5e9f0;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --green-bg:#e9f9ee;
+    --green-text:#1a9c4f;
+    --amber-bg:#fef6e7;
+    --amber-text:#c2820a;
+    --gray-bg:#f1f2f5;
+    --gray-text:#64748b;
+    --danger:#e4483f;
+    --radius:10px;
+    --sidebar-w:236px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  input{font-family:inherit;}
+
+  .app{display:flex;min-height:100vh;}
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    width:var(--sidebar-w);
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-2) 100%);
+    color:#cfd8ea;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    padding:20px 14px;
+    position:fixed;
+    top:0;left:0;bottom:0;
+    overflow-y:auto;
+    z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 20px 8px;}
+  .brand-icon{
+    width:34px;height:34px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    font-size:18px;
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text .main{font-weight:700;font-size:16.5px;color:#fff;}
+  .brand-text .main span{color:#4f9dff;}
+  .brand-text .sub{font-size:10.5px;color:#8fa0bf;letter-spacing:.2px;}
+
+  .nav{display:flex;flex-direction:column;gap:2px;margin-top:8px;flex:1;}
+  .nav-item{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 12px;border-radius:8px;
+    font-size:14px;font-weight:500;color:#c3ccdf;
+    white-space:nowrap;
+  }
+  .nav-item .ic{width:18px;text-align:center;font-size:15px;opacity:.9;}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-item.active{background:#2158e6;color:#fff;}
+  .nav-badge{
+    margin-left:auto;background:#3d7bff;color:#fff;
+    font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;
+  }
+  .nav-item.active .nav-badge{background:rgba(255,255,255,0.25);}
+
+  .upgrade-card{
+    margin-top:16px;
+    background:linear-gradient(135deg,#1d3a72,#12234a);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;padding:16px;
+  }
+  .upgrade-card .crown{font-size:20px;margin-bottom:6px;}
+  .upgrade-card h4{margin:0 0 6px 0;font-size:14.5px;color:#fff;}
+  .upgrade-card p{margin:0 0 12px 0;font-size:12px;color:#a8b6d3;line-height:1.5;}
+  .upgrade-btn{
+    width:100%;background:#fff;color:var(--navy);border:none;
+    padding:9px 0;border-radius:7px;font-weight:700;font-size:13px;
+  }
+
+  /* ===== Main ===== */
+  .main{margin-left:var(--sidebar-w);flex:1;min-width:0;display:flex;flex-direction:column;}
+
+  .topbar{
+    background:#fff;border-bottom:1px solid var(--border);
+    padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:30;
+  }
+  .topbar-left{display:flex;align-items:center;gap:16px;}
+  .menu-btn{background:none;border:none;font-size:20px;color:var(--text-mid);display:none;}
+  .topbar h1{margin:0;font-size:20px;font-weight:700;}
+  .topbar .sub{margin:2px 0 0 0;font-size:12.5px;color:var(--text-mid);}
+
+  .topbar-right{display:flex;align-items:center;gap:18px;}
+  .bell{position:relative;font-size:19px;color:var(--text-mid);}
+  .bell .dot{
+    position:absolute;top:-6px;right:-7px;background:#ef4444;color:#fff;
+    font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;border:2px solid #fff;
+  }
+  .profile-chip{display:flex;align-items:center;gap:10px;}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#c9d3e5 center/cover;flex-shrink:0;object-fit:cover;}
+  .profile-meta{line-height:1.2;}
+  .profile-meta .name{font-size:13.5px;font-weight:700;}
+  .profile-meta .role{font-size:11.5px;color:var(--text-mid);}
+  .chev{font-size:10px;color:var(--text-light);margin-left:2px;}
+
+  /* ===== Content ===== */
+  .content{padding:24px 28px 48px 28px;}
+
+  .page-grid{
+    display:grid;
+    grid-template-columns:2.35fr 1fr;
+    gap:20px;
+    align-items:start;
+  }
+
+  .stack{display:flex;flex-direction:column;gap:20px;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+  }
+
+  /* Search hero */
+  .hero h2{margin:0 0 16px 0;font-size:17px;}
+  .search-wrap{position:relative;margin-bottom:20px;}
+  .search-wrap .sic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:15px;}
+  .search-wrap input{
+    width:100%;padding:13px 16px 13px 42px;
+    border:1px solid var(--border);border-radius:9px;
+    font-size:14px;color:var(--text-dark);
+  }
+  .search-wrap input::placeholder{color:var(--text-light);}
+  .search-wrap input:focus{outline:2px solid #bcd2ff;outline-offset:1px;border-color:var(--blue);}
+
+  .quick-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .quick-card{
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:14px;
+    min-width:0;
+  }
+  .quick-ic{
+    width:38px;height:38px;border-radius:9px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .quick-ic.blue{background:#e7effe;color:#2563eb;}
+  .quick-text{flex:1;min-width:0;}
+  .quick-text .t{font-size:13.5px;font-weight:700;margin-bottom:2px;}
+  .quick-text .d{font-size:11.8px;color:var(--text-mid);line-height:1.35;}
+  .quick-arrow{color:var(--text-light);font-size:15px;flex-shrink:0;}
+
+  /* Browse help topics */
+  .browse-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .browse-head h2{margin:0;font-size:17px;}
+
+  .topic-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .topic-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px;
+  }
+  .topic-ic{
+    width:40px;height:40px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;margin-bottom:12px;
+  }
+  .ic-green{background:#e6f7ea;color:#1a9c4f;}
+  .ic-purple{background:#efe9fd;color:#7c4dea;}
+  .ic-amber{background:var(--amber-bg);color:#d9891b;}
+  .ic-blue{background:#e7effe;color:#2563eb;}
+  .ic-pink{background:#fdeaf1;color:#e0568e;}
+  .ic-teal{background:#e6f7f2;color:#199a78;}
+
+  .topic-card h4{margin:0 0 6px 0;font-size:14.5px;}
+  .topic-card p{margin:0 0 12px 0;font-size:12.5px;color:var(--text-mid);line-height:1.45;}
+  .topic-card .view-link{font-size:12.8px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:5px;}
+
+  .view-all-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:11px 0;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--text-dark);
+    background:#fff;
+  }
+
+  /* Popular articles */
+  .pop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .pop-head h2{margin:0;font-size:17px;}
+  .pop-head .view-link{font-size:13px;font-weight:600;color:var(--blue);}
+
+  .article-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 32px;
+  }
+  .article-row{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 0;
+    border-top:1px solid var(--border);
+    font-size:13.3px;
+  }
+  .article-cols .article-row:first-child,
+  .article-cols .article-row:nth-child(1){border-top:none;}
+  .article-row .doc-ic{color:var(--text-light);font-size:14px;flex-shrink:0;}
+  .article-row .title{flex:1;color:var(--text-dark);}
+  .article-row .views{
+    color:var(--text-light);font-size:12px;
+    display:flex;align-items:center;gap:4px;flex-shrink:0;
+  }
+
+  .still-help{
+    margin-top:18px;
+    background:var(--blue-light);
+    border-radius:10px;
+    padding:16px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .still-help-left{display:flex;align-items:center;gap:14px;}
+  .still-help-ic{
+    width:42px;height:42px;border-radius:10px;
+    background:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:18px;flex-shrink:0;
+  }
+  .still-help h4{margin:0 0 2px 0;font-size:14.5px;}
+  .still-help p{margin:0;font-size:12.5px;color:var(--text-mid);}
+  .btn-primary{
+    background:var(--blue);color:#fff;border:none;
+    padding:11px 20px;border-radius:8px;font-weight:600;font-size:13.5px;
+    white-space:nowrap;
+  }
+
+  /* Right column: contact support */
+  .contact-head h2{margin:0 0 4px 0;font-size:16px;}
+  .contact-head p{margin:0 0 16px 0;font-size:12.5px;color:var(--text-mid);}
+
+  .contact-row{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 0;
+    border-top:1px solid var(--border);
+  }
+  .contact-row:first-of-type{border-top:none;padding-top:0;}
+  .contact-ic{
+    width:36px;height:36px;border-radius:9px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+  .contact-text{flex:1;min-width:0;}
+  .contact-text .t{
+    font-size:13.3px;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:2px;
+  }
+  .online-pill{
+    background:var(--green-bg);color:var(--green-text);
+    font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;
+  }
+  .contact-text .d{font-size:12px;color:var(--text-mid);}
+  .contact-arrow{color:var(--text-light);font-size:14px;flex-shrink:0;}
+
+  .support-hours{
+    margin-top:8px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+    font-size:12px;
+    color:var(--text-mid);
+  }
+
+  /* Tickets */
+  .tickets-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .tickets-head h2{margin:0;font-size:16px;}
+  .tickets-head .view-link{font-size:12.8px;font-weight:600;color:var(--blue);}
+
+  .ticket-row{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:12px 0;
+    border-top:1px solid var(--border);
+  }
+  .ticket-row:first-of-type{border-top:none;padding-top:0;}
+  .ticket-dot{
+    width:18px;height:18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;flex-shrink:0;margin-top:2px;
+  }
+  .dot-blue{background:#e7effe;color:#2563eb;}
+  .dot-green{background:var(--green-bg);color:var(--green-text);}
+  .ticket-info{flex:1;min-width:0;}
+  .ticket-info .t{font-size:13.2px;font-weight:700;margin-bottom:2px;}
+  .ticket-info .m{font-size:11.5px;color:var(--text-light);}
+  .status-tag{
+    font-size:11px;font-weight:700;
+    padding:4px 10px;border-radius:999px;
+    white-space:nowrap;flex-shrink:0;
+  }
+  .tag-progress{background:var(--amber-bg);color:var(--amber-text);}
+  .tag-resolved{background:var(--green-bg);color:var(--green-text);}
+  .tag-closed{background:var(--gray-bg);color:var(--gray-text);}
+
+  .view-all-tickets{
+    display:block;width:100%;text-align:center;
+    padding:11px 0;margin-top:6px;
+    border:1px solid var(--border);border-radius:8px;
+    font-size:13px;font-weight:600;color:var(--blue);background:#fff;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:1150px){
+    .page-grid{grid-template-columns:1fr;}
+    .quick-grid{grid-template-columns:repeat(2,1fr);}
+    .topic-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:8px 0 24px rgba(0,0,0,0.25);}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;}
+    .menu-btn{display:block;}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;}
+    .overlay.show{display:block;}
+  }
+
+  @media (max-width:640px){
+    .topbar{padding:14px 16px;}
+    .topbar h1{font-size:17px;}
+    .content{padding:16px;}
+    .quick-grid{grid-template-columns:1fr;}
+    .topic-grid{grid-template-columns:1fr;}
+    .article-cols{grid-template-columns:1fr;}
+    .card{padding:16px;}
+    .profile-meta{display:none;}
+    .still-help{flex-direction:column;align-items:flex-start;}
+    .still-help .btn-primary{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">⚓</div>
+      <div class="brand-text">
+        <div class="main">Sea<span>Connect</span></div>
+        <div class="sub">Solutions Pvt. Ltd.</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item" href="#"><span class="ic">🏠</span>Dashboard</a>
+      <a class="nav-item" href="#"><span class="ic">👤</span>My Profile</a>
+      <a class="nav-item" href="#"><span class="ic">☁️</span>Upload Resume</a>
+      <a class="nav-item" href="#"><span class="ic">📝</span>Resume Builder</a>
+      <a class="nav-item" href="#"><span class="ic">📤</span>Email Campaigns</a>
+      <a class="nav-item" href="#"><span class="ic">📊</span>Email Tracking</a>
+      <a class="nav-item" href="#"><span class="ic">⭐</span>Shortlisted<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="#"><span class="ic">💬</span>Messages<span class="nav-badge">5</span></a>
+      <a class="nav-item" href="#"><span class="ic">✉️</span>Cover Letters</a>
+      <a class="nav-item" href="#"><span class="ic">📋</span>Plans & Billing</a>
+      <a class="nav-item" href="#"><span class="ic">🎁</span>Refer & Earn</a>
+      <a class="nav-item" href="#"><span class="ic">⚙️</span>Settings</a>
+      <a class="nav-item active" href="#"><span class="ic">🎧</span>Help & Support</a>
+      <a class="nav-item" href="#"><span class="ic">↪️</span>Logout</a>
+    </nav>
+
+    <div class="upgrade-card">
+      <div class="crown">👑</div>
+      <h4>Upgrade to Premium</h4>
+      <p>Unlock unlimited features and grow your career faster.</p>
+      <button class="upgrade-btn">Upgrade Now</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div>
+          <h1>Help & Support</h1>
+          <p class="sub">We're here to help you. Find answers or get in touch with our team.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="bell">🔔<span class="dot">3</span></div>
+        <div class="profile-chip">
+          <img class="avatar" src="https://images.unsplash.com/photo-1601412436009-d964bd02edbc?w=100&h=100&fit=crop&crop=faces" alt="Rahul Sharma">
+          <div class="profile-meta">
+            <div class="name">Rahul Sharma</div>
+            <div class="role">Deck Cadet</div>
+          </div>
+          <span class="chev">▾</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-grid">
+
+        <!-- Left column -->
+        <div class="stack">
+
+          <!-- Hero search -->
+          <section class="card hero">
+            <h2>How can we help you today?</h2>
+            <div class="search-wrap">
+              <span class="sic">🔍</span>
+              <input type="text" placeholder="Search for articles, topics or keywords...">
+            </div>
+
+            <div class="quick-grid">
+              <div class="quick-card">
+                <div class="quick-ic blue">🚀</div>
+                <div class="quick-text">
+                  <div class="t">Getting Started</div>
+                  <div class="d">New to SeaConnect? Start here.</div>
+                </div>
+                <span class="quick-arrow">›</span>
+              </div>
+              <div class="quick-card">
+                <div class="quick-ic blue">⚙️</div>
+                <div class="quick-text">
+                  <div class="t">Account & Settings</div>
+                  <div class="d">Manage your account and preferences.</div>
+                </div>
+                <span class="quick-arrow">›</span>
+              </div>
+              <div class="quick-card">
+                <div class="quick-ic blue">💳</div>
+                <div class="quick-text">
+                  <div class="t">Billing & Payments</div>
+                  <div class="d">Manage subscriptions and payments.</div>
+                </div>
+                <span class="quick-arrow">›</span>
+              </div>
+              <div class="quick-card">
+                <div class="quick-ic blue">🧩</div>
+                <div class="quick-text">
+                  <div class="t">Features & Tools</div>
+                  <div class="d">Learn how to use all features.</div>
+                </div>
+                <span class="quick-arrow">›</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Browse help topics -->
+          <section class="card">
+            <div class="browse-head"><h2>Browse Help Topics</h2></div>
+
+            <div class="topic-grid">
+              <div class="topic-card">
+                <div class="topic-ic ic-green">📄</div>
+                <h4>Resumes & Builder</h4>
+                <p>Create, edit and optimize your resume.</p>
+                <a class="view-link" href="#">View Articles (12) →</a>
+              </div>
+              <div class="topic-card">
+                <div class="topic-ic ic-purple">📤</div>
+                <h4>Email Campaigns</h4>
+                <p>Create and manage email campaigns.</p>
+                <a class="view-link" href="#">View Articles (10) →</a>
+              </div>
+              <div class="topic-card">
+                <div class="topic-ic ic-amber">📊</div>
+                <h4>Email Tracking</h4>
+                <p>Track opens, clicks and responses.</p>
+                <a class="view-link" href="#">View Articles (8) →</a>
+              </div>
+              <div class="topic-card">
+                <div class="topic-ic ic-blue">⭐</div>
+                <h4>Shortlisting</h4>
+                <p>Shortlist and manage opportunities.</p>
+                <a class="view-link" href="#">View Articles (7) →</a>
+              </div>
+              <div class="topic-card">
+                <div class="topic-ic ic-pink">📝</div>
+                <h4>Cover Letters</h4>
+                <p>Create and manage cover letters.</p>
+                <a class="view-link" href="#">View Articles (9) →</a>
+              </div>
+              <div class="topic-card">
+                <div class="topic-ic ic-teal">💳</div>
+                <h4>Plans & Billing</h4>
+                <p>Manage plans, billing and invoices.</p>
+                <a class="view-link" href="#">View Articles (11) →</a>
+              </div>
+            </div>
+
+            <button class="view-all-btn">View All Help Topics</button>
+          </section>
+
+          <!-- Popular articles -->
+          <section class="card">
+            <div class="pop-head">
+              <h2>Popular Articles</h2>
+              <a class="view-link" href="#">View All Articles</a>
+            </div>
+
+            <div class="article-cols">
+              <div class="col">
+                <div class="article-row"><span class="doc-ic">📄</span><span class="title">How to create a professional resume</span><span class="views">👁 2.4K</span></div>
+                <div class="article-row"><span class="doc-ic">📄</span><span class="title">How email tracking works</span><span class="views">👁 1.8K</span></div>
+                <div class="article-row"><span class="doc-ic">📄</span><span class="title">How to write a cover letter</span><span class="views">👁 1.6K</span></div>
+              </div>
+              <div class="col">
+                <div class="article-row"><span class="doc-ic">📄</span><span class="title">How to create and send email campaigns</span><span class="views">👁 2.1K</span></div>
+                <div class="article-row"><span class="doc-ic">📄</span><span class="title">Understanding email tracking metrics</span><span class="views">👁 1.3K</span></div>
+                <div class="article-row"><span class="doc-ic">📄</span><span class="title">How to manage your subscription</span><span class="views">👁 1.1K</span></div>
+              </div>
+            </div>
+
+            <div class="still-help">
+              <div class="still-help-left">
+                <div class="still-help-ic">💬</div>
+                <div>
+                  <h4>Still need help?</h4>
+                  <p>Our support team is here for you.</p>
+                </div>
+              </div>
+              <button class="btn-primary">Contact Support</button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right column -->
+        <div class="stack">
+
+          <section class="card contact-head">
+            <h2>Contact Support</h2>
+            <p>Choose the best way to reach our support team.</p>
+
+            <div class="contact-row">
+              <div class="contact-ic ic-blue">💬</div>
+              <div class="contact-text">
+                <div class="t">Raise a Ticket</div>
+                <div class="d">Submit a request and we'll get back to you.</div>
+              </div>
+              <span class="contact-arrow">›</span>
+            </div>
+            <div class="contact-row">
+              <div class="contact-ic ic-green">💭</div>
+              <div class="contact-text">
+                <div class="t">Live Chat <span class="online-pill">Online</span></div>
+                <div class="d">Chat with our support team in real-time.</div>
+              </div>
+              <span class="contact-arrow">›</span>
+            </div>
+            <div class="contact-row">
+              <div class="contact-ic ic-purple">📞</div>
+              <div class="contact-text">
+                <div class="t">Request a Callback</div>
+                <div class="d">We'll call you back at your convenience.</div>
+              </div>
+              <span class="contact-arrow">›</span>
+            </div>
+            <div class="contact-row">
+              <div class="contact-ic ic-amber">✉️</div>
+              <div class="contact-text">
+                <div class="t">Email Support</div>
+                <div class="d">support@seaconnect.com</div>
+              </div>
+              <span class="contact-arrow">›</span>
+            </div>
+
+            <div class="support-hours">Support Hours: Mon – Sat, 9:00 AM – 6:00 PM (IST)</div>
+          </section>
+
+          <section class="card">
+            <div class="tickets-head">
+              <h2>Your Support Tickets</h2>
+              <a class="view-link" href="#">View all</a>
+            </div>
+
+            <div class="ticket-row">
+              <div class="ticket-dot dot-blue">●</div>
+              <div class="ticket-info">
+                <div class="t">Payment not reflecting</div>
+                <div class="m">#SC-78321 • Created on 20 May 2025</div>
+              </div>
+              <span class="status-tag tag-progress">In Progress</span>
+            </div>
+            <div class="ticket-row">
+              <div class="ticket-dot dot-blue">●</div>
+              <div class="ticket-info">
+                <div class="t">Unable to send email campaign</div>
+                <div class="m">#SC-78211 • Created on 18 May 2025</div>
+              </div>
+              <span class="status-tag tag-progress">In Progress</span>
+            </div>
+            <div class="ticket-row">
+              <div class="ticket-dot dot-green">●</div>
+              <div class="ticket-info">
+                <div class="t">Feature request: Bulk delete</div>
+                <div class="m">#SC-78102 • Created on 15 May 2025</div>
+              </div>
+              <span class="status-tag tag-resolved">Resolved</span>
+            </div>
+            <div class="ticket-row">
+              <div class="ticket-dot dot-blue">●</div>
+              <div class="ticket-info">
+                <div class="t">Account verification issue</div>
+                <div class="m">#SC-77890 • Created on 10 May 2025</div>
+              </div>
+              <span class="status-tag tag-closed">Closed</span>
+            </div>
+
+            <button class="view-all-tickets">View All Tickets</button>
+          </section>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  function toggleSidebar(){
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  }
+  menuBtn.addEventListener('click', toggleSidebar);
+  overlay.addEventListener('click', toggleSidebar);
+</script>
+</body>
+</html>

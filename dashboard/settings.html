@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeaConnect – Settings</title>
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --navy-2:#0e2547;
+    --blue:#2563eb;
+    --blue-light:#eaf1ff;
+    --text-dark:#0f172a;
+    --text-mid:#475569;
+    --text-light:#94a3b8;
+    --border:#e5e9f0;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --green-bg:#e9f9ee;
+    --green-text:#1a9c4f;
+    --danger:#e4483f;
+    --radius:10px;
+    --sidebar-w:236px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select{font-family:inherit;}
+
+  /* ===== Layout ===== */
+  .app{
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    width:var(--sidebar-w);
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-2) 100%);
+    color:#cfd8ea;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    padding:20px 14px;
+    position:fixed;
+    top:0;left:0;bottom:0;
+    overflow-y:auto;
+    z-index:50;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 8px 20px 8px;
+  }
+  .brand-icon{
+    width:34px;height:34px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    font-size:18px;
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text .main{font-weight:700;font-size:16.5px;color:#fff;}
+  .brand-text .main span{color:#4f9dff;}
+  .brand-text .sub{font-size:10.5px;color:#8fa0bf;letter-spacing:.2px;}
+
+  .nav{display:flex;flex-direction:column;gap:2px;margin-top:8px;flex:1;}
+  .nav-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:500;
+    color:#c3ccdf;
+    position:relative;
+    white-space:nowrap;
+  }
+  .nav-item .ic{width:18px;text-align:center;font-size:15px;opacity:.9;}
+  .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-item.active{background:#2158e6;color:#fff;}
+  .nav-badge{
+    margin-left:auto;
+    background:#3d7bff;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    padding:1px 7px;
+    border-radius:999px;
+  }
+  .nav-item.active .nav-badge{background:rgba(255,255,255,0.25);}
+
+  .upgrade-card{
+    margin-top:16px;
+    background:linear-gradient(135deg,#1d3a72,#12234a);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;
+    padding:16px;
+  }
+  .upgrade-card .crown{font-size:20px;margin-bottom:6px;}
+  .upgrade-card h4{margin:0 0 6px 0;font-size:14.5px;color:#fff;}
+  .upgrade-card p{margin:0 0 12px 0;font-size:12px;color:#a8b6d3;line-height:1.5;}
+  .upgrade-btn{
+    width:100%;
+    background:#fff;
+    color:var(--navy);
+    border:none;
+    padding:9px 0;
+    border-radius:7px;
+    font-weight:700;
+    font-size:13px;
+  }
+
+  /* ===== Main area ===== */
+  .main{
+    margin-left:var(--sidebar-w);
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .topbar{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:30;
+  }
+  .topbar-left{display:flex;align-items:center;gap:16px;}
+  .menu-btn{
+    background:none;border:none;font-size:20px;color:var(--text-mid);
+    display:none;
+  }
+  .topbar h1{margin:0;font-size:20px;font-weight:700;}
+  .topbar .sub{margin:2px 0 0 0;font-size:12.5px;color:var(--text-mid);}
+
+  .topbar-right{display:flex;align-items:center;gap:18px;}
+  .bell{position:relative;font-size:19px;color:var(--text-mid);}
+  .bell .dot{
+    position:absolute;top:-6px;right:-7px;
+    background:#ef4444;color:#fff;
+    font-size:10px;font-weight:700;
+    width:16px;height:16px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid #fff;
+  }
+  .profile-chip{display:flex;align-items:center;gap:10px;}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:#c9d3e5 center/cover;
+    flex-shrink:0;
+    object-fit: cover;
+  }
+  .profile-meta{line-height:1.2;}
+  .profile-meta .name{font-size:13.5px;font-weight:700;}
+  .profile-meta .role{font-size:11.5px;color:var(--text-mid);}
+  .chev{font-size:10px;color:var(--text-light);margin-left:2px;}
+
+  /* ===== Content ===== */
+  .content{
+    padding:24px 28px 48px 28px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+
+  /* settings nav column */
+  .settings-nav{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    width:230px;
+    flex-shrink:0;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .settings-nav a{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:11px 12px;
+    border-radius:8px;
+    font-size:13.8px;
+    font-weight:600;
+    color:#334155;
+  }
+  .settings-nav a .ic{width:16px;text-align:center;color:#64748b;font-size:14px;}
+  .settings-nav a:hover{background:#f1f5f9;}
+  .settings-nav a.active{background:var(--blue-light);color:var(--blue);}
+  .settings-nav a.active .ic{color:var(--blue);}
+  .settings-nav a.muted{color:#a9b4c4;}
+  .settings-nav a.muted .ic{color:#c1cadb;}
+  .settings-nav a.danger{color:var(--danger);}
+  .settings-nav a.danger .ic{color:var(--danger);}
+
+  /* right column */
+  .right-col{
+    flex:1;
+    min-width:320px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+  }
+
+  .panel-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    margin-bottom:20px;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .panel-head h2{margin:0 0 4px 0;font-size:17px;}
+  .panel-head p{margin:0;font-size:13px;color:var(--text-mid);}
+  .btn{
+    border-radius:7px;
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 16px;
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text-dark);
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .btn-outline-blue{background:#fff;border:1px solid var(--blue);color:var(--blue);}
+
+  h3.section-title{font-size:14.5px;margin:0 0 16px 0;}
+
+  .profile-info-grid{
+    display:flex;
+    gap:24px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .avatar-block{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:90px;flex-shrink:0;}
+  .avatar-big-wrap{position:relative;width:76px;height:76px;}
+  .avatar-big{
+    width:76px;height:76px;border-radius:50%;
+    object-fit:cover;background:#cfd7e6;
+  }
+  .avatar-edit{
+    position:absolute;bottom:-2px;right:-2px;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;border:2px solid #fff;
+  }
+  .avatar-hint{font-size:11px;color:var(--text-light);line-height:1.3;}
+
+  .field-grid{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    min-width:280px;
+  }
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:#334155;
+    margin-bottom:6px;
+  }
+  .field input, .field select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    font-size:13.5px;
+    color:var(--text-dark);
+    background:#fff;
+  }
+  .field input:focus, .field select:focus, .textarea:focus-within{
+    outline:2px solid #bcd2ff;
+    outline-offset:1px;
+    border-color:var(--blue);
+  }
+  .phone-field{display:flex;gap:6px;}
+  .phone-field .code{
+    width:82px;
+    display:flex;align-items:center;gap:4px;
+    padding:0 8px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .loc-input{position:relative;}
+  .loc-input .pin{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text-light);}
+  .loc-input input{padding-left:30px;}
+
+  .bio-block{margin-bottom:22px;}
+  .bio-block label{display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px;}
+  .textarea{
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:12px 14px;
+    position:relative;
+  }
+  .textarea textarea{
+    width:100%;
+    border:none;
+    resize:none;
+    font-size:13.5px;
+    font-family:inherit;
+    color:var(--text-dark);
+    line-height:1.55;
+    outline:none;
+    height:60px;
+  }
+  .char-count{
+    text-align:right;
+    font-size:11px;
+    color:var(--text-light);
+    margin-top:2px;
+  }
+
+  .social-block label{display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:10px;}
+  .social-row{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .social-input{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:8px 12px;
+    flex:1;
+    min-width:190px;
+  }
+  .social-input .plat-ic{
+    width:20px;height:20px;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:11px;flex-shrink:0;
+  }
+  .li{background:#0a66c2;}
+  .tw{background:#1da1f2;}
+  .ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);}
+  .social-input input{border:none;outline:none;font-size:13.5px;width:100%;color:var(--text-dark);}
+  .dots{color:var(--text-light);font-size:15px;padding:0 2px;cursor:pointer;}
+  .add-more-btn{
+    display:flex;align-items:center;gap:6px;
+    border:1px solid var(--blue);
+    color:var(--blue);
+    background:#fff;
+    padding:9px 14px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+
+  /* two column bottom row */
+  .two-col{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:20px;
+  }
+
+  .pass-field{margin-bottom:16px;}
+  .pass-field label{display:block;font-size:12.5px;font-weight:600;color:#334155;margin-bottom:6px;}
+  .pass-input{position:relative;}
+  .pass-input input{width:100%;padding:10px 36px 10px 12px;border:1px solid var(--border);border-radius:7px;font-size:13.5px;}
+  .pass-input .eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:13px;}
+  .pass-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+  .twofa-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .pill-green{
+    background:var(--green-bg);color:var(--green-text);
+    font-size:11px;font-weight:700;
+    padding:2px 10px;border-radius:999px;
+  }
+  .twofa-sub{font-size:12.5px;color:var(--text-mid);margin:2px 0 16px 0;}
+  .twofa-row{
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:14px;
+    margin-bottom:12px;
+  }
+  .twofa-ic{
+    width:38px;height:38px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;flex-shrink:0;
+  }
+  .twofa-ic.blue{background:#e7effe;color:#2563eb;}
+  .twofa-ic.green{background:var(--green-bg);color:var(--green-text);}
+  .twofa-text{flex:1;min-width:0;}
+  .twofa-text .t{font-size:13.5px;font-weight:700;margin-bottom:2px;}
+  .twofa-text .d{font-size:12px;color:var(--text-mid);line-height:1.4;}
+  .btn-small{
+    border:1px solid var(--blue);
+    color:var(--blue);
+    background:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    padding:7px 12px;
+    border-radius:7px;
+    white-space:nowrap;
+  }
+
+  .activity-head{
+    display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px;
+  }
+  .activity-head h2{font-size:16px;margin:0 0 3px 0;}
+  .activity-head p{margin:0;font-size:12.5px;color:var(--text-mid);}
+  .view-all{color:var(--blue);font-size:13px;font-weight:600;}
+  .activity-row{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:12px 0;
+    border-top:1px solid var(--border);
+    font-size:12.8px;
+    color:var(--text-mid);
+  }
+  .activity-row:first-of-type{border-top:none;padding-top:0;}
+  .status-chip{
+    background:var(--green-bg);color:var(--green-text);
+    font-size:12px;font-weight:700;
+    padding:4px 12px;border-radius:999px;
+    flex-shrink:0;
+  }
+  .activity-row .item{display:flex;align-items:center;gap:6px;}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1100px){
+    .field-grid{grid-template-columns:repeat(2,1fr);}
+    .two-col{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:900px){
+    .sidebar{
+      transform:translateX(-100%);
+      transition:transform .25s ease;
+      box-shadow:8px 0 24px rgba(0,0,0,0.25);
+    }
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;}
+    .menu-btn{display:block;}
+    .content{flex-direction:column;}
+    .settings-nav{width:100%;flex-direction:row;flex-wrap:wrap;}
+    .settings-nav a{flex:1 1 45%;}
+    .overlay{
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;
+    }
+    .overlay.show{display:block;}
+  }
+
+  @media (max-width:640px){
+    .topbar{padding:14px 16px;}
+    .topbar h1{font-size:17px;}
+    .content{padding:16px;}
+    .profile-info-grid{flex-direction:column;}
+    .field-grid{grid-template-columns:1fr;}
+    .pass-two{grid-template-columns:1fr;}
+    .profile-meta{display:none;}
+    .card{padding:16px;}
+    .panel-head .btn{align-self:flex-start;}
+    .social-row{flex-direction:column;align-items:stretch;}
+    .dots{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">⚓</div>
+      <div class="brand-text">
+        <div class="main">Sea<span>Connect</span></div>
+        <div class="sub">Solutions Pvt. Ltd.</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item" href="#"><span class="ic">🏠</span>Dashboard</a>
+      <a class="nav-item" href="#"><span class="ic">👤</span>My Profile</a>
+      <a class="nav-item" href="#"><span class="ic">☁️</span>Upload Resume</a>
+      <a class="nav-item" href="#"><span class="ic">📝</span>Resume Builder</a>
+      <a class="nav-item" href="#"><span class="ic">📤</span>Email Campaigns</a>
+      <a class="nav-item" href="#"><span class="ic">📊</span>Email Tracking</a>
+      <a class="nav-item" href="#"><span class="ic">⭐</span>Shortlisted<span class="nav-badge">12</span></a>
+      <a class="nav-item" href="#"><span class="ic">💬</span>Messages<span class="nav-badge">5</span></a>
+      <a class="nav-item" href="#"><span class="ic">✉️</span>Cover Letters</a>
+      <a class="nav-item" href="#"><span class="ic">📋</span>Plans & Billing</a>
+      <a class="nav-item" href="#"><span class="ic">🎁</span>Refer & Earn</a>
+      <a class="nav-item active" href="#"><span class="ic">⚙️</span>Settings</a>
+      <a class="nav-item" href="#"><span class="ic">🎧</span>Help & Support</a>
+      <a class="nav-item" href="#"><span class="ic">↪️</span>Logout</a>
+    </nav>
+
+    <div class="upgrade-card">
+      <div class="crown">👑</div>
+      <h4>Upgrade to Premium</h4>
+      <p>Unlock unlimited features and grow your career faster.</p>
+      <button class="upgrade-btn">Upgrade Now</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div>
+          <h1>Settings</h1>
+          <p class="sub">Manage your account, preferences and system settings.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="bell">🔔<span class="dot">3</span></div>
+        <div class="profile-chip">
+          <img class="avatar" src="https://images.unsplash.com/photo-1601412436009-d964bd02edbc?w=100&h=100&fit=crop&crop=faces" alt="Rahul Sharma">
+          <div class="profile-meta">
+            <div class="name">Rahul Sharma</div>
+            <div class="role">Deck Cadet</div>
+          </div>
+          <span class="chev">▾</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Settings side nav -->
+      <nav class="settings-nav">
+        <a class="active"><span class="ic">👤</span>Profile Settings</a>
+        <a><span class="ic">🔒</span>Account & Security</a>
+        <a><span class="ic">✉️</span>Email Preferences</a>
+        <a><span class="ic">🔔</span>Notification Settings</a>
+        <a class="muted"><span class="ic">🛡️</span>Privacy Settings</a>
+        <a><span class="ic">💳</span>Subscription</a>
+        <a><span class="ic">💳</span>Payment Methods</a>
+        <a><span class="ic">🗄️</span>Data & Storage</a>
+        <a><span class="ic">🧩</span>Integrations</a>
+        <a class="danger"><span class="ic">🗑️</span>Danger Zone</a>
+      </nav>
+
+      <!-- Right column -->
+      <div class="right-col">
+
+        <!-- Profile settings card -->
+        <section class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Profile Settings</h2>
+              <p>Manage your personal information and profile details.</p>
+            </div>
+            <button class="btn btn-primary">Save Changes</button>
+          </div>
+
+          <h3 class="section-title">Profile Information</h3>
+
+          <div class="profile-info-grid">
+            <div class="avatar-block">
+              <div class="avatar-big-wrap">
+                <img class="avatar-big" src="https://images.unsplash.com/photo-1601412436009-d964bd02edbc?w=150&h=150&fit=crop&crop=faces" alt="Profile photo">
+                <div class="avatar-edit">📷</div>
+              </div>
+              <div class="avatar-hint">JPG, PNG or GIF. Max size 2MB.</div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" value="Rahul Sharma">
+              </div>
+              <div class="field">
+                <label>Email Address</label>
+                <input type="email" value="rahul.sharma@seaconnect.com">
+              </div>
+              <div class="field">
+                <label>Phone Number</label>
+                <div class="phone-field">
+                  <div class="code">🇮🇳 +91 ▾</div>
+                  <input type="text" value="98765 43210">
+                </div>
+              </div>
+              <div class="field">
+                <label>Location</label>
+                <div class="loc-input">
+                  <span class="pin">📍</span>
+                  <input type="text" value="Mumbai, India">
+                </div>
+              </div>
+              <div class="field">
+                <label>Experience</label>
+                <select>
+                  <option>Fresher</option>
+                  <option>1-2 years</option>
+                  <option>3-5 years</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Availability</label>
+                <select>
+                  <option>Immediately</option>
+                  <option>Within a month</option>
+                  <option>Not looking</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-block">
+            <label>Short Bio</label>
+            <div class="textarea">
+              <textarea readonly>Motivated and enthusiastic Deck Cadet with a strong passion for maritime operations and a commitment to safety, learning and professional growth.</textarea>
+            </div>
+            <div class="char-count">112/250</div>
+          </div>
+
+          <div class="social-block">
+            <label>Social Links</label>
+            <div class="social-row">
+              <div class="social-input">
+                <span class="plat-ic li">in</span>
+                <input type="text" value="linkedin.com/in/rahulsharma">
+              </div>
+              <div class="social-input">
+                <span class="plat-ic tw">🐦</span>
+                <input type="text" value="twitter.com/rahulsharma">
+              </div>
+              <span class="dots">⋮</span>
+              <div class="social-input">
+                <span class="plat-ic ig">📷</span>
+                <input type="text" value="instagram.com/rahulsharma">
+              </div>
+              <button class="add-more-btn">+ Add More</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Password + 2FA -->
+        <div class="two-col">
+          <section class="card">
+            <h3 class="section-title" style="margin-bottom:2px;">Change Password</h3>
+            <p style="font-size:12.5px;color:var(--text-mid);margin:0 0 18px 0;">Update your password regularly to keep your account secure.</p>
+
+            <div class="pass-field">
+              <label>Current Password</label>
+              <div class="pass-input">
+                <input type="password" placeholder="Enter current password">
+                <span class="eye">👁</span>
+              </div>
+            </div>
+
+            <div class="pass-two" style="margin-bottom:16px;">
+              <div class="pass-field" style="margin-bottom:0;">
+                <label>New Password</label>
+                <div class="pass-input">
+                  <input type="password" placeholder="Enter new password">
+                  <span class="eye">👁</span>
+                </div>
+              </div>
+              <div class="pass-field" style="margin-bottom:0;">
+                <label>Confirm New Password</label>
+                <div class="pass-input">
+                  <input type="password" placeholder="Confirm new password">
+                  <span class="eye">👁</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary">Update Password</button>
+          </section>
+
+          <section class="card">
+            <div class="twofa-head">
+              <h3 class="section-title" style="margin-bottom:0;">Two-Factor Authentication</h3>
+              <span class="pill-green">Enabled</span>
+            </div>
+            <p class="twofa-sub">Add an extra layer of security to your account.</p>
+
+            <div class="twofa-row">
+              <div class="twofa-ic blue">🛡️</div>
+              <div class="twofa-text">
+                <div class="t">Authenticator App</div>
+                <div class="d">You will receive a code from your authenticator app</div>
+              </div>
+              <button class="btn-small">Manage 2FA</button>
+            </div>
+
+            <div class="twofa-row" style="margin-bottom:0;">
+              <div class="twofa-ic green">📄</div>
+              <div class="twofa-text">
+                <div class="t">Backup Codes</div>
+                <div class="d">Use these codes to access your account if you lose access to your authenticator app.</div>
+              </div>
+              <button class="btn-small">View Codes</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Account activity -->
+        <section class="card">
+          <div class="activity-head">
+            <div>
+              <h2>Account Activity</h2>
+              <p>Review your recent account activity and security events.</p>
+            </div>
+            <a class="view-all" href="#">View All Activity</a>
+          </div>
+
+          <div class="activity-row">
+            <span class="status-chip">Login Successful</span>
+            <span class="item">📅 20 May 2025, 10:30 AM</span>
+            <span class="item">🌐 Chrome on Windows</span>
+            <span class="item">📍 Mumbai, India</span>
+            <span class="item">103.21.244.XX</span>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  function toggleSidebar(){
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  }
+  menuBtn.addEventListener('click', toggleSidebar);
+  overlay.addEventListener('click', toggleSidebar);
+</script>
+</body>
+</html>
