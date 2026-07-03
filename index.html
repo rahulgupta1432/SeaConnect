@@ -109,6 +109,7 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--navy-900);letter-
 
 .nav-toggle{display:none;width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;font-size:19px;color:var(--navy-900);background:var(--mist-2);}
 .nav-backdrop{display:none;}
+.nav-close{display:none;}
 
 /* ============ HERO ============ */
 .hero{position:relative;color:#fff;background:linear-gradient(120deg,var(--navy-900) 0%,var(--navy-800) 45%,var(--navy-700) 100%);overflow:hidden;}
@@ -211,6 +212,8 @@ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--navy-900);letter-
   background-image:linear-gradient(to right,var(--ocean) 0 10px,transparent 10px 20px);
   background-size:20px 2px;background-repeat:repeat-x;opacity:.5;
 }
+.route--contact::before{display:none;}
+.route--contact .step-card{padding-top:30px;}
 .step-card{position:relative;background:#fff;border-radius:var(--radius);padding:38px 26px 30px;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;}
 .step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
 .step__num{
@@ -463,8 +466,8 @@ textarea{resize:vertical;min-height:120px;}
       <a href="tel:+919967729871" class="top-link"><i class="fa-solid fa-phone"></i><span>+91 99677 29871</span></a>
     </div>
     <div class="top-bar__right">
-      <a href="/dashboard/login.html" class="top-link">Login</a>
-      <a href="/dashboard/register.html" class="btn btn--primary btn--sm">Register</a>
+      <a href="#" class="top-link">Login</a>
+      <a href="#" class="btn btn--primary btn--sm">Register</a>
     </div>
   </div>
 </div>
@@ -874,7 +877,7 @@ textarea{resize:vertical;min-height:120px;}
 <section class="contact" id="contact">
   <div class="container">
     <div class="section-head"><h2>Contact Us</h2></div>
-    <div class="route" style="grid-template-columns:repeat(3,1fr);">
+    <div class="route route--contact">
       <div class="step-card">
         <div class="step__icon"><i class="fa-regular fa-envelope"></i></div>
         <h3>Email Us</h3>
@@ -939,7 +942,7 @@ textarea{resize:vertical;min-height:120px;}
 </section>
 
 <!-- ===== Footer ===== -->
-<footer class="footer">
+<footer class="footer" style="padding-top:10px;">
   <div class="container footer__grid">
     <div class="footer__brand">
       <a href="#" class="brand brand--light">
