@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SeaConnect Solutions — Create Account</title>
+<script src="/dashboard/utils/toast.js"></script>
+<link rel="stylesheet" href="/css/toast.css">
+<script src="/dashboard/utils/url.js"></script>
+
+
 <style>
   :root{
     --navy:#101a3e;
@@ -483,7 +488,7 @@
           <label for="terms">I agree to SeaConnect's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
         </div>
 
-        <button class="btn-primary" type="submit">
+        <button class="btn-primary" type="button" onclick="register()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
           Create Account
         </button>
@@ -520,5 +525,72 @@
   }
 </script>
 
+<script defer>
+  async function register() {
+    const firstName = document.querySelector('#fname').value.trim();
+    const lastName = document.querySelector('#lname').value.trim();
+    const email = document.querySelector('#email').value.trim();
+    const rank=arguments[0] || document.querySelector('#rank').value.trim();
+    const password = document.querySelector('#password').value.trim();
+
+    if (!firstName || !lastName || !email ||!rank|| !password) {
+        displayAlert("Please fill all fields", "warning");
+        return;
+    }
+
+    const data = { firstName, lastName, email, rank, password };
+
+    try {
+        const response = await fetch(`${API_URL}create-user`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data),
+        });
+
+        let responseData;
+
+        try {
+            responseData = await response.json();
+        } catch (e) {
+            displayAlert("Invalid server response", "error");
+            return;
+        }
+
+
+        // 🚨 HTTP error handle
+        if (!response.ok) {
+            displayAlert(responseData.message || "Registration failed", "error");
+            return;
+        }
+
+        // ✅ success
+        if (responseData.code === 200) {
+            const user = responseData.data[0];
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userId', user.id);
+            localStorage.setItem('userInfo', JSON.stringify(user));
+            localStorage.setItem("X-Authorization", user.token);
+  
+          displayAlert("Registration successful 🎉", "success");
+
+
+            // optional redirect
+            setTimeout(() => {
+                window.location.href = "profile.html";
+            }, 1200);
+
+        } else {
+            displayAlert(responseData.message || "Something went wrong", "error");
+        }
+
+    } catch (error) {
+        console.log("Error:", error);
+        displayAlert("Network error", "error");
+    }
+}
+
+</script>
 </body>
 </html>

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SeaConnect Solutions — Login</title>
+<script src="/dashboard/utils/toast.js"></script>
+<link rel="stylesheet" href="/css/toast.css">
+<script src="/dashboard/utils/url.js"></script>
 <style>
   :root{
     --navy:#101a3e;
@@ -453,7 +456,7 @@
           <label for="remember">Remember me</label>
         </div>
 
-        <button class="btn-primary" type="submit">
+        <button class="btn-primary" type="button" onclick="login()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
           Login
         </button>
@@ -489,6 +492,77 @@
     input.type = input.type === 'password' ? 'text' : 'password';
   }
 </script>
+
+
+ <script defer>
+
+
+        /**
+         * This function makes a POST request to the login endpoint
+         * and handles the response
+         */
+     async function login() {
+    const email = document.querySelector('#email').value.trim();
+    const password = document.querySelector('#password').value.trim();
+
+    if (!email || !password) {
+        displayAlert("Please fill all fields", "warning");
+        return;
+    }
+
+    const data = { email, password };
+
+    try {
+        const response = await fetch(`${API_URL}login-user`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data),
+        });
+
+        let responseData;
+
+        try {
+            responseData = await response.json();
+        } catch (e) {
+            displayAlert("Server error", "error");
+            return;
+        }
+
+        console.log("response:", response);
+        console.log("data:", responseData);
+
+        // 🚨 handle HTTP error FIRST
+        if (!response.ok) {
+            displayAlert(responseData.message || "Login failed", "error");
+            return;
+        }
+
+        // ✅ success case
+        if (responseData.code === 200) {
+            const user = responseData.data[0];
+
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userId', user.id);
+            localStorage.setItem('userInfo', JSON.stringify(user));
+            localStorage.setItem("X-Authorization", user.token);
+
+            displayAlert("Login successful", "success");
+
+            setTimeout(() => {
+                window.location.href = "profile.html";
+            }, 1000);
+        } else {
+            displayAlert(responseData.message, "error");
+        }
+
+    } catch (error) {
+        console.log("Error:", error);
+        displayAlert("Network error", "error");
+    }
+}
+    </script>
 
 </body>
 </html>
