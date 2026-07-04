@@ -161,11 +161,11 @@
     display:flex;align-items:center;justify-content:center;
     color:#fff;font-size:11px;
   }
-  .p-name{font-size:21px;font-weight:800;display:flex;align-items:center;gap:7px;}
-  .p-name .verify{color:var(--blue);font-size:16px;}
-  .p-role{color:var(--text-gray);font-size:13.5px;margin:3px 0 12px 0;}
-  .p-detail{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3b4a63;margin-bottom:7px;}
-  .p-detail .ic{color:#8b98ab;width:15px;text-align:center;}
+  .u-name{font-size:21px;font-weight:800;display:flex;align-items:center;gap:7px;}
+  .u-name .verify{color:var(--blue);font-size:16px;}
+  .u-role{color:var(--text-gray);font-size:13.5px;margin:3px 0 12px 0;}
+  .u-detail{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3b4a63;margin-bottom:7px;}
+  .u-detail .ic{color:#8b98ab;width:15px;text-align:center;}
   .edit-btn{
     display:flex;align-items:center;gap:7px;
     background:#fff;border:1.5px solid var(--blue);
@@ -399,7 +399,7 @@
   @media (max-width:400px){
     .stats-grid{grid-template-columns:1fr;}
     .avatar-wrap img{width:76px;height:76px;}
-    .p-name{font-size:18px;}
+    .u-name{font-size:18px;}
   }
 </style>
 </head>
@@ -480,12 +480,14 @@
             <img src="https://img.magnific.com/premium-photo/official-navy-man-white-background_878763-164.jpg" alt="Rahul Sharma">
             <div class="cam-btn">📷</div>
           </div>
-          <div>
-            <div class="p-name">Rahul Sharma <span class="verify">✔️</span></div>
-            <div class="p-role">Deck Cadet</div>
-            <div class="p-detail"><span class="ic">✉️</span> rahulsharma@email.com</div>
-            <div class="p-detail"><span class="ic">📞</span> +91 12345 67890</div>
-            <div class="p-detail"><span class="ic">📍</span> Mumbai, India</div>
+          <div>>
+            <div class="u-name">Rahul Sharma <span class="verify">✔️</span></div>
+            <div class="u-role">Deck Cadet</div>
+<div class="u-detail">
+  <span class="ic">✉️</span>
+  <div class="u-email">rahulsharma@email.com</div>
+</div>
+            <div class="u-detail"><span class="ic">📍</span> Mumbai, India</div>
           </div>
         </div>
         <button class="edit-btn">✏️ Edit Profile</button>
@@ -697,6 +699,20 @@
     if (window.innerWidth <= 880) closeSidebar();
   });
 });
+</script>
+
+<script defer>
+
+  const getUserData=localStorage.getItem('userInfo');
+
+  if(getUserData){
+    const userData=JSON.parse(getUserData);
+    document.querySelector('.u-name').textContent=`${userData.firstName||''} ${userData.lastName||''}`;
+    document.querySelector('.u-role').textContent=`${userData.rank||'Deck Cadet'}`;
+    document.querySelector('.u-email').textContent = `${userData.email || ''}`;
+  }
+  
+  
 </script>
 
 </body>
