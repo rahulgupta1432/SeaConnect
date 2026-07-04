@@ -73,32 +73,13 @@
   .brand-text .main span{color:#4f9dff;}
   .brand-text .sub{font-size:10.5px;color:#8fa0bf;letter-spacing:.2px;}
 
-  .nav{display:flex;flex-direction:column;gap:2px;margin-top:8px;flex:1;}
-  .nav-item{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:10px 12px;
-    border-radius:8px;
-    font-size:14px;
-    font-weight:500;
-    color:#c3ccdf;
-    position:relative;
-    white-space:nowrap;
-  }
-  .nav-item .ic{width:18px;text-align:center;font-size:15px;opacity:.9;}
+nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;font-size:13.5px;color:#c4c9de;text-decoration:none;cursor:pointer;position:relative;transition:background .15s;white-space:nowrap;}
+  .nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.85;}
   .nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
-  .nav-item.active{background:#2158e6;color:#fff;}
-  .nav-badge{
-    margin-left:auto;
-    background:#3d7bff;
-    color:#fff;
-    font-size:11px;
-    font-weight:700;
-    padding:1px 7px;
-    border-radius:999px;
-  }
-  .nav-item.active .nav-badge{background:rgba(255,255,255,0.25);}
+  .nav-item.active{background:var(--blue);color:#fff;}
+  .nav-item.active svg{opacity:1;}
+  .nav-badge{margin-left:auto;background:rgba(255,255,255,0.18);font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;}
 
   .upgrade-card{
     margin-top:16px;
@@ -506,20 +487,20 @@
     </div>
 
     <nav class="nav">
-      <a class="nav-item" href="#"><span class="ic">🏠</span>Dashboard</a>
-      <a class="nav-item" href="#"><span class="ic">👤</span>My Profile</a>
-      <a class="nav-item" href="#"><span class="ic">☁️</span>Upload Resume</a>
-      <a class="nav-item" href="#"><span class="ic">📝</span>Resume Builder</a>
-      <a class="nav-item" href="#"><span class="ic">📤</span>Email Campaigns</a>
-      <a class="nav-item" href="#"><span class="ic">📊</span>Email Tracking</a>
-      <a class="nav-item" href="#"><span class="ic">⭐</span>Shortlisted<span class="nav-badge">12</span></a>
-      <a class="nav-item" href="#"><span class="ic">💬</span>Messages<span class="nav-badge">5</span></a>
-      <a class="nav-item" href="#"><span class="ic">✉️</span>Cover Letters</a>
-      <a class="nav-item" href="#"><span class="ic">📋</span>Plans & Billing</a>
-      <a class="nav-item" href="#"><span class="ic">🎁</span>Refer & Earn</a>
-      <a class="nav-item active" href="#"><span class="ic">⚙️</span>Settings</a>
-      <a class="nav-item" href="#"><span class="ic">🎧</span>Help & Support</a>
-      <a class="nav-item" href="#"><span class="ic">↪️</span>Logout</a>
+      <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9"/></svg>Dashboard</a>
+    <a href="profile.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>My Profile</a>
+    <a href="upload_resume.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Upload Resume</a>
+    <a href="resume-builder.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Resume Builder</a>
+    <a href="email_campaigns.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9 6 9-6"/><path d="M21 4l-9 8-9-8"/><path d="M3 12l6-3M21 12l-6-3"/></svg>Email Campaigns</a>
+    <a href="email_tracking.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Email Tracking</a>
+    <a href="shortlisted.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.6L22 9.3l-5 4.9 1.2 7.1L12 17.8 5.8 21.3 7 14.2 2 9.3l7.1-.7z"/></svg>Shortlisted<span class="nav-badge">12</span></a>
+    <a href="messages.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.6 8.6 0 01-4-.9L3 20l1.1-4.7A8.4 8.4 0 013 11.5 8.5 8.5 0 0111.5 3 8.5 8.5 0 0121 11.5z"/></svg>Messages<span class="nav-badge">5</span></a>
+    <a href="cover-letters.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 4v16M4 9h4"/></svg>Cover Letters</a>
+    <a href="plan-billing.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Plans &amp; Billing</a>
+    <a href="refer-earn.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7"/><path d="M2 7l10-5 10 5-10 5z"/><path d="M12 12v9"/></svg>Refer &amp; Earn</a>
+    <a href="settings.html" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.65 1.65 0 00-1.8-.3 1.65 1.65 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.65 1.65 0 00-1-1.5 1.65 1.65 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.65 1.65 0 00.3-1.8 1.65 1.65 0 00-1.5-1H3a2 2 0 010-4h.1a1.65 1.65 0 001.5-1 1.65 1.65 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.65 1.65 0 001.8.3H9a1.65 1.65 0 001-1.5V3a2 2 0 014 0v.1a1.65 1.65 0 001 1.5 1.65 1.65 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.65 1.65 0 00-.3 1.8V9a1.65 1.65 0 001.5 1H21a2 2 0 010 4h-.1a1.65 1.65 0 00-1.5 1z"/></svg>Settings</a>
+    <a href="help-support.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg>Help &amp; Support</a>
+    <a href="#" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</a>
     </nav>
 
     <div class="upgrade-card">
@@ -759,6 +740,17 @@
   }
   menuBtn.addEventListener('click', toggleSidebar);
   overlay.addEventListener('click', toggleSidebar);
+
+  
+   document.querySelectorAll('.nav-item').forEach(link=>{
+  link.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav li a').forEach(l=>l.classList.remove('active'));
+    link.classList.add('active');
+
+    if (window.innerWidth <= 880) closeSidebar();
+  });
+});
+
 </script>
 </body>
 </html>
