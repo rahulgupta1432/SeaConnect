@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SeaConnect Solutions — Plan &amp; Billing</title>
+<script src="/dashboard/utils/toast.js"></script>
+<link rel="stylesheet" href="/css/toast.css">
+<script src="/dashboard/utils/url.js"></script>
 <style>
   :root{
     --navy:#101a3e;
@@ -17,6 +20,8 @@
     --green-bg:#e7f6ec;
     --green-text:#1e9e4e;
     --sidebar-w:238px;
+    --purple:#7c4ce0;
+    --purple-light:#f1ecfd;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{
@@ -172,7 +177,6 @@
 
   /* ===================== RESPONSIVE ===================== */
 
-  /* Large tablets / small desktops: right column moves under, plans go 2x2 */
   @media (max-width:1180px){
     .content-grid{grid-template-columns:1fr;}
     .plans-row{grid-template-columns:repeat(2,1fr);}
@@ -181,7 +185,6 @@
     .right-col .card{flex:1 1 260px;}
   }
 
-  /* Tablets: collapsible sidebar */
   @media (max-width:900px){
     .sidebar{transform:translateX(-100%);box-shadow:10px 0 30px rgba(0,0,0,0.25);}
     .sidebar.open{transform:translateX(0);}
@@ -189,7 +192,6 @@
     .hamburger{display:block;}
   }
 
-  /* Small tablets / large phones */
   @media (max-width:720px){
     .plans-row{grid-template-columns:1fr 1fr;}
     .right-col{flex-direction:column;}
@@ -197,7 +199,6 @@
     .topbar h1{font-size:18px;}
   }
 
-  /* Phones */
   @media (max-width:560px){
     .main{padding:14px 14px 20px 14px;}
     .topbar{align-items:flex-start;}
@@ -219,6 +220,226 @@
     .plans-row{grid-template-columns:1fr;}
     .brand-text .name{font-size:14px;}
   }
+
+  /* ===================== UPGRADE MODAL ===================== */
+  .modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(16,26,62,0.55);
+    z-index:200;align-items:flex-start;justify-content:center;
+    padding:40px 16px;overflow-y:auto;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .modal-overlay.show{display:flex;}
+  .upgrade-modal{
+    background:#fff;border-radius:20px;max-width:900px;width:100%;
+    position:relative;box-shadow:0 30px 80px rgba(16,26,62,0.35);
+    padding:32px 32px 26px 32px;animation:modalPop .22s ease;
+  }
+  @keyframes modalPop{from{opacity:0;transform:translateY(10px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .modal-close{
+    position:absolute;top:20px;right:24px;width:34px;height:34px;border-radius:50%;
+    background:#f2f4f8;border:none;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:#4b5563;flex-shrink:0;transition:background .15s;
+  }
+  .modal-close:hover{background:#e5e8ef;}
+
+  .modal-confetti{position:absolute;top:14px;right:70px;font-size:26px;pointer-events:none;line-height:1;}
+
+  .modal-head{text-align:center;margin-bottom:26px;padding-right:40px;}
+  .modal-head h2{
+    font-size:26px;font-weight:800;color:var(--text-dark);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .modal-head h2 .shield-ok{
+    width:26px;height:26px;border-radius:50%;background:var(--green-bg);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--green-text);flex-shrink:0;
+  }
+  .modal-head p{font-size:13px;color:var(--text-mid);margin-top:6px;}
+
+  .steps-track{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
+  .step-node{display:flex;align-items:center;gap:12px;}
+  .step-num{
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;flex-shrink:0;
+  }
+  .step-num.on{background:var(--blue);color:#fff;}
+  .step-num.off{background:#eef0f4;color:var(--text-light);}
+  .step-copy .st{font-size:13px;font-weight:700;color:var(--text-dark);line-height:1.2;}
+  .step-copy .sd{font-size:11.5px;color:var(--text-mid);}
+  .step-line{width:70px;height:1px;border-top:2px dashed #d8dce6;flex-shrink:0;}
+  @media (max-width:560px){ .step-line{width:30px;} .step-copy .sd{display:none;} }
+
+  .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:760px){ .modal-grid{grid-template-columns:1fr;} }
+
+  .modal-panel{border-radius:14px;padding:22px;}
+  .modal-panel.pay{background:#f4f7fd;border:1px solid #e4eaf7;}
+  .modal-panel.submit{background:#f8f5fd;border:1px solid #ece3fa;}
+
+  .panel-tag{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.3px;
+    padding:4px 10px;border-radius:8px;margin-bottom:14px;
+  }
+  .panel-tag.blue{background:var(--blue-light);color:var(--blue);}
+  .panel-tag.purple{background:var(--purple-light);color:var(--purple);}
+
+  .modal-panel h3{font-size:17px;font-weight:800;margin-bottom:6px;}
+  .modal-panel .pdesc{font-size:12.5px;color:var(--text-mid);line-height:1.5;margin-bottom:18px;}
+
+  .qr-card{
+    background:#fff;border-radius:12px;padding:18px;text-align:center;
+    border:1px solid #e4eaf7;margin-bottom:16px;
+  }
+  .qr-box{
+    width:180px;height:180px;margin:0 auto 10px auto;border-radius:8px;
+    /* background-image:
+      repeating-linear-gradient(0deg,#111 0 6px,transparent 6px 12px),
+      repeating-linear-gradient(90deg,#111 0 6px,transparent 6px 12px); */
+    /* background-blend-mode:multiply; */
+    position:relative;overflow:hidden;
+    background: #fff;
+  }
+  .qr-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+  /* .qr-box::before, .qr-box::after{
+    content:"";position:absolute;width:38px;height:38px;border:6px solid #111;border-radius:4px;
+  } */
+  .qr-box::before{top:8px;left:8px;}
+  .qr-box::after{top:8px;right:8px;}
+  .qr-corner-bl{position:absolute;bottom:8px;left:8px;width:38px;height:38px;border:6px solid #111;border-radius:4px;}
+  .qr-logo{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:36px;height:36px;border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff;
+    overflow:hidden;
+  }
+  .qr-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .qr-card .scan-label{font-size:12px;font-weight:700;color:var(--text-dark);}
+
+  .pay-details{background:#fff;border:1px solid #e4eaf7;border-radius:10px;padding:14px 16px;margin-bottom:14px;}
+  .pay-details .pd-title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--text-dark);margin-bottom:12px;}
+  .pd-row{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:5px 0;}
+  .pd-row .pd-label{color:var(--text-mid);}
+  .pd-row .pd-value{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text-dark);}
+  .pd-copy{color:var(--text-light);cursor:pointer;display:inline-flex;}
+  .pd-copy:hover{color:var(--blue);}
+
+  .note-box{
+    display:flex;align-items:flex-start;gap:10px;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.4;
+  }
+  .note-box.amber{background:#fdf6e3;border:1px solid #f3e3ad;color:#8a6d1a;}
+  .note-box.purple{background:#f1ecfd;border:1px solid #e1d3f9;color:#5a3aa8;}
+  .note-box svg{flex-shrink:0;margin-top:1px;}
+
+  .field-label{font-size:12px;font-weight:700;color:var(--text-dark);margin-bottom:8px;}
+  .input-wrap{position:relative;margin-bottom:6px;}
+  .input-wrap .prefix{
+    position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    width:24px;height:24px;border-radius:6px;background:var(--purple-light);color:var(--purple);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+  }
+  .utr-input{
+    width:100%;padding:13px 14px 13px 44px;border-radius:10px;border:1px solid #dcd3f2;
+    background:#fff;font-size:13px;color:var(--text-dark);outline:none;
+  }
+  .utr-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,76,224,0.12);}
+  .hint-text{font-size:11px;color:var(--text-light);margin-bottom:16px;}
+
+  .upload-box{
+    display:block;border:1.5px dashed #d3c4f5;border-radius:12px;padding:22px 16px;text-align:center;
+    margin-bottom:16px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;
+  }
+  .upload-box:hover{border-color:var(--purple);background:#fbf9ff;}
+  .upload-icon{
+    width:40px;height:40px;border-radius:50%;background:var(--purple-light);color:var(--purple);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 10px auto;
+  }
+  .upload-box .ut{font-size:12.5px;font-weight:700;color:var(--text-dark);}
+  .upload-box .us{font-size:11px;color:var(--text-light);margin-top:3px;}
+  .upload-box input[type=file]{display:none;}
+  .upload-box.has-file{border-style:solid;border-color:var(--green-text);background:var(--green-bg);}
+  .upload-box.has-file .ut{color:var(--green-text);}
+
+  .btn-verify{
+    width:100%;background:linear-gradient(135deg,#8a5cf0,#6c3cd8);color:#fff;border:none;
+    font-size:14px;font-weight:700;padding:14px 0;border-radius:10px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;
+    box-shadow:0 8px 20px rgba(108,60,216,0.28);transition:transform .12s,box-shadow .12s;
+  }
+  .btn-verify:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 24px rgba(108,60,216,0.35);}
+  .btn-verify:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  .trust-row{
+    display:flex;align-items:center;justify-content:space-around;gap:16px;
+    border-top:1px solid var(--card-border);margin-top:26px;padding-top:20px;flex-wrap:wrap;
+  }
+  .trust-item{display:flex;align-items:center;gap:10px;min-width:140px;}
+  .trust-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .trust-item .tt{font-size:12.5px;font-weight:700;color:var(--text-dark);}
+  .trust-item .ts{font-size:11px;color:var(--text-mid);}
+
+  @media (max-width:560px){
+    .upgrade-modal{padding:24px 18px 20px 18px;border-radius:16px;}
+    .modal-head h2{font-size:20px;}
+    .modal-confetti{display:none;}
+    .qr-box{width:150px;height:150px;}
+    .modal-panel{padding:18px;}
+    .modal-overlay{padding:16px 10px;}
+  }
+
+
+/* loading */
+  .processing-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.processing-box{
+  text-align:center;
+}
+
+.loader{
+  width:40px;
+  height:40px;
+  border:4px solid #ddd;
+  border-top:4px solid #000;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin:0 auto 10px;
+}
+
+@keyframes spin{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+
+.upgrade-modal {
+  position: relative; /* 🔥 IMPORTANT */
+}
+
+.processing-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  backdrop-filter: blur(3px);
+  background:rgba(255,255,255,0.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
 </style>
 </head>
 <body>
@@ -340,8 +561,8 @@
             </div>
             <div class="plan-name">Starter</div>
             <div class="plan-desc">Perfect for job seekers getting started.</div>
-            <div class="plan-price">$9.99<span class="per"> /month</span></div>
-            <button class="btn-upgrade">Upgrade Plan</button>
+            <div class="plan-price">₹799<span class="per"> /one time</span></div>
+            <button class="btn-upgrade" data-plan="Starter" data-price="₹799">Upgrade Plan</button>
             <div class="plan-includes">Everything in Free, plus:</div>
             <div class="feature-list">
               <div class="feature-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Up to 500 emails/month</div>
@@ -360,8 +581,8 @@
             </div>
             <div class="plan-name">Professional</div>
             <div class="plan-desc">Best for serious job seekers and professionals.</div>
-            <div class="plan-price">$19.99<span class="per"> /month</span></div>
-            <button class="btn-upgrade filled">Upgrade Plan</button>
+            <div class="plan-price">₹1299<span class="per"> /one time</span></div>
+            <button class="btn-upgrade filled" data-plan="Professional" data-price="₹1299">Upgrade Plan</button>
             <div class="plan-includes">Everything in Starter, plus:</div>
             <div class="feature-list">
               <div class="feature-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Up to 2,000 emails/month</div>
@@ -380,8 +601,8 @@
             </div>
             <div class="plan-name">Premium</div>
             <div class="plan-desc">For power users and recruitment pros.</div>
-            <div class="plan-price">$39.99<span class="per"> /month</span></div>
-            <button class="btn-upgrade">Upgrade Plan</button>
+            <div class="plan-price">₹4999<span class="per"> /year</span></div>
+            <button class="btn-upgrade" data-plan="Premium" data-price="₹4999">Upgrade Plan</button>
             <div class="plan-includes">Everything in Professional, plus:</div>
             <div class="feature-list">
               <div class="feature-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Unlimited emails</div>
@@ -533,6 +754,139 @@
   </div>
 </main>
 
+<!-- UPGRADE / UPI PAYMENT MODAL -->
+<div class="modal-overlay" id="upgradeModalOverlay">
+  <div class="upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle">
+     <!-- 🔥 YAHAN DAL -->
+    <div id="processingOverlay" class="processing-overlay">
+      <div class="processing-box">
+        <div class="loader"></div>
+        <p>Please wait while processing...</p>
+        <small>Do not close or go back</small>
+      </div>
+    </div>
+    <button class="modal-close" id="modalCloseBtn" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-confetti">&#127881;</div>
+
+    <div class="modal-head">
+      <h2 id="upgradeModalTitle">
+        <span class="shield-ok">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+        Complete Your Upgrade
+      </h2>
+      <p>Secure &amp; manual payment verification process</p>
+    </div>
+
+    <div class="steps-track">
+      <div class="step-node">
+        <div class="step-num on">1</div>
+        <div class="step-copy"><div class="st">Make Payment</div><div class="sd">Scan QR &amp; Pay</div></div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-node">
+        <div class="step-num off">2</div>
+        <div class="step-copy"><div class="st">Submit Details</div><div class="sd">We'll verify it</div></div>
+      </div>
+    </div>
+
+    <div class="modal-grid">
+      <!-- STEP 1 -->
+      <div class="modal-panel pay">
+        <span class="panel-tag blue">STEP 1</span>
+        <h3>Pay via UPI</h3>
+        <p class="pdesc">Scan the QR code below with any UPI app and complete the payment.</p>
+
+        <div class="qr-card">
+          <div class="qr-box">
+            <!-- <span class="qr-corner-bl"></span> -->
+            <!-- <span class="qr-logo"> -->
+              <img src="/dashboard/img/QR Code.jpeg" alt="QR Code" class="qr-img">
+            <!-- </span> -->
+          </div>
+          <div class="scan-label">Scan &amp; Pay</div>
+        </div>
+
+        <div class="pay-details">
+          <div class="pd-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+            Payment Details
+          </div>
+          <div class="pd-row">
+            <span class="pd-label">UPI ID</span>
+            <span class="pd-value">rahulgupta9871@nyes <span class="pd-copy" data-copy="rahulgupta9871@nyes" title="Copy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></span></span>
+          </div>
+          <div class="pd-row">
+            <span class="pd-label">Amount</span>
+            <span class="pd-value" id="modalAmount">₹499 <span class="pd-copy" data-copy="499" title="Copy"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></span></span>
+          </div>
+        </div>
+
+        <div class="note-box amber">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L1 21h22z"/><path d="M12 9v5M12 17h.01"/></svg>
+          Make sure to pay the exact amount shown above for faster verification.
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="modal-panel submit">
+        <span class="panel-tag purple">STEP 2</span>
+        <h3>Submit Payment Details</h3>
+        <p class="pdesc">After payment, submit the transaction details for verification.</p>
+
+        <div class="field-label">Transaction Reference</div>
+        <div class="input-wrap">
+          <span class="prefix">#</span>
+          <input type="text" class="utr-input" id="utrInput" placeholder="Enter UTR / Transaction ID">
+        </div>
+        <div class="hint-text">UTR is a 12–22 digit number</div>
+
+        <label class="upload-box" id="uploadBox" for="screenshotInput">
+          <div class="upload-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+          </div>
+          <div class="ut" id="uploadText">Upload Screenshot (Optional)</div>
+          <div class="us">PNG, JPG or JPEG (Max 5MB)</div>
+          <input type="file" id="screenshotInput" accept="image/png,image/jpeg" required>
+        </label>
+
+        <div class="note-box purple">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Your payment will be verified within 24 hours and your plan will be activated.
+        </div>
+
+        <button class="btn-verify" id="submitVerificationBtn" type="button" onclick="submitVerification()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          Submit for Verification
+        </button>
+      </div>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--green-bg);color:var(--green-text);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div><div class="tt">100% Secure</div><div class="ts">Your payment is safe</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:var(--blue-light);color:var(--blue);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div><div class="tt">Quick Verification</div><div class="ts">Usually within 24 hours</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:#fdf1de;color:#c8890f;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11a9 9 0 0118 0v5a2 2 0 01-2 2h-1v-7a1 1 0 011-1h2M3 11v5a2 2 0 002 2h1v-7a1 1 0 00-1-1H3"/></svg>
+        </div>
+        <div><div class="tt">Need Help?</div><div class="ts">Contact Support</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebarOverlay');
@@ -545,14 +899,172 @@
   hamburgerBtn.addEventListener('click', toggleSidebar);
   overlay.addEventListener('click', toggleSidebar);
 
-   document.querySelectorAll('.nav-item').forEach(link=>{
-  link.addEventListener('click', ()=>{
-    document.querySelectorAll('.nav li a').forEach(l=>l.classList.remove('active'));
-    link.classList.add('active');
-
-    if (window.innerWidth <= 880) closeSidebar();
+  document.querySelectorAll('.nav-item').forEach(link=>{
+    link.addEventListener('click', ()=>{
+      document.querySelectorAll('.nav-item').forEach(l=>l.classList.remove('active'));
+      link.classList.add('active');
+      if (window.innerWidth <= 900){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      }
+    });
   });
-});
+
+  /* ===================== UPGRADE MODAL LOGIC ===================== */
+  const upgradeModalOverlay = document.getElementById('upgradeModalOverlay');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalAmount = document.getElementById('modalAmount');
+  const utrInput = document.getElementById('utrInput');
+  const uploadBox = document.getElementById('uploadBox');
+  const uploadText = document.getElementById('uploadText');
+  const screenshotInput = document.getElementById('screenshotInput');
+  const submitVerificationBtn = document.getElementById('submitVerificationBtn');
+
+  function openUpgradeModal(planName, planPrice){
+    if (planPrice){
+      const numeric = planPrice.replace(/[^0-9.]/g,'');
+      modalAmount.childNodes[0].nodeValue = '₹' + numeric + ' ';
+      modalAmount.querySelector('.pd-copy').setAttribute('data-copy', numeric);
+    }
+    upgradeModalOverlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeUpgradeModal(){
+    upgradeModalOverlay.classList.remove('show');
+    document.body.style.overflow = '';
+    utrInput.value = '';
+    screenshotInput.value = '';
+    uploadBox.classList.remove('has-file');
+    uploadText.textContent = 'Upload Screenshot (Optional)';
+    submitVerificationBtn.disabled = true;
+    submitVerificationBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg> Submit for Verification';
+  }
+
+  document.querySelectorAll('.btn-upgrade').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      openUpgradeModal(btn.getAttribute('data-plan'), btn.getAttribute('data-price'));
+    });
+  });
+
+  modalCloseBtn.addEventListener('click', closeUpgradeModal);
+  upgradeModalOverlay.addEventListener('click', (e)=>{
+    if (e.target === upgradeModalOverlay) closeUpgradeModal();
+  });
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape' && upgradeModalOverlay.classList.contains('show')) closeUpgradeModal();
+  });
+
+  function updateSubmitState(){
+    const utrValid = utrInput.value.trim().length >= 12;
+    submitVerificationBtn.disabled = !utrValid;
+  }
+  utrInput.addEventListener('input', updateSubmitState);
+
+  screenshotInput.addEventListener('change', ()=>{
+    if (screenshotInput.files && screenshotInput.files[0]){
+      uploadBox.classList.add('has-file');
+      uploadText.textContent = screenshotInput.files[0].name;
+    } else {
+      uploadBox.classList.remove('has-file');
+      uploadText.textContent = 'Upload Screenshot (Optional)';
+    }
+  });
+
+  document.querySelectorAll('.pd-copy').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const val = el.getAttribute('data-copy');
+      if (navigator.clipboard) navigator.clipboard.writeText(val).catch(()=>{});
+    });
+  });
+
+  // submitVerificationBtn.addEventListener('click', ()=>{
+  //   if (submitVerificationBtn.disabled) return;
+  //   submitVerificationBtn.innerHTML = 'Submitted &#10003;';
+  //   submitVerificationBtn.disabled = true;
+  //   // setTimeout(closeUpgradeModal, 1200);
+  // });
+
+
+
+
+  // submit API
+ async function submitVerification() {
+  const utr = utrInput.value.trim();
+  const file = document.getElementById("screenshotInput").files[0];
+
+  if (utr.length < 12) {
+    displayAlert("Please enter a valid UTR / Transaction ID.", "warning");
+    return;
+  }
+
+  // FormData because we are sending file + text
+  const formData = new FormData();
+  formData.append("utr", utr);
+  formData.append("amount", document.getElementById("modalAmount").innerText.replace("₹",""));
+  formData.append("userId", localStorage.getItem("userId"));
+  
+  if (file) {
+  formData.append("imagePath", file);  
+}
+
+document.getElementById("processingOverlay").style.display = "flex";
+  try {
+    const response = await fetch(`${API_URL}submit-payment`, {
+      method: "POST",
+      headers: {
+        "X-Authorization": localStorage.getItem("X-Authorization")
+      },
+      body: formData
+    });
+
+    let responseData;
+
+    try {
+
+      responseData = await response.json();
+          document.getElementById("processingOverlay").style.display = "none";
+
+    } catch (e) {
+      displayAlert("Server error", "error");
+      return;
+    }
+
+    console.log("response:", response);
+    console.log("data:", responseData);
+
+    // ❌ HTTP error
+    if (!response.ok) {
+      displayAlert(responseData.message || "Submission failed", "error");
+      return;
+    }
+
+    // ✅ success
+    if (responseData.code === 200) {
+      submitVerificationBtn.innerHTML = "Submitted ✓";
+      submitVerificationBtn.disabled = true;
+
+      displayAlert("Payment submitted successfully", "success");
+       utrInput.value = "";
+      screenshotInput.value = "";
+      uploadText.textContent = "Upload Screenshot (Optional)";
+      uploadBox.classList.remove("has-file");
+      setTimeout(() => {
+        closeUpgradeModal();
+      }, 800);
+
+    } else {
+      displayAlert(responseData.message, "error");
+    }
+
+  } catch (error) {
+    console.log("Error:", error);
+        document.getElementById("processingOverlay").style.display = "none";
+
+    displayAlert("Network error", "error");
+  }
+}
+
 
 </script>
 

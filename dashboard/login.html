@@ -542,9 +542,8 @@
         // ✅ success case
         if (responseData.code === 200) {
             const user = responseData.data[0];
-
             localStorage.setItem('isLoggedIn', 'true');
-            localStorage.setItem('userId', user.id);
+            localStorage.setItem('userId', user._id);
             localStorage.setItem('userInfo', JSON.stringify(user));
             localStorage.setItem("X-Authorization", user.token);
 
