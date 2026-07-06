@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="/dashboard/utils/toast.js"></script>
+<link rel="stylesheet" href="/css/toast.css">
+<script src="/dashboard/utils/url.js"></script>
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -458,6 +461,30 @@ textarea{resize:vertical;min-height:120px;}
   .payments{gap:10px;}
   .map-info{flex-direction:column;align-items:flex-start;}
 }
+
+
+/* dropdown additional code */
+.nav-item{position:relative;}
+.nav-item .caret{font-size:10px;transition:transform .2s;margin-left:4px;}
+.nav-item:hover .caret{transform:rotate(180deg);}
+.nav-dropdown{
+  position:absolute;top:calc(100% + 8px);left:0;background:#fff;border-radius:12px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);min-width:220px;padding:8px;
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:all .18s ease;z-index:50;
+}
+.nav-item:hover .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+.nav-dropdown a{display:flex;padding:10px 12px;font-size:14px;border-radius:8px;color:var(--ink-soft);}
+.nav-dropdown a:hover{background:var(--mist-2);color:var(--ocean);}
+
+/* mobile: dropdown becomes a static inline list instead of hover popup */
+@media (max-width:960px){
+  .nav-dropdown{
+    position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;
+    border:none;padding:0 0 0 14px;display:none;
+  }
+  .nav-item.mobile-open .nav-dropdown{display:block;}
+  .nav-item.mobile-open .caret{transform:rotate(180deg);}
+}
 </style>
 </head>
 <body>
@@ -495,6 +522,16 @@ textarea{resize:vertical;min-height:120px;}
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#companies">Companies</a>
+     <div class="nav-item" id="resourcesItem">
+  <a href="#" id="resourcesToggle">Resources <i class="fa-solid fa-chevron-down caret"></i></a>
+  <div class="nav-dropdown">
+    <a href="/eligibility-calculator.html">Eligibility Calculator</a>
+    <a href="#">Seafarer Portal Guide</a>
+    <a href="#">Color Blindness Guide</a>
+    <a href="#">Resume Analysis</a>
+  </div>
+</div>
+
       <a href="#testimonials">Testimonials</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -775,7 +812,7 @@ textarea{resize:vertical;min-height:120px;}
           <li><i class="fa-solid fa-check"></i> Basic Email Support</li>
           <li><i class="fa-solid fa-check"></i> Standard Processing</li>
         </ul>
-        <a href="#" class="plan__btn">Get Started Free</a>
+        <a href="/dashboard/login.html" class="plan__btn">Get Started Free</a>
       </div>
 
       <div class="plan plan--popular">
@@ -789,7 +826,7 @@ textarea{resize:vertical;min-height:120px;}
           <li><i class="fa-solid fa-circle-check"></i> Priority Processing</li>
           <li><i class="fa-solid fa-circle-check"></i> Email Support</li>
         </ul>
-        <a href="#" class="plan__btn plan__btn--solid">Choose India Plan</a>
+        <a href="/dashboard/login.html" class="plan__btn plan__btn--solid">Choose India Plan</a>
       </div>
 
       <div class="plan">
@@ -802,7 +839,7 @@ textarea{resize:vertical;min-height:120px;}
           <li><i class="fa-solid fa-circle-check"></i> Priority Processing</li>
           <li><i class="fa-solid fa-circle-check"></i> 24/7 Support</li>
         </ul>
-        <a href="#" class="plan__btn">Choose International Plan</a>
+        <a href="/dashboard/login.html" class="plan__btn">Choose International Plan</a>
       </div>
     </div>
 
@@ -910,17 +947,17 @@ textarea{resize:vertical;min-height:120px;}
     <div class="form-card">
       <h3>Send Us a Message</h3>
       <p class="form-subtitle">Have a question or need help? Fill out the form and our team will get back to you.</p>
-      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent!');">
+      <form class="contact-form" onsubmit="event.preventDefault();">
         <div class="form-row">
-          <input type="text" placeholder="Your Name" required />
-          <input type="email" placeholder="Your Email" required />
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="email" id="email" placeholder="Your Email" required />
         </div>
         <div class="form-row">
-          <input type="tel" placeholder="Your Phone" />
-          <input type="text" placeholder="Subject" />
+          <input type="tel" id="phone" placeholder="Your Phone" required />
+          <input type="text" id="subject" placeholder="Subject" required/>
         </div>
-        <textarea placeholder="Your Message" rows="6" required></textarea>
-        <button type="submit" class="send-btn"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+        <textarea id="message" placeholder="Your Message" rows="6" required></textarea>
+        <button type="submit" class="send-btn" onclick="submitMessage()"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
       </form>
     </div>
 
@@ -948,8 +985,8 @@ textarea{resize:vertical;min-height:120px;}
 <!-- ===== Footer ===== -->
 <footer class="footer">
   <div class="container footer__grid">
-    <div class="footer__brand">
-      <a href="#" class="brand brand--light">
+    <div class="footer__brand" style="padding-top: 20px;">
+      <a href="/" class="brand brand--light">
         <span class="brand__icon"><i class="fa-solid fa-anchor"></i></span>
         <span class="brand__text">
           <span class="brand__name"><span style="color:#fff">Sea</span><span style="color:var(--sky)">Connects</span></span>
@@ -1021,8 +1058,9 @@ textarea{resize:vertical;min-height:120px;}
   }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
   document.querySelectorAll('.nav a').forEach(function(a){
-    a.addEventListener('click', function(){ if(window.innerWidth <= 960) closeNav(); });
-  });
+  if(a.id === 'resourcesToggle') return; // skip the dropdown toggle itself
+  a.addEventListener('click', function(){ if(window.innerWidth <= 960) closeNav(); });
+});
   window.addEventListener('resize', function(){ if(window.innerWidth > 960) closeNav(); });
 
   var revealEls = document.querySelectorAll('.section-head, .num-card, .step-card, .feat-card, .plan, .story, .rank-chip');
@@ -1036,6 +1074,55 @@ textarea{resize:vertical;min-height:120px;}
     });
   }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
   revealEls.forEach(function(el){ io.observe(el); });
+
+
+
+  // for dropdownlist
+  document.getElementById('resourcesToggle').addEventListener('click', function(e){
+  if(window.innerWidth <= 960){
+    e.preventDefault();
+    document.getElementById('resourcesItem').classList.toggle('mobile-open');
+  }
+});
+</script>
+
+
+<script defer>
+  async function submitMessage(){
+    const name=document.querySelector('#name').value.trim();
+    const email=document.querySelector('#email').value.trim();
+    const phone=document.querySelector('#phone').value.trim();
+    const subject=document.querySelector('#subject').value.trim();
+    const message=document.querySelector('#message').value.trim();
+    if(!name || !email || !phone || !subject || !message){
+      displayAlert('Please fill all fields.','warning');
+      return;
+    }
+    const data = { name, email, phone, subject, message };
+    try {
+      const response = await fetch(`${API_URL}request-message`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data),
+      });
+      const responseData = await response.json();
+      if(responseData.code===200){
+        displayAlert('Message sent successfully, team will get back to you soon.','success');
+        document.querySelector('#name').value = '';
+        document.querySelector('#email').value = '';
+        document.querySelector('#phone').value = '';
+        document.querySelector('#subject').value = '';
+        document.querySelector('#message').value = '';
+      } else {
+        displayAlert('Failed to send message. Please try again.','error');
+      }
+    } catch (e) {
+      console.error(e);
+      displayAlert('Failed to send message. Please try again.','error');
+    }
+  }
 </script>
 </body>
 </html>

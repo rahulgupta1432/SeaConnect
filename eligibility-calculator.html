@@ -1,0 +1,884 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Check your eligibility for Merchant Navy courses as per DG Shipping norms. Instant, accurate, and free." />
+    <title>Eligibility Calculator – SeaConnects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="/dashboard/utils/toast.js"></script>
+    <link rel="stylesheet" href="/css/toast.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>    
+<style>
+    /* ============ TOKENS (shared with homepage) ============ */
+    :root{
+    --navy-900:#081533;
+    --navy-800:#0d2450;
+    --navy-700:#123071;
+    --ocean:#1e64f0;
+    --sky:#4d8bff;
+    --teal:#0fb5ba;
+    --teal-dark:#0a8a8e;
+    --amber:#f2a93b;
+    --amber-dark:#d98d1c;
+    --mist:#f4f7fc;
+    --mist-2:#eef2fa;
+    --ink:#0e1526;
+    --ink-soft:#4c5872;
+    --ink-faint:#8994ac;
+    --line:#e7ecf5;
+    --white:#ffffff;
+    --success:#22c55e;
+    --success-bg:#eafaf0;
+    --danger:#e5484d;
+    --danger-bg:#fdecec;
+    --shadow-sm:0 2px 8px rgba(8,21,51,.06);
+    --shadow-md:0 12px 30px rgba(8,21,51,.10);
+    --shadow-lg:0 26px 60px rgba(8,21,51,.16);
+    --radius:16px;
+    --radius-sm:10px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--mist);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none;}
+    button{font-family:inherit;cursor:pointer;border:none;background:none;}
+    img{display:block;max-width:100%;}
+    ul{list-style:none;}
+    h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--navy-900);letter-spacing:-0.01em;}
+    .container{max-width:1240px;margin:0 auto;padding:0 24px;}
+    :focus-visible{outline:2px solid var(--ocean);outline-offset:3px;}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;font-weight:600;font-size:14.5px;transition:all .2s ease;border:1.5px solid transparent;white-space:nowrap;}
+    .btn--primary{background:linear-gradient(135deg,var(--ocean),var(--navy-700));color:#fff;box-shadow:0 10px 24px rgba(30,100,240,.28);}
+    .btn--primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(30,100,240,.36);}
+    .btn--outline{background:#fff;color:var(--ocean);border-color:var(--ocean);}
+    .btn--outline:hover{background:var(--mist-2);}
+    .btn--sm{padding:8px 18px;font-size:13.5px;}
+
+    /* ============ TOP BAR ============ */
+    .top-bar{background:var(--navy-900);color:#fff;font-size:13px;position:relative;z-index:110;}
+    .top-bar__inner{display:flex;align-items:center;justify-content:space-between;padding:9px 24px;}
+    .top-bar__left,.top-bar__right{display:flex;align-items:center;gap:22px;}
+    .top-link{display:inline-flex;align-items:center;gap:7px;color:#c9d5ec;transition:color .2s;}
+    .top-link:hover{color:var(--sky);}
+    .top-link i{font-size:11px;}
+    .top-bar .btn--primary{background:var(--amber);box-shadow:none;color:var(--navy-900);}
+    .top-bar .btn--primary:hover{background:var(--amber-dark);box-shadow:none;color:#fff;}
+
+    /* ============ NAVBAR ============ */
+    .navbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:100;}
+    .navbar__inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+    .brand{display:inline-flex;align-items:center;gap:11px;}
+    .brand__icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--ocean),var(--navy-700));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;box-shadow:0 6px 16px rgba(30,100,240,.3);}
+    .brand__text{display:flex;flex-direction:column;line-height:1;}
+    .brand__name{font-size:21px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+    .brand__name--dark{color:var(--navy-900);}
+    .brand__name--blue{color:var(--ocean);}
+    .brand__tag{font-size:10.5px;color:var(--ink-faint);margin-top:4px;letter-spacing:.05em;}
+
+    .nav{display:flex;align-items:center;gap:4px;}
+    .nav a{position:relative;font-size:14.5px;font-weight:500;color:var(--ink-soft);padding:9px 14px;border-radius:8px;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+    .nav a:hover{color:var(--ocean);background:var(--mist-2);}
+    .nav a.is-active{color:var(--ocean);background:#eaf1fe;}
+    .nav-item{position:relative;}
+    .nav-item .caret{font-size:10px;transition:transform .2s;}
+    .nav-item:hover .caret{transform:rotate(180deg);}
+    .nav-dropdown{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border-radius:12px;box-shadow:var(--shadow-lg);border:1px solid var(--line);min-width:220px;padding:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:all .18s ease;z-index:50;}
+    .nav-item:hover .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+    .nav-dropdown a{display:flex;padding:10px 12px;font-size:14px;border-radius:8px;color:var(--ink-soft);}
+    .nav-dropdown a:hover{background:var(--mist-2);color:var(--ocean);}
+    .nav-dropdown a.is-active{background:#eaf1fe;color:var(--ocean);font-weight:600;}
+
+    .nav-toggle{display:none;width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;font-size:19px;color:var(--navy-900);background:var(--mist-2);}
+    .nav-backdrop{display:none;}
+    .nav-close{display:none;}
+
+    /* mobile: dropdown becomes a static inline list instead of hover popup */
+    @media (max-width:960px){
+    .nav-dropdown{
+        position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;
+        border:none;padding:0 0 0 14px;display:none;
+    }
+    .nav-item.mobile-open .nav-dropdown{display:block;}
+    .nav-item.mobile-open .caret{transform:rotate(180deg);}
+    }
+
+    /* ============ PAGE HERO / BREADCRUMB ============ */
+    .page-hero{position:relative;color:#fff;background:linear-gradient(120deg,var(--navy-900) 0%,var(--navy-800) 55%,var(--navy-700) 100%);overflow:hidden;}
+    .page-hero__bg{position:absolute;inset:0;}
+    .page-hero__bg img{width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:luminosity;}
+    .page-hero__bg-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,21,51,.94) 20%,rgba(13,36,80,.75) 55%,rgba(30,100,240,.2) 100%);}
+    .page-hero__inner{position:relative;padding:34px 24px 44px;max-width:1240px;margin:0 auto;}
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#a9bde0;margin-bottom:18px;}
+    .breadcrumb a{color:#a9bde0;transition:color .2s;}
+    .breadcrumb a:hover{color:#fff;}
+    .breadcrumb i{font-size:10px;color:#6d84ac;}
+    .breadcrumb span.current{color:#fff;font-weight:600;}
+    .page-hero h1{font-size:clamp(28px,4vw,42px);font-weight:700;color:#fff;}
+    .page-hero p{color:#c3d2ec;font-size:15.5px;margin-top:12px;max-width:560px;}
+
+    /* ============ CALC LAYOUT ============ */
+    .calc-wrap{padding:44px 0 90px;}
+    .calc-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start;}
+
+    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:28px;margin-bottom:24px;}
+    .panel:last-child{margin-bottom:0;}
+    .panel__head{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+    .panel__head .step-badge{width:30px;height:30px;border-radius:9px;background:var(--mist-2);color:var(--ocean);display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+    .panel__head h2{font-size:18.5px;font-weight:700;}
+
+    /* course cards */
+    .course-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+    .course-card{position:relative;border:1.5px solid var(--line);border-radius:13px;padding:22px 10px 18px;text-align:center;transition:all .18s ease;background:#fff;}
+    .course-card:hover{border-color:var(--sky);box-shadow:var(--shadow-sm);transform:translateY(-2px);}
+    .course-card.is-selected{border-color:var(--ocean);background:#f3f7ff;box-shadow:0 0 0 3px rgba(30,100,240,.12);}
+    .course-card__check{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--ocean);color:#fff;display:none;align-items:center;justify-content:center;font-size:10.5px;}
+    .course-card.is-selected .course-card__check{display:inline-flex;}
+    .course-card__icon{width:46px;height:46px;border-radius:12px;background:var(--mist-2);color:var(--ocean);display:inline-flex;align-items:center;justify-content:center;font-size:19px;margin:0 auto 12px;transition:all .18s;}
+    .course-card.is-selected .course-card__icon{background:var(--ocean);color:#fff;}
+    .course-card__name{font-weight:700;font-size:13.5px;color:var(--navy-900);}
+    .course-card__sub{font-size:11px;color:var(--ink-faint);margin-top:3px;}
+
+    /* form */
+    .field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 20px;}
+    .field{display:flex;flex-direction:column;gap:7px;}
+    .field label{font-size:13px;font-weight:600;color:var(--navy-900);}
+    .field input,.field select{width:100%;padding:11px 14px;border-radius:9px;border:1.5px solid var(--line);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;color:var(--ink);background:#fff;}
+    .field input:focus,.field select:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(30,100,240,.12);}
+    .field input::placeholder{color:var(--ink-faint);}
+    .field-note{font-size:11.5px;color:var(--ink-faint);margin-top:-2px;}
+
+    .notice{display:flex;align-items:flex-start;gap:10px;background:#eaf1fe;border:1px solid #d3e2fb;color:var(--navy-700);font-size:13px;padding:12px 16px;border-radius:10px;margin-top:22px;}
+    .notice i{margin-top:2px;color:var(--ocean);}
+
+    .calc-btn{width:100%;margin-top:18px;padding:15px;font-size:15px;}
+
+    /* results panel */
+    .result-empty{text-align:center;padding:40px 10px;color:var(--ink-faint);}
+    .result-empty i{font-size:34px;color:var(--sky);margin-bottom:14px;}
+    .result-empty p{font-size:14px;max-width:260px;margin:0 auto;}
+
+    .result-banner{border-radius:14px;padding:24px 20px;text-align:center;margin-bottom:20px;}
+    .result-banner--pass{background:var(--success-bg);border:1px solid #c9f0da;}
+    .result-banner--fail{background:var(--danger-bg);border:1px solid #f8d3d4;}
+    .result-banner__icon{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:22px;margin-bottom:12px;}
+    .result-banner--pass .result-banner__icon{background:var(--success);}
+    .result-banner--fail .result-banner__icon{background:var(--danger);}
+    .result-banner h3{font-size:19px;font-weight:700;margin-bottom:4px;}
+    .result-banner--pass h3{color:#16803c;}
+    .result-banner--fail h3{color:#b91c1c;}
+    .result-banner .course-name{font-size:15.5px;font-weight:700;color:var(--navy-900);margin:6px 0;}
+    .result-chip{display:inline-block;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:999px;margin-top:6px;}
+    .result-banner--pass .result-chip{background:#d6f5e2;color:#16803c;}
+    .result-banner--fail .result-chip{background:#fbdadb;color:#b91c1c;}
+
+    .summary-title{font-size:14px;font-weight:700;color:var(--navy-900);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+    .summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--mist-2);font-size:13.3px;}
+    .summary-row:last-child{border-bottom:none;}
+    .summary-row__label{display:flex;align-items:center;gap:9px;color:var(--ink-soft);}
+    .summary-row__label i{color:var(--ocean);width:16px;text-align:center;}
+    .summary-row__val{color:var(--navy-900);font-weight:600;flex-shrink:0;text-align:right;max-width:150px;}
+    .summary-row__status{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px;flex-shrink:0;}
+    .summary-row__status--ok{background:#e8f9ee;color:#16803c;}
+    .summary-row__status--bad{background:#fdecec;color:#b91c1c;}
+
+    .next-box{background:var(--mist-2);border-radius:12px;padding:18px;margin-top:22px;}
+    .next-box h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+    .next-box p{font-size:12.8px;color:var(--ink-soft);margin-bottom:14px;}
+    .next-box__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+    /* trust bar */
+    .trust-bar{background:#fff;border-top:1px solid var(--line);padding:26px 0;}
+    .trust-bar__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+    .trust-item{display:flex;align-items:center;gap:12px;}
+    .trust-item__icon{width:44px;height:44px;border-radius:12px;background:var(--mist-2);color:var(--ocean);display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+    .trust-item__title{font-weight:700;font-size:13.8px;color:var(--navy-900);}
+    .trust-item__sub{font-size:12px;color:var(--ink-faint);margin-top:2px;}
+
+    /* ============ FOOTER ============ */
+    .footer{background:var(--navy-900);color:#c9d5ec;margin-top:0;}
+    .footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;padding:70px 24px 44px;}
+    .footer__desc{color:#a9bde0;font-size:13.8px;margin-top:14px;line-height:1.75;}
+    .brand--light .brand__icon{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);box-shadow:none;}
+    .socials{display:flex;gap:10px;margin-top:22px;}
+    .socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;}
+    .socials a:hover{background:var(--ocean);border-color:var(--ocean);transform:translateY(-2px);}
+    .footer__col h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:18px;font-family:'Space Grotesk',sans-serif;}
+    .footer__col ul li{margin-bottom:12px;}
+    .footer__col ul li a{color:#a9bde0;font-size:13.8px;transition:color .2s;}
+    .footer__col ul li a:hover{color:#fff;}
+    .contact-list li{display:flex;align-items:flex-start;gap:10px;color:#a9bde0;font-size:13.8px;}
+    .contact-list li i{color:var(--sky);margin-top:4px;font-size:13px;}
+    .contact-list__sub{color:#7d92b8;}
+    .footer__bottom{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:18px 24px;color:#7d92b8;font-size:13.5px;}
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width:1080px){
+    .calc-grid{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:repeat(3,1fr);}
+    .field-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-bar__grid{grid-template-columns:repeat(2,1fr);}
+    .footer__grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width:960px){
+    .nav-toggle{display:inline-flex;}
+    .nav{
+        display:flex;position:fixed;top:0;right:0;height:100vh;width:280px;max-width:82vw;
+        background:#fff;flex-direction:column;align-items:stretch;gap:4px;
+        padding:90px 20px 30px;box-shadow:-14px 0 40px rgba(8,21,51,.18);
+        transform:translateX(100%);transition:transform .3s ease;z-index:120;overflow-y:auto;
+    }
+    .nav.open{transform:translateX(0);}
+    .nav a{padding:13px 14px;font-size:15.5px;border-radius:10px;}
+    .nav-backdrop{
+        display:none;position:fixed;inset:0;background:rgba(8,15,30,.5);z-index:115;
+        opacity:0;transition:opacity .3s ease;
+    }
+    .nav-backdrop.open{display:block;opacity:1;}
+    .nav-close{display:flex;position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:10px;background:var(--mist-2);align-items:center;justify-content:center;font-size:16px;color:var(--navy-900);}
+    }
+    @media (max-width:760px){
+    .top-bar__left .top-link span{display:none;}
+    .course-grid{grid-template-columns:repeat(2,1fr);}
+    .field-grid{grid-template-columns:1fr;}
+    .panel{padding:20px;}
+    .next-box__actions{grid-template-columns:1fr;}
+    .footer__grid{grid-template-columns:1fr;padding:52px 20px 34px;}
+    }
+
+
+    .report-capture{background:#fff;padding:4px 0;}
+.report-brand{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:18px;border-bottom:2px solid var(--line);}
+.report-brand__logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--ocean),var(--navy-700));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.report-brand__name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:var(--navy-900);}
+.report-brand__name span{font-weight:500;font-size:11px;color:var(--ink-faint);display:block;letter-spacing:.04em;}
+.report-brand__url{font-size:12px;color:var(--ocean);font-weight:600;margin-top:2px;}
+.report-footer{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line);text-align:center;font-size:11.5px;color:var(--ink-faint);}
+    </style>
+    </head>
+    <body>
+
+    <!-- ===== Top bar ===== -->
+    <div class="top-bar">
+    <div class="container top-bar__inner">
+        <div class="top-bar__left">
+        <a href="mailto:infoseaconnects@gmail.com" class="top-link"><i class="fa-regular fa-envelope"></i><span>infoseaconnects@gmail.com</span></a>
+        <a href="tel:+919967729871" class="top-link"><i class="fa-solid fa-phone"></i><span>+91 99677 29871</span></a>
+        </div>
+        <div class="top-bar__right">
+        <a href="/dashboard/login.html" class="top-link">Login</a>
+        <a href="/dashboard/register.html" class="btn btn--primary btn--sm">Register</a>
+        </div>
+    </div>
+    </div>
+
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+    <div class="container navbar__inner">
+        <a href="/" class="brand">
+        <span class="brand__icon"><i class="fa-solid fa-anchor"></i></span>
+        <span class="brand__text">
+            <span class="brand__name"><span class="brand__name--dark">Sea</span><span class="brand__name--blue">Connects</span></span>
+            <span class="brand__tag">SOLUTIONS PVT. LTD.</span>
+        </span>
+        </a>
+
+        <div class="nav-backdrop" id="navBackdrop" onclick="closeNav()"></div>
+        <nav class="nav" id="navMenu">
+        <span class="nav-close" id="navClose" onclick="closeNav()"><i class="fa-solid fa-xmark"></i></span>
+        <a href="/">Home</a>
+        <a href="/#how">How It Works</a>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#companies">Companies</a>
+        <div class="nav-item" id="resourcesItem">
+            <a href="#" class="is-active" id="resourcesToggle">Resources <i class="fa-solid fa-chevron-down caret"></i></a>
+            <div class="nav-dropdown">
+            <a href="/eligibility-calculator.html" class="is-active">Eligibility Calculator</a>
+            <a href="#">Seafarer Portal Guide</a>
+            <a href="#">Color Blindness Guide</a>
+            <a href="#">Resume Analysis</a>
+            </div>
+        </div>
+        <a href="/#testimonials">Testimonials</a>
+        <a href="/#contact">Contact</a>
+        </nav>
+        <span class="nav-toggle" id="navToggle" onclick="openNav()"><i class="fa-solid fa-bars"></i></span>
+    </div>
+    </header>
+
+    <!-- ===== Page hero / breadcrumb ===== -->
+    <section class="page-hero">
+    <div class="page-hero__bg">
+        <img src="https://images.pexels.com/photos/9806482/pexels-photo-9806482.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1600" alt="" />
+        <div class="page-hero__bg-overlay"></div>
+    </div>
+    <div class="page-hero__inner">
+        <div class="breadcrumb">
+        <a href="/">Home</a><i class="fa-solid fa-chevron-right"></i>
+        <a href="#">Resources</a><i class="fa-solid fa-chevron-right"></i>
+        <span class="current">Eligibility Calculator</span>
+        </div>
+        <h1>Eligibility Calculator</h1>
+        <p>Check your eligibility for various Merchant Navy courses as per DG Shipping norms.</p>
+    </div>
+    </section>
+
+    <!-- ===== Calculator ===== -->
+    <section class="calc-wrap">
+    <div class="container calc-grid">
+
+        <!-- LEFT: form column -->
+        <div class="calc-left">
+
+        <!-- Step 1: Select Course -->
+        <div class="panel">
+            <div class="panel__head">
+            <span class="step-badge"><i class="fa-solid fa-user"></i></span>
+            <h2>1. Select Course</h2>
+            </div>
+            <div class="course-grid" id="courseGrid">
+            <div class="course-card is-selected" data-course="deck-cadet" data-name="Deck Cadet (DNS)">
+                <span class="course-card__check"><i class="fa-solid fa-check"></i></span>
+                <div class="course-card__icon"><i class="fa-solid fa-ship"></i></div>
+                <div class="course-card__name">Deck Cadet</div>
+                <div class="course-card__sub">(DNS)</div>
+            </div>
+            <div class="course-card" data-course="gp-rating" data-name="GP Rating">
+                <span class="course-card__check"><i class="fa-solid fa-check"></i></span>
+                <div class="course-card__icon"><i class="fa-solid fa-hard-hat"></i></div>
+                <div class="course-card__name">GP Rating</div>
+                <div class="course-card__sub">(General Purpose Rating)</div>
+            </div>
+            <div class="course-card" data-course="ccmc" data-name="CCMC">
+                <span class="course-card__check"><i class="fa-solid fa-check"></i></span>
+                <div class="course-card__icon"><i class="fa-solid fa-kitchen-set"></i></div>
+                <div class="course-card__name">CCMC</div>
+                <div class="course-card__sub">(Catering)</div>
+            </div>
+            <div class="course-card" data-course="btech" data-name="B.Tech Marine Engineering">
+                <span class="course-card__check"><i class="fa-solid fa-check"></i></span>
+                <div class="course-card__icon"><i class="fa-solid fa-gear"></i></div>
+                <div class="course-card__name">B.Tech Marine</div>
+                <div class="course-card__sub">Engineering</div>
+            </div>
+            <div class="course-card" data-course="gme" data-name="GME">
+                <span class="course-card__check"><i class="fa-solid fa-check"></i></span>
+                <div class="course-card__icon"><i class="fa-solid fa-anchor"></i></div>
+                <div class="course-card__name">GME</div>
+                <div class="course-card__sub">(Graduate Marine Engineering)</div>
+            </div>
+            <div class="course-card" data-course="eto" data-name="ETO">
+                <span class="course-card__check"><i class="fa-solid fa-check"></i></span>
+                <div class="course-card__icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="course-card__name">ETO</div>
+                <div class="course-card__sub">(Electro Technical Officer)</div>
+            </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Enter details -->
+        <div class="panel">
+            <div class="panel__head">
+            <span class="step-badge"><i class="fa-solid fa-user-pen"></i></span>
+            <h2>Enter Your Details</h2>
+            </div>
+            <div class="field-grid">
+            <div class="field">
+                <label>Date of Birth</label>
+                <input type="date" id="dob"/>
+            </div>
+            <div class="field">
+                <label>Age (Years)</label>
+                <input type="number" id="age" placeholder="24" min="0" disabled />
+            </div>
+            <div class="field">
+                <label>Gender</label>
+                <select id="gender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Nationality</label>
+                <select id="nationality">
+                <option>Indian</option>
+                <option>Other</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Marital Status</label>
+                <select id="marital">
+                <option>Single</option>
+                <option>Married</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>English Percentage in 10th or 12th (%)</label>
+                <input type="number" id="english" placeholder="65" min="0" max="100" />
+            </div>
+
+            <!-- 10th/12th/PCM fields: shown for school-entry courses (Deck Cadet, GP Rating, CCMC, B.Tech) -->
+            <div class="field" id="p10Field">
+                <label>10th Percentage (%)</label>
+                <input type="number" id="p10" placeholder="78" min="0" max="100" />
+            </div>
+            <div class="field" id="p12Field">
+                <label>12th Percentage (%)</label>
+                <input type="number" id="p12" placeholder="72" min="0" max="100" />
+            </div>
+            <div class="field" id="pcmField">
+                <label>PCM Percentage in 12th (%)</label>
+                <input type="number" id="pcm" placeholder="68" min="0" max="100" />
+            </div>
+
+            <!-- Degree fields: shown for graduate-entry courses (GME, ETO) -->
+            <div class="field" id="qualificationField" style="display:none;">
+                <label>Highest Qualification</label>
+                <select id="qualification">
+                <option value="btech">B.E. / B.Tech (4-Year Degree)</option>
+                <option value="diploma">3-Year Diploma</option>
+                </select>
+            </div>
+            <div class="field" id="branchField" style="display:none;">
+                <label>Degree / Diploma Branch</label>
+                <select id="branch"></select>
+            </div>
+            <div class="field" id="degreePercentField" style="display:none;">
+                <label>Degree / Diploma Percentage (%)</label>
+                <input type="number" id="degreePercent" placeholder="60" min="0" max="100" />
+                <span class="field-note" id="degreePercentNote"></span>
+            </div>
+
+            <div class="field">
+                <label>Eye Sight (Better Eye)</label>
+                <select id="eyesight">
+                <option>6/6</option>
+                <option>6/9</option>
+                <option>6/12</option>
+                <option>6/18</option>
+                <option>6/24 or worse</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Color Blindness</label>
+                <select id="colorblind">
+                <option>No</option>
+                <option>Yes</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Medically Fit</label>
+                <select id="medfit">
+                <option>Yes</option>
+                <option>No</option>
+                </select>
+            </div>
+            </div>
+
+            <div class="notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Information provided will be used only to calculate your eligibility and will not be stored.</span>
+            </div>
+
+            <button class="btn btn--primary calc-btn" id="calcBtn">
+            <i class="fa-solid fa-calculator"></i> Calculate Eligibility
+            </button>
+        </div>
+        </div>
+
+        <!-- RIGHT: result column -->
+        <div class="calc-right">
+        <div class="panel" style="margin-bottom:0;">
+            <div class="panel__head">
+            <span class="step-badge"><i class="fa-solid fa-list-check"></i></span>
+            <h2>Your Eligibility Result</h2>
+            </div>
+
+            <div id="resultEmpty" class="result-empty">
+            <i class="fa-regular fa-clipboard"></i>
+            <p>Fill in your details and click <strong>Calculate Eligibility</strong> to see your result here.</p>
+            </div>
+
+            <div id="resultContent" style="display:none;">
+
+  <div id="eligibilityReport" class="report-capture">
+    <div class="report-brand">
+      <div class="report-brand__logo">
+        <!-- <i class="fa-solid fa-anchor"></i> -->
+         <img src="/img/anchor_logo.png" alt="SeaConnects Logo" height="60px;" width="50px;">
+    </div>
+      <div style="text-align: center;">
+        <div class="report-brand__name">SeaConnects <span>Solutions Pvt. Ltd.</span></div>
+        <div class="report-brand__url">www.seaconnects.app</div>
+      </div>
+    </div>
+
+    <div id="resultBanner"></div>
+    <div class="summary-title" style="text-align:center"    >Eligibility Summary</div>
+    <div id="summaryList"></div>
+
+    <div class="report-footer">
+      Generated on <span id="reportDate"></span> · SeaConnects Eligibility Calculator · www.seaconnects.app
+    </div>
+  </div>
+
+  <button id="downloadReport" class="btn btn--primary btn--sm" style="width:100%;margin-top:16px;">
+    <i class="fa-solid fa-download"></i> Download Eligibility Report
+  </button>
+
+  <div class="next-box" id="nextBox">
+    <h4>What's Next?</h4>
+    <p>You are one step closer to your dream career.</p>
+    <div class="next-box__actions">
+      <a href="#" class="btn btn--outline btn--sm">View Course Details</a>
+      <a href="/dashboard/login.html" class="btn btn--primary btn--sm">Create Resume Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+        </div>
+
+    </div>
+    </section>
+
+    <!-- ===== Trust bar ===== -->
+    <div class="trust-bar">
+    <div class="container trust-bar__grid">
+        <div class="trust-item">
+        <div class="trust-item__icon"><i class="fa-solid fa-check-double"></i></div>
+        <div><div class="trust-item__title">100% Accurate</div><div class="trust-item__sub">As per DG Shipping norms</div></div>
+        </div>
+        <div class="trust-item">
+        <div class="trust-item__icon"><i class="fa-regular fa-clock"></i></div>
+        <div><div class="trust-item__title">Instant Results</div><div class="trust-item__sub">Get results in seconds</div></div>
+        </div>
+        <div class="trust-item">
+        <div class="trust-item__icon"><i class="fa-solid fa-users"></i></div>
+        <div><div class="trust-item__title">Trusted by 10,000+</div><div class="trust-item__sub">Seafarers across India</div></div>
+        </div>
+        <div class="trust-item">
+        <div class="trust-item__icon"><i class="fa-solid fa-lock"></i></div>
+        <div><div class="trust-item__title">Secure &amp; Private</div><div class="trust-item__sub">Your data is safe with us</div></div>
+        </div>
+    </div>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand" style="padding-top: 20px;">
+        <a href="/" class="brand brand--light">
+            <span class="brand__icon"><i class="fa-solid fa-anchor"></i></span>
+            <span class="brand__text">
+            <span class="brand__name"><span style="color:#fff">Sea</span><span style="color:var(--sky)">Connects</span></span>
+            <span class="brand__tag" style="color:#9bb4d9">SOLUTIONS PVT. LTD.</span>
+            </span>
+        </a>
+        <p class="footer__desc">Connecting seafarers directly with shipping companies worldwide. No agents. No extra charges. Just genuine job opportunities.</p>
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        </div>
+        <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#how">How It Works</a></li>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#companies">Companies</a></li>
+            <li><a href="/#contact">Contact Us</a></li>
+        </ul>
+        </div>
+        <div class="footer__col">
+        <h4>Resources</h4>
+        <ul>
+            <li><a href="/eligibility-calculator.html">Eligibility Calculator</a></li>
+            <li><a href="#">Seafarer Portal Guide</a></li>
+            <li><a href="#">Color Blindness Guide</a></li>
+            <li><a href="#">Resume Analysis</a></li>
+        </ul>
+        </div>
+        <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Refund Policy</a></li>
+        </ul>
+        </div>
+        <div class="footer__col">
+        <h4>Contact Us</h4>
+        <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i> +91 99677 29871</li>
+            <li><i class="fa-regular fa-envelope"></i> infoseaconnects@gmail.com</li>
+            <li><i class="fa-regular fa-clock"></i> Mon – Sat: 9:00 AM – 7:00 PM<br/><span class="contact-list__sub">Sunday: Closed</span></li>
+            <li><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra, India</li>
+        </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">&copy; 2024 SeaConnects Solutions Pvt. Ltd. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+    /* ---------- Mobile nav open/close ---------- */
+    function openNav(){
+        document.getElementById('navMenu').classList.add('open');
+        document.getElementById('navBackdrop').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeNav(){
+        document.getElementById('navMenu').classList.remove('open');
+        document.getElementById('navBackdrop').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
+    document.querySelectorAll('.nav a').forEach(function(a){
+        if(a.id === 'resourcesToggle') return; // skip the dropdown toggle itself
+        a.addEventListener('click', function(){ if(window.innerWidth <= 960) closeNav(); });
+    });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 960) closeNav(); });
+
+    document.getElementById('resourcesToggle').addEventListener('click', function(e){
+        if(window.innerWidth <= 960){
+        e.preventDefault();
+        document.getElementById('resourcesItem').classList.toggle('mobile-open');
+        }
+    });
+
+    /* ---------- Branch options per course ---------- */
+    var BRANCH_OPTIONS = {
+        'gme': ['Mechanical Engineering','Naval Architecture'],
+        'eto': ['Electrical Engineering','Electronics Engineering','Electronics & Telecommunication Engineering','Instrumentation Engineering','Other Related Field']
+    };
+
+    /* ---------- Course selection ---------- */
+    var GRAD_COURSES = ['gme','eto']; // courses that require a degree/diploma instead of 10th-12th
+    var selectedCourse = { id:'deck-cadet', name:'Deck Cadet (DNS)' };
+
+    function refreshFieldVisibility(){
+        var isGrad = GRAD_COURSES.indexOf(selectedCourse.id) !== -1;
+
+        document.getElementById('p10Field').style.display = isGrad ? 'none' : '';
+        document.getElementById('p12Field').style.display = isGrad ? 'none' : '';
+        document.getElementById('pcmField').style.display = isGrad ? 'none' : '';
+
+        document.getElementById('qualificationField').style.display = isGrad ? '' : 'none';
+        document.getElementById('branchField').style.display = isGrad ? '' : 'none';
+        document.getElementById('degreePercentField').style.display = isGrad ? '' : 'none';
+
+        if(isGrad){
+        var branchSel = document.getElementById('branch');
+        var opts = BRANCH_OPTIONS[selectedCourse.id] || [];
+        branchSel.innerHTML = opts.map(function(o){ return '<option>'+o+'</option>'; }).join('');
+        updateDegreePercentNote();
+        }
+    }
+
+    function updateDegreePercentNote(){
+        var rule = RULES[selectedCourse.id];
+        var qual = document.getElementById('qualification').value;
+        var note = document.getElementById('degreePercentNote');
+        if(!rule || !rule.degreeMin) return;
+        if(qual === 'btech'){
+        note.textContent = 'Minimum ' + rule.degreeMin.btech + '% required for B.E./B.Tech.';
+        } else {
+        note.textContent = 'Minimum ' + rule.degreeMin.diploma + '% required for Diploma.';
+        }
+    }
+
+    document.querySelectorAll('.course-card').forEach(function(card){
+        card.addEventListener('click', function(){
+        document.querySelectorAll('.course-card').forEach(function(c){ c.classList.remove('is-selected'); });
+        card.classList.add('is-selected');
+        selectedCourse = { id: card.dataset.course, name: card.dataset.name };
+        refreshFieldVisibility();
+        });
+    });
+
+    document.getElementById('qualification').addEventListener('change', updateDegreePercentNote);
+
+    /* ---------- Auto-calc age from DOB ---------- */
+    document.getElementById('dob').addEventListener('change', function(){
+        var dob = new Date(this.value);
+        if(isNaN(dob.getTime())) return;
+        var diff = Date.now() - dob.getTime();
+        var age = Math.floor(diff / (1000*60*60*24*365.25));
+        document.getElementById('age').value = age;
+    });
+
+    /* ---------- Eligibility rules per course ---------- */
+    var RULES = {
+        'deck-cadet': { minAge:17, maxAge:25, min10:60, minPCM:60, minEnglish:50, eyesightMax:'6/6', allowColorBlind:false, label:'Deck Cadet (DNS)' },
+        'gp-rating':  { minAge:17, maxAge:25, min10:40, minPCM:0,  minEnglish:40, eyesightMax:'6/9', allowColorBlind:false, label:'GP Rating' },
+        'ccmc':       { minAge:17, maxAge:25, min10:35, minPCM:0,  minEnglish:35, eyesightMax:'6/9', allowColorBlind:true,  label:'CCMC (Catering)' },
+        'btech':      { minAge:17, maxAge:25, min10:60, minPCM:60, minEnglish:50, eyesightMax:'6/6', allowColorBlind:false, label:'B.Tech Marine Engineering' },
+
+        /* GME: requires a B.E./B.Tech degree in Mechanical Engineering or Naval Architecture */
+        'gme': {
+        minAge:18, maxAge:28, minEnglish:50, eyesightMax:'6/6', allowColorBlind:false,
+        label:'GME (Graduate Marine Engineering)',
+        requiredQualification:'btech',
+        validBranches:['Mechanical Engineering','Naval Architecture'],
+        degreeMin:{ btech:60, diploma:60 }
+        },
+
+        /* ETO: 4-yr B.E./B.Tech (50-60%) or 3-yr Diploma (60%) in Electrical/Electronics or related fields */
+        'eto': {
+        minAge:18, maxAge:28, minEnglish:50, eyesightMax:'6/9', allowColorBlind:false,
+        label:'ETO (Electro-Technical Officer)',
+        requiredQualification:null, /* either btech or diploma accepted */
+        validBranches:['Electrical Engineering','Electronics Engineering','Electronics & Telecommunication Engineering','Instrumentation Engineering','Other Related Field'],
+        degreeMin:{ btech:50, diploma:60 }
+        },
+    };
+    var EYE_ORDER = ['6/6','6/9','6/12','6/18','6/24 or worse'];
+
+    function eyeOk(value, max){
+        return EYE_ORDER.indexOf(value) <= EYE_ORDER.indexOf(max);
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', function(){
+        var rule = RULES[selectedCourse.id];
+        var isGrad = GRAD_COURSES.indexOf(selectedCourse.id) !== -1;
+
+        var age = parseFloat(document.getElementById('age').value);
+        var eng = parseFloat(document.getElementById('english').value);
+        var eyesight = document.getElementById('eyesight').value;
+        var colorBlind = document.getElementById('colorblind').value === 'Yes';
+        var medFit = document.getElementById('medfit').value === 'Yes';
+
+        if(isNaN(age) || isNaN(eng)){
+        displayAlert('Please fill in at least Age and English Percentage to calculate eligibility.','warning');
+        return;
+        }
+
+        var checks = [];
+        var ageOk = age >= rule.minAge && age <= rule.maxAge;
+        checks.push({ icon:'fa-regular fa-clock', label:'Age ('+rule.minAge+' - '+rule.maxAge+' Years)', value:(isNaN(age)?'-':age+' Years'), ok:ageOk });
+
+        if(!isGrad){
+        var p10 = parseFloat(document.getElementById('p10').value);
+        var pcm = parseFloat(document.getElementById('pcm').value);
+
+        var tenOk = !isNaN(p10) && p10 >= rule.min10;
+        checks.push({ icon:'fa-solid fa-graduation-cap', label:'10th Percentage (Min. '+rule.min10+'%)', value:(isNaN(p10)?'-':p10+'%'), ok:tenOk });
+
+        if(rule.minPCM > 0){
+            var pcmOk = !isNaN(pcm) && pcm >= rule.minPCM;
+            checks.push({ icon:'fa-solid fa-flask', label:'PCM in 12th (Min. '+rule.minPCM+'%)', value:(isNaN(pcm)?'-':pcm+'%'), ok:pcmOk });
+        }
+        } else {
+        var qualification = document.getElementById('qualification').value; // 'btech' or 'diploma'
+        var branch = document.getElementById('branch').value;
+        var degreePercent = parseFloat(document.getElementById('degreePercent').value);
+
+        var qualLabel = qualification === 'btech' ? 'B.E. / B.Tech (4-Year Degree)' : '3-Year Diploma';
+        var qualOk = rule.requiredQualification ? (qualification === rule.requiredQualification) : true;
+        checks.push({
+            icon:'fa-solid fa-user-graduate',
+            label:'Qualification' + (rule.requiredQualification ? ' (B.E./B.Tech required)' : ' (B.E./B.Tech or Diploma)'),
+            value:qualLabel,
+            ok:qualOk
+        });
+
+        var branchOk = rule.validBranches.indexOf(branch) !== -1;
+        checks.push({ icon:'fa-solid fa-drafting-compass', label:'Branch / Stream', value:(branch||'-'), ok:branchOk });
+
+        var minReq = rule.degreeMin[qualification];
+        var degreeOk = !isNaN(degreePercent) && degreePercent >= minReq;
+        checks.push({ icon:'fa-solid fa-percent', label:'Degree / Diploma Percentage (Min. '+minReq+'%)', value:(isNaN(degreePercent)?'-':degreePercent+'%'), ok:degreeOk });
+        }
+
+        var engOk = eng >= rule.minEnglish;
+        checks.push({ icon:'fa-regular fa-comment-dots', label:'English Percentage (Min. '+rule.minEnglish+'%)', value:(isNaN(eng)?'-':eng+'%'), ok:engOk });
+
+        var eyeOkResult = eyeOk(eyesight, rule.eyesightMax);
+        checks.push({ icon:'fa-regular fa-eye', label:'Eye Sight (Max. '+rule.eyesightMax+')', value:eyesight, ok:eyeOkResult });
+
+        var cbOk = rule.allowColorBlind ? true : !colorBlind;
+        checks.push({ icon:'fa-solid fa-eye-low-vision', label:'Color Blindness', value:(colorBlind?'Yes':'No'), ok:cbOk });
+
+        checks.push({ icon:'fa-solid fa-heart-pulse', label:'Medically Fit', value:(medFit?'Yes':'No'), ok:medFit });
+
+        var allOk = checks.every(function(c){ return c.ok; });
+
+        var bannerHtml = allOk
+        ? '<div class="result-banner result-banner--pass">'
+            + '<div class="result-banner__icon"><i class="fa-solid fa-check"></i></div>'
+            + '<h3>Congratulations!</h3>'
+            + '<div>You are Eligible for</div>'
+            + '<div class="course-name">'+rule.label+'</div>'
+            + '<span class="result-chip">You meet all the eligibility criteria!</span>'
+            + '</div>'
+        : '<div class="result-banner result-banner--fail">'
+            + '<div class="result-banner__icon"><i class="fa-solid fa-xmark"></i></div>'
+            + '<h3>Not Eligible Yet</h3>'
+            + '<div>For</div>'
+            + '<div class="course-name">'+rule.label+'</div>'
+            + '<span class="result-chip">Some criteria are not met</span>'
+            + '</div>';
+
+        document.getElementById('resultBanner').innerHTML = bannerHtml;
+
+        var listHtml = checks.map(function(c){
+        return '<div class="summary-row">'
+            + '<span class="summary-row__label"><i class="'+c.icon+'"></i>'+c.label+'</span>'
+            + '<span class="summary-row__val">'+c.value+'</span>'
+            + '<span class="summary-row__status '+(c.ok?'summary-row__status--ok':'summary-row__status--bad')+'"><i class="fa-solid '+(c.ok?'fa-check':'fa-xmark')+'"></i>'+(c.ok?'Eligible':'Not Eligible')+'</span>'
+            + '</div>';
+        }).join('');
+        document.getElementById('summaryList').innerHTML = listHtml;
+
+        document.getElementById('nextBox').style.display = allOk ? 'block' : 'none';
+
+        document.getElementById('resultEmpty').style.display = 'none';
+        document.getElementById('resultContent').style.display = 'block';
+        document.getElementById('resultContent').scrollIntoView({ behavior:'smooth', block:'nearest' });
+    });
+
+    /* init on load */
+    refreshFieldVisibility();
+
+
+
+
+    // download report
+   document.getElementById("downloadReport").addEventListener("click", function () {
+  document.getElementById('reportDate').textContent =
+    new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+
+  const report = document.getElementById("eligibilityReport");
+
+  html2canvas(report, {
+    scale: 3,
+    backgroundColor: "#ffffff",
+    useCORS: true
+  }).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "SeaConnects_Eligibility_Report.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+});
+    </script>
+
+    </body>
+    </html>
