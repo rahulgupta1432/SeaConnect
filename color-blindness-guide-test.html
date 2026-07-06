@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="description" content="Check your color vision against DG Shipping norms with a free, instant, randomized Ishihara-style color blindness test." />
+<title>Color Blindness Guide &amp; Test – SeaConnects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+/* ============ TOKENS (shared with site) ============ */
+:root{
+  --navy-900:#081533;
+  --navy-800:#0d2450;
+  --navy-700:#123071;
+  --ocean:#1e64f0;
+  --sky:#4d8bff;
+  --teal:#0fb5ba;
+  --teal-dark:#0a8a8e;
+  --amber:#f2a93b;
+  --amber-dark:#d98d1c;
+  --mist:#f4f7fc;
+  --mist-2:#eef2fa;
+  --ink:#0e1526;
+  --ink-soft:#4c5872;
+  --ink-faint:#8994ac;
+  --line:#e7ecf5;
+  --white:#ffffff;
+  --success:#22c55e;
+  --success-bg:#eafaf0;
+  --danger:#e5484d;
+  --danger-bg:#fdecec;
+  --shadow-sm:0 2px 8px rgba(8,21,51,.06);
+  --shadow-md:0 12px 30px rgba(8,21,51,.10);
+  --shadow-lg:0 26px 60px rgba(8,21,51,.16);
+  --radius:16px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;touch-action:pan-y;overflow-x:hidden;width:100%;}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--mist);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  width:100%;
+  touch-action:pan-y;
+  overscroll-behavior-x:none;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+img{display:block;max-width:100%;}
+ul{list-style:none;}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--navy-900);letter-spacing:-0.01em;}
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+:focus-visible{outline:2px solid var(--ocean);outline-offset:3px;}
+section[id]{scroll-margin-top:96px;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;font-weight:600;font-size:14.5px;transition:all .2s ease;border:1.5px solid transparent;white-space:nowrap;}
+.btn--primary{background:linear-gradient(135deg,var(--ocean),var(--navy-700));color:#fff;box-shadow:0 10px 24px rgba(30,100,240,.28);}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(30,100,240,.36);}
+.btn--outline{background:#fff;color:var(--ocean);border-color:var(--ocean);}
+.btn--outline:hover{background:var(--mist-2);}
+.btn--sm{padding:8px 18px;font-size:13.5px;}
+
+/* ============ TOP BAR ============ */
+.top-bar{background:var(--navy-900);color:#fff;font-size:13px;position:relative;z-index:110;}
+.top-bar__inner{display:flex;align-items:center;justify-content:space-between;padding:9px 24px;}
+.top-bar__left,.top-bar__right{display:flex;align-items:center;gap:22px;}
+.top-link{display:inline-flex;align-items:center;gap:7px;color:#c9d5ec;transition:color .2s;}
+.top-link:hover{color:var(--sky);}
+.top-link i{font-size:11px;}
+.top-bar .btn--primary{background:var(--amber);box-shadow:none;color:var(--navy-900);}
+.top-bar .btn--primary:hover{background:var(--amber-dark);box-shadow:none;color:#fff;}
+
+/* ============ NAVBAR ============ */
+.navbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:100;}
+.navbar__inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.brand{display:inline-flex;align-items:center;gap:11px;}
+.brand__icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--ocean),var(--navy-700));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;box-shadow:0 6px 16px rgba(30,100,240,.3);}
+.brand__text{display:flex;flex-direction:column;line-height:1;}
+.brand__name{font-size:21px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+.brand__name--dark{color:var(--navy-900);}
+.brand__name--blue{color:var(--ocean);}
+.brand__tag{font-size:10.5px;color:var(--ink-faint);margin-top:4px;letter-spacing:.05em;}
+
+.nav{display:flex;align-items:center;gap:4px;}
+.nav a{position:relative;font-size:14.5px;font-weight:500;color:var(--ink-soft);padding:9px 14px;border-radius:8px;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.nav a:hover{color:var(--ocean);background:var(--mist-2);}
+.nav a.is-active{color:var(--ocean);background:#eaf1fe;}
+.nav-item{position:relative;}
+.nav-item .caret{font-size:10px;transition:transform .2s;}
+.nav-item:hover .caret{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border-radius:12px;box-shadow:var(--shadow-lg);border:1px solid var(--line);min-width:220px;padding:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:all .18s ease;z-index:50;}
+.nav-item:hover .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+.nav-dropdown a{display:flex;padding:10px 12px;font-size:14px;border-radius:8px;color:var(--ink-soft);}
+.nav-dropdown a:hover{background:var(--mist-2);color:var(--ocean);}
+.nav-dropdown a.is-active{background:#eaf1fe;color:var(--ocean);font-weight:600;}
+
+.nav-toggle{display:none;width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;font-size:19px;color:var(--navy-900);background:var(--mist-2);}
+.nav-backdrop{display:none;}
+.nav-close{display:none;}
+
+@media (max-width:960px){
+  .nav-dropdown{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding:0 0 0 14px;display:none;}
+  .nav-item.mobile-open .nav-dropdown{display:block;}
+  .nav-item.mobile-open .caret{transform:rotate(180deg);}
+}
+
+/* ============ PAGE HERO / BREADCRUMB ============ */
+.page-hero{position:relative;color:#fff;background:linear-gradient(120deg,var(--navy-900) 0%,var(--navy-800) 55%,var(--navy-700) 100%);overflow:hidden;}
+.page-hero__bg{position:absolute;inset:0;}
+.page-hero__bg img{width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:luminosity;}
+.page-hero__bg-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,21,51,.94) 20%,rgba(13,36,80,.75) 55%,rgba(30,100,240,.2) 100%);}
+.page-hero__inner{position:relative;padding:34px 24px 0;max-width:1240px;margin:0 auto;}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#a9bde0;margin-bottom:18px;}
+.breadcrumb a{color:#a9bde0;transition:color .2s;}
+.breadcrumb a:hover{color:#fff;}
+.breadcrumb i{font-size:10px;color:#6d84ac;}
+.breadcrumb span.current{color:#fff;font-weight:600;}
+.page-hero h1{font-size:clamp(28px,4vw,42px);font-weight:700;color:#fff;}
+.page-hero p{color:#c3d2ec;font-size:15.5px;margin-top:12px;max-width:560px;}
+
+.hero-trust{position:relative;display:flex;flex-wrap:wrap;gap:28px;padding:30px 0 26px;margin-top:30px;border-top:1px solid rgba(255,255,255,.14);}
+.hero-trust__item{display:flex;align-items:center;gap:10px;color:#e6edf9;font-size:13.6px;font-weight:600;}
+.hero-trust__item i{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--sky);display:inline-flex;align-items:center;justify-content:center;font-size:14.5px;flex-shrink:0;}
+
+/* ============ QUICK GUIDE ============ */
+.quick-guide{padding:52px 0 12px;}
+.qg-head{margin-bottom:30px;}
+.qg-head h2{font-size:20px;font-weight:700;}
+.qg-head p{color:var(--ink-soft);font-size:14px;margin-top:6px;}
+.qg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.qg-card__icon{width:46px;height:46px;border-radius:12px;background:var(--mist-2);color:var(--ocean);display:inline-flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px;}
+.qg-card h4{font-size:15px;font-weight:700;margin-bottom:7px;}
+.qg-card p{font-size:13.2px;color:var(--ink-soft);line-height:1.6;margin-bottom:10px;}
+.qg-card a{color:var(--ocean);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:gap .15s;}
+.qg-card a:hover{gap:9px;}
+
+/* ============ SHARED PANEL ============ */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:28px;margin-bottom:24px;}
+.panel:last-child{margin-bottom:0;}
+.panel__head{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.panel__head .step-badge{width:26px;height:26px;border-radius:8px;background:var(--mist-2);color:var(--ocean);display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+.panel__head h2{font-size:18.5px;font-weight:700;}
+.panel__head h3{font-size:17px;font-weight:700;}
+
+/* ============ TEST + SIDEBAR GRID ============ */
+.guide-wrap{padding:26px 0 20px;}
+.guide-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start;}
+
+.plate-dots{display:flex;gap:9px;margin-bottom:22px;flex-wrap:wrap;}
+.plate-dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transition:all .18s;}
+.plate-dot:hover{border-color:var(--sky);}
+.plate-dot.is-current{background:var(--ocean);border-color:var(--ocean);color:#fff;box-shadow:0 6px 14px rgba(30,100,240,.3);}
+.plate-dot.is-answered{border-color:var(--teal);color:var(--teal-dark);background:#eafbfa;}
+
+.plate-stage{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;}
+.plate-canvas-wrap{width:280px;height:280px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);border:1px solid var(--line);flex-shrink:0;}
+.plate-canvas-wrap canvas{display:block;width:100%;height:100%;}
+.plate-side label{font-size:13.5px;font-weight:600;color:var(--navy-900);margin-bottom:8px;display:block;}
+.plate-side input{width:100%;padding:12px 15px;border-radius:9px;border:1.5px solid var(--line);font-size:15px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;margin-bottom:16px;}
+.plate-side input:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(30,100,240,.12);}
+.plate-side input::placeholder{color:var(--ink-faint);}
+
+.plate-progress{height:6px;border-radius:99px;background:var(--mist-2);overflow:hidden;margin-top:16px;}
+.plate-progress__fill{height:100%;width:16.6%;background:linear-gradient(135deg,var(--ocean),var(--teal));border-radius:99px;transition:width .3s ease;}
+.plate-of-label{font-size:12.5px;color:var(--ink-faint);margin-top:8px;}
+
+.notice{display:flex;align-items:flex-start;gap:10px;background:#eaf1fe;border:1px solid #d3e2fb;color:var(--navy-700);font-size:12.8px;padding:12px 16px;border-radius:10px;margin-top:22px;}
+.notice i{margin-top:2px;color:var(--ocean);}
+
+/* results */
+.result-empty{display:none;}
+.result-banner{border-radius:14px;padding:24px 20px;text-align:center;margin-bottom:20px;}
+.result-banner--pass{background:var(--success-bg);border:1px solid #c9f0da;}
+.result-banner--warn{background:#fdf6e8;border:1px solid #f5e0ae;}
+.result-banner--fail{background:var(--danger-bg);border:1px solid #f8d3d4;}
+.result-banner__icon{width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:22px;margin-bottom:12px;}
+.result-banner--pass .result-banner__icon{background:var(--success);}
+.result-banner--warn .result-banner__icon{background:var(--amber);}
+.result-banner--fail .result-banner__icon{background:var(--danger);}
+.result-banner h3{font-size:19px;font-weight:700;margin-bottom:4px;}
+.result-banner--pass h3{color:#16803c;}
+.result-banner--warn h3{color:#8a5a12;}
+.result-banner--fail h3{color:#b91c1c;}
+.result-banner .result-score{font-size:15.5px;font-weight:700;color:var(--navy-900);margin:6px 0;}
+.result-chip{display:inline-block;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:999px;margin-top:6px;}
+.result-banner--pass .result-chip{background:#d6f5e2;color:#16803c;}
+.result-banner--warn .result-chip{background:#faecc7;color:#8a5a12;}
+.result-banner--fail .result-chip{background:#fbdadb;color:#b91c1c;}
+.summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--mist-2);font-size:13px;}
+.summary-row:last-child{border-bottom:none;}
+.summary-row__status{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:11.8px;padding:4px 10px;border-radius:999px;flex-shrink:0;}
+.summary-row__status--ok{background:#e8f9ee;color:#16803c;}
+.summary-row__status--bad{background:#fdecec;color:#b91c1c;}
+.result-disclaimer{font-size:12px;color:var(--ink-faint);margin-top:18px;line-height:1.6;}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;}
+
+/* sidebar cards */
+.types-list li{display:flex;align-items:flex-start;gap:10px;color:var(--ink-soft);font-size:13.4px;padding:7px 0;}
+.types-list li i{font-size:8px;margin-top:6px;flex-shrink:0;}
+.types-list li.dot-red i{color:var(--danger);}
+.types-list li.dot-teal i{color:var(--teal);}
+.types-list li.dot-amber i{color:var(--amber-dark);}
+
+.callout-green{background:var(--success-bg);border:1px solid #c9f0da;border-radius:12px;padding:16px;margin-top:14px;}
+.callout-green p{font-size:13px;color:#16803c;line-height:1.65;margin-bottom:10px;}
+.callout-green a{color:#16803c;font-weight:700;font-size:12.6px;display:inline-flex;align-items:center;gap:6px;}
+.callout-green a:hover{gap:9px;}
+
+/* ============ TABLE ============ */
+.table-section{padding:20px 0 44px;}
+.table-wrap{overflow-x:auto;}
+.vision-table{width:100%;border-collapse:collapse;font-size:13.4px;min-width:680px;}
+.vision-table th{text-align:left;color:var(--ink-faint);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:12px 14px;border-bottom:2px solid var(--line);}
+.vision-table td{padding:14px;border-bottom:1px solid var(--mist-2);color:var(--ink-soft);}
+.vision-table tr:last-child td{border-bottom:none;}
+.vision-table td:first-child{color:var(--navy-900);font-weight:600;}
+.status-ok{color:var(--success);font-size:16px;}
+.status-bad{color:var(--danger);font-size:16px;}
+.status-warn{display:inline-flex;align-items:center;gap:6px;color:var(--amber-dark);font-size:12.4px;font-weight:600;white-space:nowrap;}
+.status-warn i{color:var(--amber);}
+.table-cta{margin-top:22px;text-align:center;}
+
+/* ============ FAQ ============ */
+.faq-section{padding:20px 0 60px;}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+.faq-item summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;font-size:13.8px;color:var(--navy-900);display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary i{color:var(--ocean);transition:transform .2s;flex-shrink:0;}
+.faq-item[open] summary i{transform:rotate(180deg);}
+.faq-item p{padding:0 18px 16px;color:var(--ink-soft);font-size:13.2px;line-height:1.65;}
+
+/* ============ BOTTOM CTA ============ */
+.cta{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--navy-900) 0%,var(--navy-800) 55%,var(--ocean) 130%);color:#fff;border-radius:var(--radius);margin:0 0 60px;}
+.cta__bg{position:absolute;inset:0 0 0 45%;opacity:.22;border-radius:0 var(--radius) var(--radius) 0;overflow:hidden;}
+.cta__bg img{width:100%;height:100%;object-fit:cover;}
+.cta__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--navy-900),transparent 70%);}
+.cta__inner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:48px 40px;gap:24px;flex-wrap:wrap;}
+.cta h2{font-size:clamp(22px,3vw,28px);font-weight:700;color:#fff;}
+.cta p{color:#c3d2ec;margin-top:8px;font-size:14.5px;max-width:440px;}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--navy-900);color:#c9d5ec;margin-top:0;}
+.footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:40px;padding:70px 24px 44px;}
+.footer__desc{color:#a9bde0;font-size:13.8px;margin-top:14px;line-height:1.75;}
+.brand--light .brand__icon{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);box-shadow:none;}
+.socials{display:flex;gap:10px;margin-top:22px;}
+.socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;}
+.socials a:hover{background:var(--ocean);border-color:var(--ocean);transform:translateY(-2px);}
+.footer__col h4{color:#fff;font-size:15px;font-weight:600;margin-bottom:18px;font-family:'Space Grotesk',sans-serif;}
+.footer__col ul li{margin-bottom:12px;}
+.footer__col ul li a{color:#a9bde0;font-size:13.8px;transition:color .2s;}
+.footer__col ul li a:hover{color:#fff;}
+.contact-list li{display:flex;align-items:flex-start;gap:10px;color:#a9bde0;font-size:13.8px;}
+.contact-list li i{color:var(--sky);margin-top:4px;font-size:13px;}
+.contact-list__sub{color:#7d92b8;}
+.footer__bottom{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:18px 24px;color:#7d92b8;font-size:13.5px;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .guide-grid{grid-template-columns:1fr;}
+  .qg-grid{grid-template-columns:repeat(2,1fr);}
+  .footer__grid{grid-template-columns:repeat(2,1fr);}
+  .faq-grid{grid-template-columns:1fr;}
+}
+@media (max-width:960px){
+  .nav-toggle{display:inline-flex;}
+  .nav{display:flex;position:fixed;top:0;right:0;height:100vh;width:280px;max-width:82vw;background:#fff;flex-direction:column;align-items:stretch;gap:4px;padding:90px 20px 30px;box-shadow:-14px 0 40px rgba(8,21,51,.18);transform:translateX(100%);transition:transform .3s ease;z-index:120;overflow-y:auto;}
+  .nav.open{transform:translateX(0);}
+  .nav a{padding:13px 14px;font-size:15.5px;border-radius:10px;}
+  .nav-backdrop{display:none;position:fixed;inset:0;background:rgba(8,15,30,.5);z-index:115;opacity:0;transition:opacity .3s ease;}
+  .nav-backdrop.open{display:block;opacity:1;}
+  .nav-close{display:flex;position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:10px;background:var(--mist-2);align-items:center;justify-content:center;font-size:16px;color:var(--navy-900);}
+  .plate-stage{grid-template-columns:1fr;justify-items:center;text-align:center;}
+  .plate-side{width:100%;}
+  .cta__bg{display:none;}
+}
+@media (max-width:760px){
+  .top-bar__left .top-link span{display:none;}
+  .qg-grid{grid-template-columns:1fr;}
+  .panel{padding:20px;}
+  .cta__inner{flex-direction:column;align-items:flex-start;padding:34px 22px;}
+  .result-actions{grid-template-columns:1fr;}
+  .footer__grid{grid-template-columns:1fr;padding:52px 20px 34px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Top bar ===== -->
+<div class="top-bar">
+  <div class="container top-bar__inner">
+    <div class="top-bar__left">
+      <a href="mailto:infoseaconnects@gmail.com" class="top-link"><i class="fa-regular fa-envelope"></i><span>infoseaconnects@gmail.com</span></a>
+      <a href="tel:+919967729871" class="top-link"><i class="fa-solid fa-phone"></i><span>+91 99677 29871</span></a>
+    </div>
+    <div class="top-bar__right">
+      <a href="/dashboard/login.html" class="top-link">Login</a>
+      <a href="/dashboard/register.html" class="btn btn--primary btn--sm">Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Navbar ===== -->
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="/" class="brand">
+      <span class="brand__icon"><i class="fa-solid fa-anchor"></i></span>
+      <span class="brand__text">
+        <span class="brand__name"><span class="brand__name--dark">Sea</span><span class="brand__name--blue">Connects</span></span>
+        <span class="brand__tag">SOLUTIONS PVT. LTD.</span>
+      </span>
+    </a>
+
+    <div class="nav-backdrop" id="navBackdrop" onclick="closeNav()"></div>
+    <nav class="nav" id="navMenu">
+      <span class="nav-close" id="navClose" onclick="closeNav()"><i class="fa-solid fa-xmark"></i></span>
+      <a href="/">Home</a>
+      <a href="/#how">How It Works</a>
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#companies">Companies</a>
+      <div class="nav-item" id="resourcesItem">
+        <a href="#" class="is-active" id="resourcesToggle">Resources <i class="fa-solid fa-chevron-down caret"></i></a>
+        <div class="nav-dropdown">
+          <a href="/eligibility-calculator.html">Eligibility Calculator</a>
+          <a href="#">Seafarer Portal Guide</a>
+          <a href="/color-blindness-guide-test.html" class="is-active">Color Blindness Guide &amp; Test</a>
+          <a href="#">Resume Analysis</a>
+        </div>
+      </div>
+      <a href="/#testimonials">Testimonials</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span class="nav-toggle" id="navToggle" onclick="openNav()"><i class="fa-solid fa-bars"></i></span>
+  </div>
+</header>
+
+<!-- ===== Page hero / breadcrumb ===== -->
+<section class="page-hero">
+  <div class="page-hero__bg">
+    <img src="https://images.pexels.com/photos/9806482/pexels-photo-9806482.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=1600" alt="" />
+    <div class="page-hero__bg-overlay"></div>
+  </div>
+  <div class="page-hero__inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a><i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Resources</a><i class="fa-solid fa-chevron-right"></i>
+      <span class="current">Color Blindness Guide &amp; Test</span>
+    </div>
+    <h1>Color Blindness Guide &amp; Test</h1>
+    <p>Complete information about color vision standards for seafarers, and check your color vision with our free online test.</p>
+
+    <div class="hero-trust">
+      <span class="hero-trust__item"><i class="fa-solid fa-clipboard-check"></i>DG Shipping Standards</span>
+      <span class="hero-trust__item"><i class="fa-solid fa-circle-dot"></i>Ishihara Test Online</span>
+      <span class="hero-trust__item"><i class="fa-solid fa-bolt"></i>Instant Results</span>
+      <span class="hero-trust__item"><i class="fa-solid fa-shield-halved"></i>100% Free &amp; Confidential</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quick Guide ===== -->
+<section class="quick-guide">
+  <div class="container">
+    <div class="qg-head">
+      <h2>Quick Guide</h2>
+      <p>Everything you need to know about color blindness in Merchant Navy.</p>
+    </div>
+    <div class="qg-grid">
+      <div class="qg-card">
+        <div class="qg-card__icon"><i class="fa-solid fa-eye"></i></div>
+        <h4>What is Color Blindness?</h4>
+        <p>A condition that affects the ability to distinguish certain colors.</p>
+        <a href="#about-color-blindness">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="qg-card">
+        <div class="qg-card__icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h4>Why It Matters</h4>
+        <p>Important for safety at sea and as per DG Shipping norms.</p>
+        <a href="#dg-standard">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="qg-card">
+        <div class="qg-card__icon"><i class="fa-regular fa-id-card"></i></div>
+        <h4>DG Shipping Standards</h4>
+        <p>Understand the color vision requirements for different roles.</p>
+        <a href="#vision-standards">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="qg-card">
+        <div class="qg-card__icon"><i class="fa-solid fa-glasses"></i></div>
+        <h4>Test Your Vision</h4>
+        <p>Take our online test to check your color vision deficiency.</p>
+        <a href="#take-test">Take Test <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Test + Sidebar ===== -->
+<section class="guide-wrap" id="take-test">
+  <div class="container guide-grid">
+
+    <!-- LEFT: test -->
+    <div class="guide-left">
+      <div class="panel">
+        <div class="panel__head">
+          <span class="step-badge">1</span>
+          <h2>Take the Color Blindness Test</h2>
+        </div>
+        <p style="font-size:13.4px;color:var(--ink-soft);margin-bottom:20px;">Look at the plate below and enter the number you see. Every test is freshly generated, so no two attempts are ever the same.</p>
+
+        <div class="plate-dots" id="plateDots"></div>
+
+        <div id="testBody">
+          <div class="plate-stage">
+            <div class="plate-canvas-wrap">
+              <canvas id="plateCanvas" width="280" height="280"></canvas>
+            </div>
+            <div class="plate-side">
+              <label for="plateAnswer">What number do you see?</label>
+              <input type="number" id="plateAnswer" placeholder="Enter number" />
+              <button class="btn btn--primary" id="nextPlateBtn" style="width:100%;padding:13px;"><i class="fa-solid fa-arrow-right"></i> Next Plate</button>
+              <div class="plate-progress"><div class="plate-progress__fill" id="plateProgressFill"></div></div>
+              <div class="plate-of-label" id="plateOfLabel">Plate 1 of 6</div>
+            </div>
+          </div>
+
+          <div class="notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Plates are randomly generated on every visit — make sure you're in a well-lit room and avoid using filters or zoom for an accurate result.</span>
+          </div>
+        </div>
+
+        <div id="resultsPanel" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: sidebar -->
+    <div class="guide-right">
+      <div class="panel" id="about-color-blindness">
+        <div class="panel__head">
+          <h3>About Color Blindness</h3>
+        </div>
+        <p style="font-size:13.3px;color:var(--ink-soft);line-height:1.7;margin-bottom:14px;">Color blindness occurs when the cones in your eyes, which detect color, don't work as they should. It is usually inherited and affects more males than females.</p>
+        <div style="font-size:12.6px;font-weight:700;color:var(--navy-900);margin-bottom:8px;">Types:</div>
+        <ul class="types-list">
+          <li class="dot-red"><i class="fa-solid fa-circle"></i>Red-Green Color Blindness (Most Common)</li>
+          <li class="dot-teal"><i class="fa-solid fa-circle"></i>Blue-Yellow Color Blindness (Less Common)</li>
+          <li class="dot-amber"><i class="fa-solid fa-circle"></i>Complete Color Blindness (Very Rare)</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="dg-standard">
+        <div class="panel__head">
+          <h3>DG Shipping Standard</h3>
+        </div>
+        <p style="font-size:13px;color:var(--ink-soft);">As per DG Shipping (India) norms:</p>
+        <div class="callout-green">
+          <p>Normal color vision is required for Deck and Engine Department officers. Certain relaxations are allowed for engineering officers as per guidelines.</p>
+          <a href="#vision-standards">Read DG Shipping Circular <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Vision standards table ===== -->
+<section class="table-section" id="vision-standards">
+  <div class="container">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="step-badge">2</span>
+        <h2>Understanding Color Vision Standards</h2>
+      </div>
+      <p style="font-size:13.4px;color:var(--ink-soft);margin-bottom:20px;">Different maritime roles have specific color vision requirements as per DG Shipping norms.</p>
+
+      <div class="table-wrap">
+        <table class="vision-table">
+          <thead>
+            <tr>
+              <th>Maritime Role</th>
+              <th>Color Vision Requirement</th>
+              <th>Standard</th>
+              <th>Allowed</th>
+              <th>Not Allowed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Deck Department (Officers)</td>
+              <td>Normal Color Vision</td>
+              <td>6/6 in Ishihara + Lantern Test</td>
+              <td><i class="fa-solid fa-circle-check status-ok"></i></td>
+              <td><i class="fa-solid fa-circle-xmark status-bad"></i></td>
+            </tr>
+            <tr>
+              <td>Deck Department (Ratings)</td>
+              <td>Normal Color Vision</td>
+              <td>Ishihara Test</td>
+              <td><i class="fa-solid fa-circle-check status-ok"></i></td>
+              <td><i class="fa-solid fa-circle-xmark status-bad"></i></td>
+            </tr>
+            <tr>
+              <td>Engine Department (Officers)</td>
+              <td>Normal or Mild Deficiency</td>
+              <td>Ishihara + Practical Assessment</td>
+              <td><i class="fa-solid fa-circle-check status-ok"></i></td>
+              <td><span class="status-warn"><i class="fa-solid fa-circle"></i>Severe Deficiency</span></td>
+            </tr>
+            <tr>
+              <td>Engine Department (Ratings)</td>
+              <td>Normal or Mild Deficiency</td>
+              <td>Ishihara Test</td>
+              <td><i class="fa-solid fa-circle-check status-ok"></i></td>
+              <td><span class="status-warn"><i class="fa-solid fa-circle"></i>Severe Deficiency</span></td>
+            </tr>
+            <tr>
+              <td>Catering Department</td>
+              <td>Normal Color Vision</td>
+              <td>Ishihara Test</td>
+              <td><i class="fa-solid fa-circle-check status-ok"></i></td>
+              <td><i class="fa-solid fa-circle-xmark status-bad"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-cta">
+        <a href="#" class="btn btn--outline btn--sm">View Full DG Shipping Guidelines <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="container">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="step-badge">3</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item">
+          <summary>Can color blind people join Merchant Navy? <i class="fa-solid fa-chevron-down"></i></summary>
+          <p>It depends on the department and rank. Deck and catering roles generally require normal color vision, while some engine department roles allow mild deficiency after assessment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can color blind people become engineers? <i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Yes, in many cases. Engine department officers and ratings may be accepted with mild color vision deficiency, subject to a practical assessment by an approved medical examiner.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is color blindness 100% disqualifying? <i class="fa-solid fa-chevron-down"></i></summary>
+          <p>No. Only severe deficiency is disqualifying for most ranks. Mild deficiency is often acceptable for engine department roles, while deck and catering roles require normal vision.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is there any treatment for color blindness? <i class="fa-solid fa-chevron-down"></i></summary>
+          <p>Most forms of color blindness are inherited and cannot be cured. Special corrective lenses and glasses can help some people distinguish colors better, but they don't change how the eye's cones function.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which test is used for color blindness? <i class="fa-solid fa-chevron-down"></i></summary>
+          <p>The Ishihara test is the most widely used screening method worldwide, including under DG Shipping norms. It uses pseudoisochromatic plates made of colored dots.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where can I get a color vision test done? <i class="fa-solid fa-chevron-down"></i></summary>
+          <p>For official DG Shipping certification, visit an approved medical examiner or MMD-listed hospital. Our online test is a free screening tool, not a substitute for official certification.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bottom CTA ===== -->
+<section class="container">
+  <div class="cta">
+    <div class="cta__bg"><img src="https://images.pexels.com/photos/37828492/pexels-photo-37828492.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="" /></div>
+    <div class="cta__inner">
+      <div>
+        <h2>Not Sure About Your Eligibility?</h2>
+        <p>Use our Eligibility Calculator to check your eligibility for Merchant Navy courses and start your journey today.</p>
+      </div>
+      <a href="/eligibility-calculator.html" class="btn btn--primary btn--lg">Check Eligibility Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand" style="padding-top: 20px;">
+      <a href="/" class="brand brand--light">
+        <span class="brand__icon"><i class="fa-solid fa-anchor"></i></span>
+        <span class="brand__text">
+          <span class="brand__name"><span style="color:#fff">Sea</span><span style="color:var(--sky)">Connects</span></span>
+          <span class="brand__tag" style="color:#9bb4d9">SOLUTIONS PVT. LTD.</span>
+        </span>
+      </a>
+      <p class="footer__desc">Connecting seafarers directly with shipping companies worldwide. No agents. No extra charges. Just genuine job opportunities.</p>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/#how">How It Works</a></li>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/#companies">Companies</a></li>
+        <li><a href="/#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="/eligibility-calculator.html">Eligibility Calculator</a></li>
+        <li><a href="#">Seafarer Portal Guide</a></li>
+        <li><a href="/color-blindness-guide-test.html">Color Blindness Guide &amp; Test</a></li>
+        <li><a href="#">Resume Analysis</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Contact Us</h4>
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-phone"></i> +91 99677 29871</li>
+        <li><i class="fa-regular fa-envelope"></i> infoseaconnects@gmail.com</li>
+        <li><i class="fa-regular fa-clock"></i> Mon – Sat: 9:00 AM – 7:00 PM<br/><span class="contact-list__sub">Sunday: Closed</span></li>
+        <li><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra, India</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">&copy; 2024 SeaConnects Solutions Pvt. Ltd. All Rights Reserved.</div>
+</footer>
+
+<script>
+/* ---------- Mobile nav open/close ---------- */
+function openNav(){
+  document.getElementById('navMenu').classList.add('open');
+  document.getElementById('navBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeNav(){
+  document.getElementById('navMenu').classList.remove('open');
+  document.getElementById('navBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
+document.querySelectorAll('.nav a').forEach(function(a){
+  if(a.id === 'resourcesToggle') return;
+  a.addEventListener('click', function(){ if(window.innerWidth <= 960) closeNav(); });
+});
+window.addEventListener('resize', function(){ if(window.innerWidth > 960) closeNav(); });
+document.getElementById('resourcesToggle').addEventListener('click', function(e){
+  if(window.innerWidth <= 960){
+    e.preventDefault();
+    document.getElementById('resourcesItem').classList.toggle('mobile-open');
+  }
+});
+
+/* =========================================================
+   RANDOMIZED ISHIHARA-STYLE PLATE GENERATOR
+   Generates a brand-new set of 6 plates (unique numbers,
+   unique dot layout, random palette) every time the page
+   loads or the test is restarted.
+========================================================= */
+var PLATE_SIZE = 280;
+var PLATE_RADIUS = 136;
+var NUMBER_POOL = [12,8,29,5,3,15,74,45,6,97,26,42,73,96,57,16,35,21];
+
+var PALETTES = [
+  { figure:['#4f9160','#5aa06b','#458357','#63ab76'], ground:['#e2a874','#d9955f','#eab989','#cf8a52'] },
+  { figure:['#3f8d63','#4a9c70','#358056','#57ac7e'], ground:['#e0955c','#d6864c','#eba873','#c97a3f'] },
+  { figure:['#5a9a5f','#4f8d55','#68a86d','#448148'], ground:['#dca671','#d29760','#e7b988','#c78850'] },
+  { figure:['#4a8f7c','#3f7d6c','#569c8a','#357266'], ground:['#dba064','#d18e52','#e6b078','#c47f45'] }
+];
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+  }
+  return a;
+}
+
+function buildMask(number){
+  var maskCanvas = document.createElement('canvas');
+  maskCanvas.width = PLATE_SIZE; maskCanvas.height = PLATE_SIZE;
+  var mctx = maskCanvas.getContext('2d');
+  mctx.clearRect(0,0,PLATE_SIZE,PLATE_SIZE);
+  mctx.fillStyle = '#000';
+  mctx.textAlign = 'center';
+  mctx.textBaseline = 'middle';
+  var fontSize = String(number).length > 1 ? 118 : 160;
+  mctx.font = '700 '+fontSize+'px Arial, sans-serif';
+  mctx.fillText(String(number), PLATE_SIZE/2, PLATE_SIZE/2 + 6);
+  return mctx.getImageData(0,0,PLATE_SIZE,PLATE_SIZE);
+}
+
+function renderPlate(canvas, number, palette){
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,PLATE_SIZE,PLATE_SIZE);
+  var mask = buildMask(number);
+  var dotCount = 1700;
+  for(var i=0;i<dotCount;i++){
+    var angle = Math.random()*Math.PI*2;
+    var r = PLATE_RADIUS*Math.sqrt(Math.random());
+    var x = PLATE_SIZE/2 + r*Math.cos(angle);
+    var y = PLATE_SIZE/2 + r*Math.sin(angle);
+    var px = Math.round(x), py = Math.round(y);
+    if(px<0||py<0||px>=PLATE_SIZE||py>=PLATE_SIZE) continue;
+    var idx = (py*PLATE_SIZE+px)*4;
+    var isFigure = mask.data[idx+3] > 90;
+    var colors = isFigure ? palette.figure : palette.ground;
+    var color = colors[Math.floor(Math.random()*colors.length)];
+    var radius = 2 + Math.random()*3.4;
+    ctx.beginPath();
+    ctx.fillStyle = color;
+    ctx.arc(x,y,radius,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+var plates = [];
+var currentPlateIndex = 0;
+var answers = [];
+
+function generateTest(){
+  var numbers = shuffle(NUMBER_POOL).slice(0,6);
+  plates = numbers.map(function(n){
+    return { number:n, palette: PALETTES[Math.floor(Math.random()*PALETTES.length)] };
+  });
+  answers = new Array(plates.length).fill(null);
+  currentPlateIndex = 0;
+  document.getElementById('resultsPanel').style.display = 'none';
+  document.getElementById('testBody').style.display = '';
+  document.getElementById('plateAnswer').value = '';
+  document.getElementById('nextPlateBtn').innerHTML = '<i class="fa-solid fa-arrow-right"></i> Next Plate';
+  renderCurrentPlate();
+  updatePlateUI();
+}
+
+function renderCurrentPlate(){
+  var p = plates[currentPlateIndex];
+  renderPlate(document.getElementById('plateCanvas'), p.number, p.palette);
+}
+
+function updatePlateUI(){
+  var wrap = document.getElementById('plateDots');
+  wrap.innerHTML = plates.map(function(p, i){
+    var cls = 'plate-dot';
+    if(i === currentPlateIndex) cls += ' is-current';
+    else if(answers[i] !== null) cls += ' is-answered';
+    return '<button type="button" class="'+cls+'" data-idx="'+i+'">'+(i+1)+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(wrap.querySelectorAll('.plate-dot'), function(btn){
+    btn.addEventListener('click', function(){
+      answers[currentPlateIndex] = document.getElementById('plateAnswer').value.trim() || answers[currentPlateIndex];
+      currentPlateIndex = parseInt(this.dataset.idx, 10);
+      renderCurrentPlate();
+      document.getElementById('plateAnswer').value = answers[currentPlateIndex] || '';
+      var nb = document.getElementById('nextPlateBtn');
+      nb.innerHTML = currentPlateIndex === plates.length-1
+        ? '<i class="fa-solid fa-flag-checkered"></i> See Results'
+        : '<i class="fa-solid fa-arrow-right"></i> Next Plate';
+      updatePlateUI();
+    });
+  });
+  document.getElementById('plateProgressFill').style.width = ((currentPlateIndex+1)/plates.length*100)+'%';
+  document.getElementById('plateOfLabel').textContent = 'Plate '+(currentPlateIndex+1)+' of '+plates.length;
+}
+
+document.getElementById('nextPlateBtn').addEventListener('click', function(){
+  var val = document.getElementById('plateAnswer').value.trim();
+  answers[currentPlateIndex] = val;
+  if(currentPlateIndex < plates.length-1){
+    currentPlateIndex++;
+    renderCurrentPlate();
+    document.getElementById('plateAnswer').value = answers[currentPlateIndex] || '';
+    document.getElementById('plateAnswer').focus();
+    this.innerHTML = currentPlateIndex === plates.length-1
+      ? '<i class="fa-solid fa-flag-checkered"></i> See Results'
+      : '<i class="fa-solid fa-arrow-right"></i> Next Plate';
+    updatePlateUI();
+  } else {
+    showResults();
+  }
+});
+
+document.getElementById('plateAnswer').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    document.getElementById('nextPlateBtn').click();
+  }
+});
+
+function showResults(){
+  answers[currentPlateIndex] = document.getElementById('plateAnswer').value.trim();
+  var correct = 0;
+  plates.forEach(function(p, i){ if(answers[i] === String(p.number)) correct++; });
+
+  var verdict, bannerClass, chipText;
+  if(correct >= 5){ verdict = 'Normal Color Vision'; bannerClass = 'result-banner--pass'; chipText = 'You read most plates correctly!'; }
+  else if(correct >= 3){ verdict = 'Possible Mild Deficiency'; bannerClass = 'result-banner--warn'; chipText = 'Some plates were missed'; }
+  else { verdict = 'Possible Color Vision Deficiency'; bannerClass = 'result-banner--fail'; chipText = 'Several plates were missed'; }
+
+  var iconClass = correct >= 5 ? 'fa-check' : (correct >= 3 ? 'fa-triangle-exclamation' : 'fa-xmark');
+
+  var rowsHtml = plates.map(function(p, i){
+    var ok = answers[i] === String(p.number);
+    return '<div class="summary-row">'
+      + '<span>Plate '+(i+1)+' — you entered "'+(answers[i] || '—')+'"</span>'
+      + '<span class="summary-row__status '+(ok ? 'summary-row__status--ok' : 'summary-row__status--bad')+'"><i class="fa-solid '+(ok?'fa-check':'fa-xmark')+'"></i>'+(ok?'Correct':'Incorrect')+'</span>'
+      + '</div>';
+  }).join('');
+
+  var panel = document.getElementById('resultsPanel');
+  panel.innerHTML =
+    '<div class="result-banner '+bannerClass+'">'
+      + '<div class="result-banner__icon"><i class="fa-solid '+iconClass+'"></i></div>'
+      + '<h3>'+verdict+'</h3>'
+      + '<div class="result-score">You scored '+correct+' out of '+plates.length+'</div>'
+      + '<span class="result-chip">'+chipText+'</span>'
+    + '</div>'
+    + '<div>'+rowsHtml+'</div>'
+    + '<p class="result-disclaimer">This is a free screening tool, not a medical diagnosis. For official DG Shipping certification, please consult an approved medical examiner.</p>'
+    + '<div class="result-actions">'
+      + '<button type="button" class="btn btn--outline btn--sm" onclick="generateTest()"><i class="fa-solid fa-rotate-right"></i> Retake with New Plates</button>'
+      + '<a href="/eligibility-calculator.html" class="btn btn--primary btn--sm">Check Eligibility <i class="fa-solid fa-arrow-right"></i></a>'
+    + '</div>';
+
+  document.getElementById('testBody').style.display = 'none';
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+/* init: build a fresh unique test on every page load */
+generateTest();
+</script>
+
+</body>
+</html> 
