@@ -579,9 +579,8 @@ document.getElementById('resourcesToggle').addEventListener('click', function(e)
 /* ================= CONFIG =================
    NOTE: split into an upload endpoint and a status endpoint.
    Adjust STATUS path below if your backend route differs. */
-const API_URL   = "http://localhost:8000/api/v1/project";
-const UPLOAD_URL = `${API_URL}/upload`;
-const STATUS_URL = (jobId) => `${API_URL}/upload/${jobId}`;
+const UPLOAD_URL = `${API_URL}upload`;
+const STATUS_URL = (jobId) => `${API_URL}upload/${jobId}`;
 
 const MAX_SIZE   = 5 * 1024 * 1024;
 const ALLOWED_EXT = ['pdf','doc','docx'];
@@ -675,7 +674,12 @@ function setFile(file){
 }
 
 /* ================= FILE EVENTS ================= */
-chooseBtn.onclick = () => fileInput.click();
+// chooseBtn.onclick = () => fileInput.click();
+chooseBtn.onclick = (e) => {
+  e.stopPropagation();   // 🔥 yeh line important hai
+  fileInput.click();
+};
+console.log("clicked");
 uploadZone.onclick = () => fileInput.click();
 
 fileInput.onchange = () => {
