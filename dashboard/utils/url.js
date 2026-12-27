@@ -2,4 +2,4 @@
 const API_URL="https://seajob.vercel.app/api/v1/project/";
 
 
-module.exports=API_URL;
+if (typeof module !== 'undefined') module.exports = API_URL;

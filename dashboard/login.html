@@ -285,6 +285,26 @@
   }
 </style>
 </head>
+<style>
+/* v2: match the home page */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&display=swap');
+body{font-family:'Inter',sans-serif;background:linear-gradient(120deg,#081533,#0d2450 55%,#123071)}
+.auth-shell{animation:rise .7s ease both;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.promo-panel{background:linear-gradient(160deg,#081533,#0d2450 55%,#123071)}
+.promo-panel .brand-text .name,.promo-head h1,.promo-panel .feature-title{color:#fff;font-family:'Space Grotesk',sans-serif}
+.promo-panel .brand-text .sub,.promo-head p,.promo-panel .feature-text{color:#c3d2ec}
+.promo-head p b{color:#8fc0ff}
+.promo-panel .feature-icon{background:rgba(255,255,255,.1);color:#8fc0ff}
+.promo-head,.feature-list .feature{animation:rise .8s ease both}
+.feature-list .feature:nth-child(1){animation-delay:.15s}.feature-list .feature:nth-child(2){animation-delay:.27s}.feature-list .feature:nth-child(3){animation-delay:.39s}
+.ship-scene svg{animation:bob 5s ease-in-out infinite}
+.form-center h2{font-family:'Space Grotesk',sans-serif;color:#081533}
+.btn-primary{background:linear-gradient(135deg,#1e64f0,#123071);transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(30,100,240,.36)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.auth-shell,.promo-head,.feature-list .feature,.ship-scene svg{animation:none}}
+</style>
 <body>
 
 <div class="auth-shell">
@@ -298,14 +318,14 @@
         <path d="M17 8 C13 12 13 18 17 24 C21 18 21 12 17 8 Z" fill="#2f6bff"/>
       </svg>
       <div class="brand-text">
-        <div class="name">Sea<span>Connect</span></div>
+        <div class="name">Sea<span>Connects</span></div>
         <div class="sub">Solutions Pvt. Ltd.</div>
       </div>
     </div>
 
     <div class="promo-head">
       <h1>Connect to Better Career Opportunities</h1>
-      <p>Build your profile, apply smarter and get hired faster with <b>SeaConnect</b>.</p>
+      <p>Build your profile, apply smarter and get hired faster with <b>SeaConnects</b>.</p>
     </div>
 
     <div class="feature-list">
@@ -405,16 +425,6 @@
         </g>
       </svg>
     </div>
-
-    <div class="trust-card">
-      <div class="trust-icon">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      </div>
-      <div>
-        <div class="trust-title">Trusted by 10,000+ professionals</div>
-        <div class="trust-text">from leading maritime companies worldwide.</div>
-      </div>
-    </div>
   </div>
 
   <!-- RIGHT FORM PANEL -->
@@ -426,7 +436,7 @@
 
     <div class="form-center">
       <h2>Welcome Back!</h2>
-      <div class="sub">Login to your <b>SeaConnect</b> account</div>
+      <div class="sub">Login to your <b>SeaConnects</b> account</div>
 
       <form onsubmit="return false;">
         <div class="field">

@@ -1,0 +1,14 @@
+/* shared motion, same as home page */
+.fx{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease,box-shadow .25s ease}
+.fx.in{opacity:1;transform:none}
+.fx.in:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(10,31,68,.14)}
+.page-hero__inner>*,.sub-hero .hero__inner>*{animation:rise .8s ease both}
+.page-hero__inner>*:nth-child(2),.sub-hero .hero__inner>*:nth-child(2){animation-delay:.12s}
+.page-hero__inner>*:nth-child(3),.sub-hero .hero__inner>*:nth-child(3){animation-delay:.24s}
+.page-hero__inner>*:nth-child(4),.sub-hero .hero__inner>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.page-hero .page-hero__inner{padding-top:64px;padding-bottom:110px}
+.page-hero::before,.sub-hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(77,139,255,.3),transparent 70%);top:-160px;right:-120px;animation:drift 9s ease-in-out infinite}
+.page-hero::after,.sub-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f4f7fc' d='M0 30C240 60 480 0 720 25S1200 60 1440 20V60H0Z'/%3E%3C/svg%3E") center/100% 100%}
+@keyframes drift{50%{transform:translate(-40px,30px)}}
+@media (prefers-reduced-motion:reduce){.fx{opacity:1;transform:none;transition:none}.page-hero__inner>*,.sub-hero .hero__inner>*,.page-hero::before,.sub-hero::before{animation:none}}
